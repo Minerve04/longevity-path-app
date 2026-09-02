@@ -58,11 +58,12 @@ export const MonthHeatmap = () => {
   };
 
   const goToNextYear = () => {
-    if (year >= currentYear && month >= currentMonth) return;
-    setYear((y) => y + 1);
-    if (year + 1 > currentYear) {
+    const newYear = year + 1;
+    if (newYear > currentYear) return;
+    if (newYear === currentYear && month > currentMonth) {
       setMonth(currentMonth);
     }
+    setYear(newYear);
   };
 
   const hasData = days.some((entry) => entry.progress > 0 || entry.validated);
