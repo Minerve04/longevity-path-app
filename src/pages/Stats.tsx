@@ -96,7 +96,8 @@ const Stats = () => {
 
 
   const stats = useMemo(() => {
-    const dates = getDateRange(period);
+    const dates = getDateRange();
+
     let totalPushups = 0;
     let totalAbs = 0;
     let totalSquats = 0;
@@ -275,13 +276,22 @@ const Stats = () => {
       ? Math.round(cureTasksStats.reduce((acc, c) => acc + c.percentage, 0) / cureTasksStats.length)
       : 0;
 
+    // Complétion moyenne : % d'accomplissement des jours écoulés du mois
+    const monthEntries = getMonthDays(viewYear, viewMonth).slice(0, dates.length);
+    const avgCompletion = monthEntries.length
+      ? Math.round(monthEntries.reduce((acc, e) => acc + (e.progress || 0), 0) / monthEntries.length)
+      : 0;
+
+    const hasAnyData = dates.some((d) => getDayData(d) !== null) || monthEntries.some((e) => e.progress > 0);
+
     return {
       totalPushups,
       totalAbs,
       totalSquats,
-      streak: currentStreak,
-      avgCompletion: Math.round((completedDays / totalDays) * 100),
+      streak: getCurrentStreak(),
+      avgCompletion,
       totalDays,
+      hasAnyData,
       exercisesStats,
       avgExerciseRegularity,
       supplementsStats,
@@ -291,61 +301,20 @@ const Stats = () => {
       cureDaysActive,
       cureDaysCompleted,
     };
-  }, [period]);
+  }, [viewYear, viewMonth]);
 
   const chartData = useMemo(() => {
-    const dates = getDateRange(period);
-    
-    if (period === "week") {
-      const dayLabels = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-      return dates.map((date, i) => {
-        const dayData = getDayData(date);
-        return {
-          name: dayLabels[date.getDay() === 0 ? 6 : date.getDay() - 1],
-          pushups: dayData?.pushups || 0,
-          abs: dayData?.abs || 0,
-          squats: dayData?.squats || 0,
-        };
-      });
-    } else if (period === "month") {
-      const weeks: { pushups: number; abs: number; squats: number }[] = Array(5)
-        .fill(null)
-        .map(() => ({ pushups: 0, abs: 0, squats: 0 }));
-      dates.forEach((date, i) => {
-        const weekIndex = Math.floor(i / 7);
-        const dayData = getDayData(date);
-        if (dayData && weekIndex < 5) {
-          weeks[weekIndex].pushups += dayData.pushups || 0;
-          weeks[weekIndex].abs += dayData.abs || 0;
-          weeks[weekIndex].squats += dayData.squats || 0;
-        }
-      });
-      return weeks.slice(0, 4).map((w, i) => ({
-        name: `Sem ${i + 1}`,
-        pushups: w.pushups,
-        abs: w.abs,
-        squats: w.squats,
-      }));
-    } else {
-      const months: { pushups: number; abs: number; squats: number }[] = Array(12).fill(null).map(() => ({ pushups: 0, abs: 0, squats: 0 }));
-      dates.forEach(date => {
-        const monthIndex = date.getMonth();
-        const dayData = getDayData(date);
-        if (dayData) {
-          months[monthIndex].pushups += dayData.pushups || 0;
-          months[monthIndex].abs += dayData.abs || 0;
-          months[monthIndex].squats += dayData.squats || 0;
-        }
-      });
-      const monthLabels = ["Jan", "Fév", "Mar", "Avr", "Mai", "Jun", "Jul", "Aoû", "Sep", "Oct", "Nov", "Déc"];
-      return months.map((m, i) => ({
-        name: monthLabels[i],
-        pushups: m.pushups,
-        abs: m.abs,
-        squats: m.squats,
-      }));
-    }
-  }, [period]);
+    return getDateRange().map((date) => {
+      const dayData = getDayData(date);
+      return {
+        name: String(date.getDate()),
+        pushups: dayData?.pushups || 0,
+        abs: dayData?.abs || 0,
+        squats: dayData?.squats || 0,
+      };
+    });
+  }, [viewYear, viewMonth]);
+
 
   const periodLabel = period === "week" ? "cette semaine" : period === "month" ? "ce mois" : "cette année";
   const goalMultiplier = period === "week" ? 1 : period === "month" ? 4 : 52;
