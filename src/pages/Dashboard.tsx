@@ -348,16 +348,20 @@ const Dashboard = () => {
   };
 
   // Calculate progress
+  // Contribution au prorata pour les compteurs chiffrés (plafonnée à 1)
+  const ratio = (value: number, goal: number) =>
+    goal > 0 ? Math.min(value / goal, 1) : 0;
+
+  const countersScore =
+    ratio(pushups, goals.pushups) + ratio(abs, goals.abs) + ratio(squats, goals.squats);
+
   const sportProgress = () => {
-    let completed = 0;
-    let total = 5 + customExercises.length;
-    if (pushups >= goals.pushups) completed++;
-    if (abs >= goals.abs) completed++;
-    if (squats >= goals.squats) completed++;
+    let completed = countersScore;
+    const total = 5 + customExercises.length;
     if (footing) completed++;
     if (bikeComplete) completed++;
     completed += customExercises.filter((e) => exerciseChecked[e.id]).length;
-    return Math.round((completed / total) * 100);
+    return total ? Math.round((completed / total) * 100) : 0;
   };
 
   const nutritionProgress = () => {
@@ -370,9 +374,7 @@ const Dashboard = () => {
   const totalTasks =
     5 + customExercises.length + 4 + customSupplements.length + cureTasks.length;
   const doneTasks =
-    (pushups >= goals.pushups ? 1 : 0) +
-    (abs >= goals.abs ? 1 : 0) +
-    (squats >= goals.squats ? 1 : 0) +
+    countersScore +
     (footing ? 1 : 0) +
     (bikeComplete ? 1 : 0) +
     customExercises.filter((e) => exerciseChecked[e.id]).length +
@@ -380,6 +382,7 @@ const Dashboard = () => {
     customSupplements.filter((s) => supplementChecked[s.id]).length +
     cureTasks.filter((t) => cureChecked[t.id]).length;
   const dayProgress = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
 
   // Lueur douce sur la jauge quand le % progresse
   const prevProgressRef = useRef(dayProgress);
@@ -398,7 +401,7 @@ const Dashboard = () => {
 
     saveDayEntry({
       progress: dayProgress,
-      done: doneTasks,
+      done: Math.round(doneTasks),
       total: totalTasks,
       validated: true,
     });
@@ -419,7 +422,7 @@ const Dashboard = () => {
     if (totalTasks === 0) return;
     saveDayEntry({
       progress: dayProgress,
-      done: doneTasks,
+      done: Math.round(doneTasks),
       total: totalTasks,
       validated: dayValidated,
     });
@@ -511,7 +514,7 @@ const Dashboard = () => {
           </div>
 
           <p className="mt-1.5 text-[11px] font-semibold text-muted-foreground">
-            {doneTasks}/{totalTasks} actions accomplies aujourd'hui
+            {Math.round(doneTasks)}/{totalTasks} actions accomplies aujourd'hui
           </p>
         </div>
       </header>
