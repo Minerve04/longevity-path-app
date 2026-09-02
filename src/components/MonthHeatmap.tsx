@@ -97,6 +97,9 @@ export const MonthHeatmap = () => {
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
+          <h3 className="text-base font-extrabold text-foreground capitalize min-w-[8rem] text-center">
+            {monthLabel}
+          </h3>
           <button
             type="button"
             onClick={goToNextMonth}
