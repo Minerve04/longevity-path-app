@@ -112,7 +112,7 @@ export const MonthHeatmap = () => {
           <button
             type="button"
             onClick={goToNextYear}
-            disabled={year >= currentYear && month >= currentMonth}
+            disabled={year >= currentYear}
             aria-label="Année suivante"
             className={navButtonClass}
           >
