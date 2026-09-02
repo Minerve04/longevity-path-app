@@ -1,0 +1,77 @@
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+
+interface MonthNavigatorProps {
+  year: number;
+  month: number;
+  onChange: (year: number, month: number) => void;
+}
+
+const navButtonClass =
+  "h-8 w-8 rounded-lg flex items-center justify-center transition-colors bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground disabled:opacity-30 disabled:pointer-events-none";
+
+export const MonthNavigator = ({ year, month, onChange }: MonthNavigatorProps) => {
+  const today = new Date();
+  const currentYear = today.getFullYear();
+  const currentMonth = today.getMonth();
+  const isCurrentMonth = year === currentYear && month === currentMonth;
+
+  const label = new Date(year, month, 1).toLocaleDateString("fr-FR", {
+    month: "long",
+    year: "numeric",
+  });
+
+  const previousMonth = () => {
+    if (month === 0) onChange(year - 1, 11);
+    else onChange(year, month - 1);
+  };
+
+  const nextMonth = () => {
+    if (isCurrentMonth) return;
+    if (month === 11) onChange(year + 1, 0);
+    else onChange(year, month + 1);
+  };
+
+  const previousYear = () => onChange(year - 1, month);
+
+  const nextYear = () => {
+    const newYear = year + 1;
+    if (newYear > currentYear) return;
+    onChange(newYear, newYear === currentYear && month > currentMonth ? currentMonth : month);
+  };
+
+  return (
+    <div className="card-float p-3 flex items-center justify-between">
+      <div className="flex items-center gap-1">
+        <button type="button" onClick={previousYear} aria-label="Année précédente" className={navButtonClass}>
+          <ChevronsLeft className="h-4 w-4" />
+        </button>
+        <button type="button" onClick={previousMonth} aria-label="Mois précédent" className={navButtonClass}>
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+      </div>
+
+      <span className="text-base font-extrabold text-foreground capitalize text-center">{label}</span>
+
+      <div className="flex items-center gap-1">
+        <button
+          type="button"
+          onClick={nextMonth}
+          disabled={isCurrentMonth}
+          aria-label="Mois suivant"
+          className={navButtonClass}
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={nextYear}
+          disabled={year >= currentYear}
+          aria-label="Année suivante"
+          className={navButtonClass}
+        >
+          <ChevronsRight className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+};

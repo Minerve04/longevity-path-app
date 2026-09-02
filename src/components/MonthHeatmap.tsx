@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 import { getMonthDays, HistoryEntry, toDateKey } from "@/lib/history";
 
 const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
@@ -13,13 +12,15 @@ const levelClass = (entry: HistoryEntry) => {
   return "bg-secondary/60 text-muted-foreground/60";
 };
 
-export const MonthHeatmap = () => {
+interface MonthHeatmapProps {
+  year: number;
+  month: number;
+}
+
+export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
-
-  const [year, setYear] = useState(currentYear);
-  const [month, setMonth] = useState(currentMonth);
 
   const days = getMonthDays(year, month);
   const todayKey = toDateKey(today);
@@ -34,92 +35,17 @@ export const MonthHeatmap = () => {
     year: "numeric",
   });
 
-  const goToPreviousMonth = () => {
-    if (month === 0) {
-      setMonth(11);
-      setYear((y) => y - 1);
-    } else {
-      setMonth((m) => m - 1);
-    }
-  };
-
-  const goToNextMonth = () => {
-    if (isCurrentMonth) return;
-    if (month === 11) {
-      setMonth(0);
-      setYear((y) => y + 1);
-    } else {
-      setMonth((m) => m + 1);
-    }
-  };
-
-  const goToPreviousYear = () => {
-    setYear((y) => y - 1);
-  };
-
-  const goToNextYear = () => {
-    const newYear = year + 1;
-    if (newYear > currentYear) return;
-    if (newYear === currentYear && month > currentMonth) {
-      setMonth(currentMonth);
-    }
-    setYear(newYear);
-  };
-
   const hasData = days.some((entry) => entry.progress > 0 || entry.validated);
-
-  const navButtonClass =
-    "h-7 w-7 rounded-lg flex items-center justify-center transition-colors bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground disabled:opacity-0 disabled:pointer-events-none";
 
   return (
     <div className="card-float p-4">
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <span className="h-8 w-8 rounded-xl bg-success-soft flex items-center justify-center">
-            <CalendarDays className="h-4 w-4 text-success" />
-          </span>
-        </div>
-
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={goToPreviousYear}
-            aria-label="Année précédente"
-            className={navButtonClass}
-          >
-            <ChevronsLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={goToPreviousMonth}
-            aria-label="Mois précédent"
-            className={navButtonClass}
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <h3 className="text-base font-extrabold text-foreground capitalize min-w-[8rem] text-center">
-            {monthLabel}
-          </h3>
-          <button
-            type="button"
-            onClick={goToNextMonth}
-            disabled={isCurrentMonth}
-            aria-label="Mois suivant"
-            className={navButtonClass}
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={goToNextYear}
-            disabled={year >= currentYear}
-            aria-label="Année suivante"
-            className={navButtonClass}
-          >
-            <ChevronsRight className="h-4 w-4" />
-          </button>
-        </div>
+      <div className="flex items-center gap-2 mb-3">
+        <span className="h-8 w-8 rounded-xl bg-success-soft flex items-center justify-center">
+          <CalendarDays className="h-4 w-4 text-success" />
+        </span>
+        <h3 className="text-base font-extrabold text-foreground capitalize">{monthLabel}</h3>
       </div>
+
 
       <div className="grid grid-cols-7 gap-1.5 mb-1.5">
         {WEEKDAYS.map((d, i) => (
