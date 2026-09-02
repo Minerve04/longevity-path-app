@@ -67,26 +67,33 @@ const defaultSupplements = [
 ];
 
 const Stats = () => {
-  const [period, setPeriod] = useState<Period>("week");
+  const today = new Date();
+  const currentYear = today.getFullYear();
+  const currentMonth = today.getMonth();
 
-  const getDateRange = (p: Period): Date[] => {
+  const [viewYear, setViewYear] = useState(currentYear);
+  const [viewMonth, setViewMonth] = useState(currentMonth);
+
+  const isCurrentMonth = viewYear === currentYear && viewMonth === currentMonth;
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  const getDateRange = (): Date[] => {
     const dates: Date[] = [];
-    const today = new Date();
-    const days = p === "week" ? 7 : p === "month" ? 30 : 365;
-    
-    for (let i = days - 1; i >= 0; i--) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      dates.push(date);
+    const lastDay = isCurrentMonth ? today.getDate() : daysInMonth;
+    for (let d = 1; d <= lastDay; d++) {
+      dates.push(new Date(viewYear, viewMonth, d, 12));
     }
     return dates;
   };
 
   const getDayData = (date: Date): DayData | null => {
-    const key = `longevity-${date.toISOString().split('T')[0]}`;
+    const key = `longevity-${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+      date.getDate()
+    ).padStart(2, "0")}`;
     const data = localStorage.getItem(key);
     return data ? JSON.parse(data) : null;
   };
+
 
   const stats = useMemo(() => {
     const dates = getDateRange(period);
