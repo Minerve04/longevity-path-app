@@ -77,7 +77,6 @@ export const MonthHeatmap = () => {
           <span className="h-8 w-8 rounded-xl bg-success-soft flex items-center justify-center">
             <CalendarDays className="h-4 w-4 text-success" />
           </span>
-          <h3 className="text-base font-extrabold text-foreground capitalize">{monthLabel}</h3>
         </div>
 
         <div className="flex items-center gap-1">
