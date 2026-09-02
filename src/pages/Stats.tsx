@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from "recharts";
 import { Flame, Target, TrendingUp, Pill, Dumbbell, Sparkles } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BottomNav } from "@/components/BottomNav";
 import { MonthHeatmap } from "@/components/MonthHeatmap";
+import { MonthNavigator } from "@/components/MonthNavigator";
 import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
+import { getCurrentStreak, getMonthDays } from "@/lib/history";
 
-type Period = "week" | "month" | "year";
 
 interface DayData {
   pushups: number;
@@ -67,29 +67,37 @@ const defaultSupplements = [
 ];
 
 const Stats = () => {
-  const [period, setPeriod] = useState<Period>("week");
+  const today = new Date();
+  const currentYear = today.getFullYear();
+  const currentMonth = today.getMonth();
 
-  const getDateRange = (p: Period): Date[] => {
+  const [viewYear, setViewYear] = useState(currentYear);
+  const [viewMonth, setViewMonth] = useState(currentMonth);
+
+  const isCurrentMonth = viewYear === currentYear && viewMonth === currentMonth;
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  const getDateRange = (): Date[] => {
     const dates: Date[] = [];
-    const today = new Date();
-    const days = p === "week" ? 7 : p === "month" ? 30 : 365;
-    
-    for (let i = days - 1; i >= 0; i--) {
-      const date = new Date(today);
-      date.setDate(today.getDate() - i);
-      dates.push(date);
+    const lastDay = isCurrentMonth ? today.getDate() : daysInMonth;
+    for (let d = 1; d <= lastDay; d++) {
+      dates.push(new Date(viewYear, viewMonth, d, 12));
     }
     return dates;
   };
 
   const getDayData = (date: Date): DayData | null => {
-    const key = `longevity-${date.toISOString().split('T')[0]}`;
+    const key = `longevity-${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
+      date.getDate()
+    ).padStart(2, "0")}`;
     const data = localStorage.getItem(key);
     return data ? JSON.parse(data) : null;
   };
 
+
   const stats = useMemo(() => {
-    const dates = getDateRange(period);
+    const dates = getDateRange();
+
     let totalPushups = 0;
     let totalAbs = 0;
     let totalSquats = 0;
@@ -268,13 +276,22 @@ const Stats = () => {
       ? Math.round(cureTasksStats.reduce((acc, c) => acc + c.percentage, 0) / cureTasksStats.length)
       : 0;
 
+    // Complétion moyenne : % d'accomplissement des jours écoulés du mois
+    const monthEntries = getMonthDays(viewYear, viewMonth).slice(0, dates.length);
+    const avgCompletion = monthEntries.length
+      ? Math.round(monthEntries.reduce((acc, e) => acc + (e.progress || 0), 0) / monthEntries.length)
+      : 0;
+
+    const hasAnyData = dates.some((d) => getDayData(d) !== null) || monthEntries.some((e) => e.progress > 0);
+
     return {
       totalPushups,
       totalAbs,
       totalSquats,
-      streak: currentStreak,
-      avgCompletion: Math.round((completedDays / totalDays) * 100),
+      streak: getCurrentStreak(),
+      avgCompletion,
       totalDays,
+      hasAnyData,
       exercisesStats,
       avgExerciseRegularity,
       supplementsStats,
@@ -284,64 +301,23 @@ const Stats = () => {
       cureDaysActive,
       cureDaysCompleted,
     };
-  }, [period]);
+  }, [viewYear, viewMonth]);
 
   const chartData = useMemo(() => {
-    const dates = getDateRange(period);
-    
-    if (period === "week") {
-      const dayLabels = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
-      return dates.map((date, i) => {
-        const dayData = getDayData(date);
-        return {
-          name: dayLabels[date.getDay() === 0 ? 6 : date.getDay() - 1],
-          pushups: dayData?.pushups || 0,
-          abs: dayData?.abs || 0,
-          squats: dayData?.squats || 0,
-        };
-      });
-    } else if (period === "month") {
-      const weeks: { pushups: number; abs: number; squats: number }[] = Array(5)
-        .fill(null)
-        .map(() => ({ pushups: 0, abs: 0, squats: 0 }));
-      dates.forEach((date, i) => {
-        const weekIndex = Math.floor(i / 7);
-        const dayData = getDayData(date);
-        if (dayData && weekIndex < 5) {
-          weeks[weekIndex].pushups += dayData.pushups || 0;
-          weeks[weekIndex].abs += dayData.abs || 0;
-          weeks[weekIndex].squats += dayData.squats || 0;
-        }
-      });
-      return weeks.slice(0, 4).map((w, i) => ({
-        name: `Sem ${i + 1}`,
-        pushups: w.pushups,
-        abs: w.abs,
-        squats: w.squats,
-      }));
-    } else {
-      const months: { pushups: number; abs: number; squats: number }[] = Array(12).fill(null).map(() => ({ pushups: 0, abs: 0, squats: 0 }));
-      dates.forEach(date => {
-        const monthIndex = date.getMonth();
-        const dayData = getDayData(date);
-        if (dayData) {
-          months[monthIndex].pushups += dayData.pushups || 0;
-          months[monthIndex].abs += dayData.abs || 0;
-          months[monthIndex].squats += dayData.squats || 0;
-        }
-      });
-      const monthLabels = ["Jan", "Fév", "Mar", "Avr", "Mai", "Jun", "Jul", "Aoû", "Sep", "Oct", "Nov", "Déc"];
-      return months.map((m, i) => ({
-        name: monthLabels[i],
-        pushups: m.pushups,
-        abs: m.abs,
-        squats: m.squats,
-      }));
-    }
-  }, [period]);
+    return getDateRange().map((date) => {
+      const dayData = getDayData(date);
+      return {
+        name: String(date.getDate()),
+        pushups: dayData?.pushups || 0,
+        abs: dayData?.abs || 0,
+        squats: dayData?.squats || 0,
+      };
+    });
+  }, [viewYear, viewMonth]);
 
-  const periodLabel = period === "week" ? "cette semaine" : period === "month" ? "ce mois" : "cette année";
-  const goalMultiplier = period === "week" ? 1 : period === "month" ? 4 : 52;
+
+  const periodLabel = "ce mois";
+  const goalMultiplier = daysInMonth;
 
   const getProgressColor = (percentage: number) => {
     if (percentage >= 80) return "bg-success";
@@ -357,29 +333,31 @@ const Stats = () => {
           <p className="text-sm font-semibold text-muted-foreground">Votre progression</p>
         </div>
 
-        <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-secondary border border-border">
-            <TabsTrigger value="week" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Semaine
-            </TabsTrigger>
-            <TabsTrigger value="month" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Mois
-            </TabsTrigger>
-            <TabsTrigger value="year" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Année
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <MonthNavigator
+          year={viewYear}
+          month={viewMonth}
+          onChange={(y, m) => {
+            setViewYear(y);
+            setViewMonth(m);
+          }}
+        />
+
+        {!stats.hasAnyData && (
+          <p className="text-center text-xs font-semibold text-muted-foreground">
+            Aucune donnée pour ce mois
+          </p>
+        )}
 
         <PersonalRecords />
-        <MonthHeatmap />
+        <MonthHeatmap year={viewYear} month={viewMonth} />
         <WeeklyTrend />
+
 
         <div className="grid grid-cols-2 gap-4">
           <div className="card-float p-4 text-center">
             <Flame className="w-6 h-6 text-sport mx-auto mb-2" />
             <p className="text-2xl font-extrabold text-gradient-emerald">{stats.streak}</p>
-            <p className="text-xs font-semibold text-muted-foreground">Jours de série</p>
+            <p className="text-xs font-semibold text-muted-foreground">Série actuelle (globale)</p>
           </div>
           <div className="card-float p-4 text-center">
             <Target className="w-6 h-6 text-primary mx-auto mb-2" />
