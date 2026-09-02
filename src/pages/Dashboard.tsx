@@ -401,7 +401,7 @@ const Dashboard = () => {
 
     saveDayEntry({
       progress: dayProgress,
-      done: doneTasks,
+      done: Math.round(doneTasks),
       total: totalTasks,
       validated: true,
     });
@@ -422,7 +422,7 @@ const Dashboard = () => {
     if (totalTasks === 0) return;
     saveDayEntry({
       progress: dayProgress,
-      done: doneTasks,
+      done: Math.round(doneTasks),
       total: totalTasks,
       validated: dayValidated,
     });
@@ -514,7 +514,7 @@ const Dashboard = () => {
           </div>
 
           <p className="mt-1.5 text-[11px] font-semibold text-muted-foreground">
-            {doneTasks}/{totalTasks} actions accomplies aujourd'hui
+            {Math.round(doneTasks)}/{totalTasks} actions accomplies aujourd'hui
           </p>
         </div>
       </header>
