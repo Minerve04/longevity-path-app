@@ -357,7 +357,7 @@ const Stats = () => {
           <div className="card-float p-4 text-center">
             <Flame className="w-6 h-6 text-sport mx-auto mb-2" />
             <p className="text-2xl font-extrabold text-gradient-emerald">{stats.streak}</p>
-            <p className="text-xs font-semibold text-muted-foreground">Jours de série</p>
+            <p className="text-xs font-semibold text-muted-foreground">Série actuelle (globale)</p>
           </div>
           <div className="card-float p-4 text-center">
             <Target className="w-6 h-6 text-primary mx-auto mb-2" />
