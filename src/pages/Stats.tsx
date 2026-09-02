@@ -1,13 +1,13 @@
 import { useState, useMemo } from "react";
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from "recharts";
 import { Flame, Target, TrendingUp, Pill, Dumbbell, Sparkles } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BottomNav } from "@/components/BottomNav";
 import { MonthHeatmap } from "@/components/MonthHeatmap";
+import { MonthNavigator } from "@/components/MonthNavigator";
 import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
+import { getCurrentStreak, getMonthDays } from "@/lib/history";
 
-type Period = "week" | "month" | "year";
 
 interface DayData {
   pushups: number;
