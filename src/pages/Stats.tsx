@@ -316,8 +316,8 @@ const Stats = () => {
   }, [viewYear, viewMonth]);
 
 
-  const periodLabel = period === "week" ? "cette semaine" : period === "month" ? "ce mois" : "cette année";
-  const goalMultiplier = period === "week" ? 1 : period === "month" ? 4 : 52;
+  const periodLabel = "ce mois";
+  const goalMultiplier = daysInMonth;
 
   const getProgressColor = (percentage: number) => {
     if (percentage >= 80) return "bg-success";
@@ -333,23 +333,25 @@ const Stats = () => {
           <p className="text-sm font-semibold text-muted-foreground">Votre progression</p>
         </div>
 
-        <Tabs value={period} onValueChange={(v) => setPeriod(v as Period)} className="w-full">
-          <TabsList className="grid w-full grid-cols-3 bg-secondary border border-border">
-            <TabsTrigger value="week" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Semaine
-            </TabsTrigger>
-            <TabsTrigger value="month" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Mois
-            </TabsTrigger>
-            <TabsTrigger value="year" className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
-              Année
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
+        <MonthNavigator
+          year={viewYear}
+          month={viewMonth}
+          onChange={(y, m) => {
+            setViewYear(y);
+            setViewMonth(m);
+          }}
+        />
+
+        {!stats.hasAnyData && (
+          <p className="text-center text-xs font-semibold text-muted-foreground">
+            Aucune donnée pour ce mois
+          </p>
+        )}
 
         <PersonalRecords />
-        <MonthHeatmap />
+        <MonthHeatmap year={viewYear} month={viewMonth} />
         <WeeklyTrend />
+
 
         <div className="grid grid-cols-2 gap-4">
           <div className="card-float p-4 text-center">
