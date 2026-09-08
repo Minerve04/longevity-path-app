@@ -390,9 +390,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {50 * goalMultiplier}</span>
+            <span>Objectif: {goals.pushups * goalMultiplier}</span>
             <span>Total: {stats.totalPushups}</span>
           </div>
+
         </div>
 
         {/* Abs Chart */}
@@ -415,9 +416,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {30 * goalMultiplier}</span>
+            <span>Objectif: {goals.abs * goalMultiplier}</span>
             <span>Total: {stats.totalAbs}</span>
           </div>
+
         </div>
 
         {/* Squats Chart */}
@@ -440,9 +442,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {100 * goalMultiplier}</span>
+            <span>Objectif: {goals.squats * goalMultiplier}</span>
             <span>Total: {stats.totalSquats}</span>
           </div>
+
         </div>
 
         {/* Exercises Tracking Table */}
