@@ -72,9 +72,11 @@ const Stats = () => {
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
+  const goals = loadGoals();
 
   const [viewYear, setViewYear] = useState(currentYear);
   const [viewMonth, setViewMonth] = useState(currentMonth);
+
 
   const isCurrentMonth = viewYear === currentYear && viewMonth === currentMonth;
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
