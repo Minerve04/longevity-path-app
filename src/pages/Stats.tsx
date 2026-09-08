@@ -7,6 +7,8 @@ import { MonthNavigator } from "@/components/MonthNavigator";
 import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
+import { loadGoals } from "@/lib/goals";
+
 
 
 interface DayData {
