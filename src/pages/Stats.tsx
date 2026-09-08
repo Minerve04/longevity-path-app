@@ -7,6 +7,8 @@ import { MonthNavigator } from "@/components/MonthNavigator";
 import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
+import { loadGoals } from "@/lib/goals";
+
 
 
 interface DayData {
@@ -70,9 +72,11 @@ const Stats = () => {
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
+  const goals = loadGoals();
 
   const [viewYear, setViewYear] = useState(currentYear);
   const [viewMonth, setViewMonth] = useState(currentMonth);
+
 
   const isCurrentMonth = viewYear === currentYear && viewMonth === currentMonth;
   const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
@@ -386,9 +390,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {50 * goalMultiplier}</span>
+            <span>Objectif: {goals.pushups * goalMultiplier}</span>
             <span>Total: {stats.totalPushups}</span>
           </div>
+
         </div>
 
         {/* Abs Chart */}
@@ -411,9 +416,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {30 * goalMultiplier}</span>
+            <span>Objectif: {goals.abs * goalMultiplier}</span>
             <span>Total: {stats.totalAbs}</span>
           </div>
+
         </div>
 
         {/* Squats Chart */}
@@ -436,9 +442,10 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
-            <span>Objectif: {100 * goalMultiplier}</span>
+            <span>Objectif: {goals.squats * goalMultiplier}</span>
             <span>Total: {stats.totalSquats}</span>
           </div>
+
         </div>
 
         {/* Exercises Tracking Table */}
