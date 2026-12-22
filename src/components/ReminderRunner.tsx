@@ -12,10 +12,14 @@ import i18n from "@/i18n";
 import { formatClock } from "@/lib/locale";
 import { getNotificationPermission, showNotification } from "@/lib/notifications";
 import { haptic } from "@/lib/haptics";
+import { getNativePermission, isNativeReminders } from "@/lib/nativeReminders";
 
 /**
  * Vérifie régulièrement les rappels dus.
- * Notification système si la permission est accordée, sinon rappel visuel (toast).
+ * Web : notification système si la permission est accordée, sinon rappel visuel (toast).
+ * Appli mobile : le téléphone affiche lui-même la notification programmée
+ * (nativeReminders.ts) ; ici on n'envoie donc aucune notification, et le rappel
+ * visuel ne sert que si les notifications du téléphone sont refusées.
  */
 export const ReminderRunner = () => {
   useEffect(() => {
@@ -32,6 +36,18 @@ export const ReminderRunner = () => {
         if (isReminderTaskDone(reminder)) return;
         haptic("medium");
         const title = reminderTitle(reminder);
+        const showToast = () =>
+          toast(title, {
+            description: i18n.t("reminders.toastAt", { time: formatClock(reminder.time) }),
+            icon: <Bell className="h-4 w-4 text-primary" />,
+          });
+
+        if (isNativeReminders()) {
+          void getNativePermission().then((permission) => {
+            if (permission !== "granted") showToast();
+          });
+          return;
+        }
 
         let shown = false;
         try {
@@ -47,10 +63,7 @@ export const ReminderRunner = () => {
         }
 
         if (!shown || document.visibilityState === "visible") {
-          toast(title, {
-            description: i18n.t("reminders.toastAt", { time: formatClock(reminder.time) }),
-            icon: <Bell className="h-4 w-4 text-primary" />,
-          });
+          showToast();
         }
       });
     };

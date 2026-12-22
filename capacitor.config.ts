@@ -6,6 +6,13 @@ const config: CapacitorConfig = {
   appId: "so.outspan.ulysse",
   appName: "Ulysse",
   webDir: "dist",
+  plugins: {
+    // Rappels : petite icône blanche (res/drawable/ic_stat_ulysse) teintée en vert forêt
+    LocalNotifications: {
+      smallIcon: "ic_stat_ulysse",
+      iconColor: "#15281F",
+    },
+  },
 };
 
 export default config;

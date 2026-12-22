@@ -327,7 +327,10 @@
       "tea": "Kräutertee"
     },
     "notifTitle": "Ulysse — Erinnerung",
-    "toastAt": "Erinnerung um {{time}}"
+    "toastAt": "Erinnerung um {{time}}",
+    "channelName": "Erinnerungen",
+    "channelDescription": "Deine täglichen Ulysse-Erinnerungen",
+    "deniedHelp": "Benachrichtigungen sind blockiert. Um sie zu erhalten, öffne die Einstellungen deines Handys, dann Apps > Ulysse > Benachrichtigungen, und erlaube sie."
   },
   "data": {
     "backupTitle": "Sicherung",
@@ -355,13 +358,14 @@
       "notUlysse": "Diese Datei ist keine Ulysse-Sicherung. Wähle eine Datei, die mit „Meine Daten exportieren“ erstellt wurde.",
       "newer": "Diese Sicherung stammt aus einer neueren Ulysse-Version und kann hier nicht importiert werden.",
       "empty": "Diese Sicherung ist leer: Sie enthält keine Daten.",
-      "damaged": "Diese Sicherung ist beschädigt: Sie enthält unerwartete Daten. Es wurde nichts geändert."
+      "damaged": "Diese Sicherung ist beschädigt: Sie enthält unerwartete Daten. Es wurde nichts geändert.",
+      "export": "Der Export hat nicht geklappt. Versuch es noch einmal."
     }
   },
   "privacy": {
     "device": {
       "title": "Deine Daten bleiben auf deinem Gerät",
-      "text": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird nur in diesem Browser auf diesem Gerät gespeichert."
+      "text": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird nur auf diesem Gerät gespeichert."
     },
     "server": {
       "title": "Was du einträgst, wird an keinen Server gesendet",
@@ -383,7 +387,7 @@
       "title": "Herausgeber und Kontakt",
       "text": "Ulysse wird herausgegeben von MINERVE, SAS (französische Gesellschaft) mit einem Kapital von 200 €, 59 rue de Ponthieu, Büro 326, 75008 Paris, France, RCS Paris 944 175 835. Kontakt: contact@outspan.so."
     },
-    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht."
+    "footer": "Wenn du die App deinstallierst oder ihre Daten löschst (im Web: die Websitedaten in deinem Browser), werden auch deine Ulysse-Daten gelöscht."
   },
   "notFound": {
     "text": "Hoppla! Diese Seite gibt es nicht",

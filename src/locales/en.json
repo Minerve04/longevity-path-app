@@ -327,7 +327,10 @@
       "tea": "Herbal tea"
     },
     "notifTitle": "Ulysse — Reminder",
-    "toastAt": "{{time}} reminder"
+    "toastAt": "{{time}} reminder",
+    "channelName": "Reminders",
+    "channelDescription": "Your daily Ulysse reminders",
+    "deniedHelp": "Notifications are blocked. To get them, open your phone's settings, then Apps > Ulysse > Notifications, and allow them."
   },
   "data": {
     "backupTitle": "Backup",
@@ -355,13 +358,14 @@
       "notUlysse": "This file isn't an Ulysse backup. Choose a file created with “Export my data”.",
       "newer": "This backup comes from a newer version of Ulysse and can't be imported here.",
       "empty": "This backup is empty: it contains no data.",
-      "damaged": "This backup is damaged: it contains unexpected data. Nothing has been changed."
+      "damaged": "This backup is damaged: it contains unexpected data. Nothing has been changed.",
+      "export": "The export didn't work. Try again."
     }
   },
   "privacy": {
     "device": {
       "title": "Your data stays on your device",
-      "text": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored only in this browser, on this device."
+      "text": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored only on this device."
     },
     "server": {
       "title": "What you enter is never sent to a server",
@@ -383,7 +387,7 @@
       "title": "Publisher and contact",
       "text": "Ulysse is published by MINERVE, SAS (French company) with a share capital of €200, 59 rue de Ponthieu, office 326, 75008 Paris, France, RCS Paris 944 175 835. Contact: contact@outspan.so."
     },
-    "footer": "If you clear your browser data or uninstall the app, your Ulysse data is deleted with it."
+    "footer": "If you uninstall the app or clear its data (on the web: the site data in your browser), your Ulysse data is deleted with it."
   },
   "notFound": {
     "text": "Oops! This page doesn't exist",

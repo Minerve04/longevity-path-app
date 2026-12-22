@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
-import { Bell, BellOff, X } from "lucide-react";
+import { Bell, X } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import {
-  isNotificationSupported,
-  getNotificationPermission,
-  requestNotificationPermission,
+  isReminderNotificationSupported,
+  getReminderPermission,
+  requestReminderPermission,
   showNotification,
 } from "@/lib/notifications";
+import { isNativeReminders } from "@/lib/nativeReminders";
 
 const NotificationPermission = () => {
   const { t } = useTranslation();
@@ -23,24 +25,33 @@ const NotificationPermission = () => {
       return;
     }
 
-    if (!isNotificationSupported()) return;
+    if (!isReminderNotificationSupported()) return;
 
-    const currentPermission = getNotificationPermission();
-    setPermission(currentPermission);
-
-    // Only show banner if permission is default (not yet asked)
-    if (currentPermission === "default") {
-      // Delay showing to not overwhelm user on first visit
-      const timer = setTimeout(() => setIsVisible(true), 3000);
-      return () => clearTimeout(timer);
-    }
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    void getReminderPermission().then((currentPermission) => {
+      if (cancelled) return;
+      setPermission(currentPermission);
+      // Only show banner if permission is default (not yet asked)
+      if (currentPermission === "default") {
+        // Delay showing to not overwhelm user on first visit
+        timer = setTimeout(() => setIsVisible(true), 3000);
+      }
+    });
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   const handleEnable = async () => {
-    const result = await requestNotificationPermission();
+    const result = await requestReminderPermission();
     setPermission(result);
 
-    if (result === "granted") {
+    if (isNativeReminders()) {
+      // Appli mobile : pas de notification de test ; en cas de refus, on dit où l'activer
+      if (result === "denied") toast(t("reminders.deniedHelp"));
+    } else if (result === "granted") {
       showNotification(t("notif.enabledTitle"), {
         body: t("notif.enabledText"),
       });

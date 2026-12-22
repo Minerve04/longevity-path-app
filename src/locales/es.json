@@ -327,7 +327,10 @@
       "tea": "Infusión"
     },
     "notifTitle": "Ulysse — Recordatorio",
-    "toastAt": "Recordatorio de las {{time}}"
+    "toastAt": "Recordatorio de las {{time}}",
+    "channelName": "Recordatorios",
+    "channelDescription": "Tus recordatorios diarios de Ulysse",
+    "deniedHelp": "Las notificaciones están bloqueadas. Para recibirlas, abre los ajustes de tu teléfono, luego Aplicaciones > Ulysse > Notificaciones, y permítelas."
   },
   "data": {
     "backupTitle": "Copia de seguridad",
@@ -355,13 +358,14 @@
       "notUlysse": "Este archivo no es una copia de Ulysse. Elige un archivo creado con «Exportar mis datos».",
       "newer": "Esta copia procede de una versión más reciente de Ulysse y no puede importarse aquí.",
       "empty": "Esta copia está vacía: no contiene ningún dato.",
-      "damaged": "Esta copia está dañada: contiene datos inesperados. No se ha modificado nada."
+      "damaged": "Esta copia está dañada: contiene datos inesperados. No se ha modificado nada.",
+      "export": "No se ha podido exportar. Inténtalo de nuevo."
     }
   },
   "privacy": {
     "device": {
       "title": "Tus datos se quedan en tu dispositivo",
-      "text": "Todo lo que introduces en Ulysse (días, objetivos, recordatorios, antojos, ajustes) se guarda únicamente en este navegador, en este dispositivo."
+      "text": "Todo lo que introduces en Ulysse (días, objetivos, recordatorios, antojos, ajustes) se guarda únicamente en este dispositivo."
     },
     "server": {
       "title": "Lo que introduces no se envía a ningún servidor",
@@ -383,7 +387,7 @@
       "title": "Editor y contacto",
       "text": "Ulysse está editado por MINERVE, SAS (sociedad francesa) con un capital de 200 €, 59 rue de Ponthieu, oficina 326, 75008 Paris, France, RCS Paris 944 175 835. Contacto: contact@outspan.so."
     },
-    "footer": "Si borras los datos del navegador o desinstalas la app, tus datos de Ulysse se eliminan con ellos."
+    "footer": "Si desinstalas la app o borras sus datos (en la web: los datos del sitio en tu navegador), tus datos de Ulysse se eliminan con ellos."
   },
   "notFound": {
     "text": "¡Vaya! Esta página no existe",

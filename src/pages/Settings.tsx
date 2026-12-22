@@ -14,6 +14,7 @@ import { loadElementLabels } from "@/lib/elements";
 import { DataSettings } from "@/components/DataSettings";
 import { LanguageSettings } from "@/components/LanguageSettings";
 import { PremiumLink } from "@/components/PremiumLink";
+import { APP_VERSION } from "@/lib/version";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
@@ -88,7 +89,7 @@ const SettingsPage = () => {
             </div>
             <div>
               <h2 className="text-[22px] leading-tight text-foreground">Ulysse</h2>
-              <p className="text-xs text-muted-foreground">{t("settings.version", { version: "1.1.0" })}</p>
+              <p className="text-xs text-muted-foreground">{t("settings.version", { version: APP_VERSION })}</p>
             </div>
           </div>
           <p className="text-xs text-muted-foreground">

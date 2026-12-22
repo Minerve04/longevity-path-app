@@ -1,4 +1,10 @@
+import { Capacitor } from "@capacitor/core";
 import i18n from "@/i18n";
+import {
+  getNativePermission,
+  isNativeReminders,
+  requestNativePermission,
+} from "@/lib/nativeReminders";
 
 // Notification permission status
 export type NotificationPermission = "granted" | "denied" | "default";
@@ -26,8 +32,24 @@ export const requestNotificationPermission = async (): Promise<NotificationPermi
   }
 };
 
-// Show a notification
+/**
+ * Permission des rappels : celle du téléphone dans l'appli mobile (demande
+ * explicite sur Android 13+), celle du navigateur sur le web.
+ */
+export const isReminderNotificationSupported = (): boolean =>
+  isNativeReminders() || isNotificationSupported();
+
+export const getReminderPermission = async (): Promise<NotificationPermission> =>
+  isNativeReminders() ? getNativePermission() : getNotificationPermission();
+
+/** À n'appeler qu'après une action de l'utilisateur. */
+export const requestReminderPermission = async (): Promise<NotificationPermission> =>
+  isNativeReminders() ? requestNativePermission() : requestNotificationPermission();
+
+// Show a notification (web seulement : dans l'appli mobile, les rappels sont des
+// notifications programmées par le téléphone, voir nativeReminders.ts)
 export const showNotification = (title: string, options?: NotificationOptions): void => {
+  if (Capacitor.isNativePlatform()) return;
   if (!isNotificationSupported() || Notification.permission !== "granted") return;
   
   const notification = new Notification(title, {
@@ -78,6 +100,7 @@ export const scheduleReminder = (id: string, title: string, time: string): void 
   // Clear existing reminder with same id
   cancelReminder(id);
   
+  if (Capacitor.isNativePlatform()) return;
   if (Notification.permission !== "granted") return;
   
   const msUntil = getMsUntilTime(time);

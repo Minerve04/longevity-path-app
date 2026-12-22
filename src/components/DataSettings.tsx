@@ -17,6 +17,17 @@ import { deliverFile } from "@/lib/download";
 import { toDateKey } from "@/lib/history";
 import i18n, { getLanguage } from "@/i18n";
 import { useTranslation } from "react-i18next";
+import { isNativeReminders, syncNativeReminders } from "@/lib/nativeReminders";
+
+/** Appli mobile : aligne les notifications programmées avant de recharger (sans effet sur le web). */
+const reloadAfterDataChange = async () => {
+  try {
+    await syncNativeReminders();
+  } catch {
+    // la synchronisation du démarrage prendra le relais
+  }
+  window.location.reload();
+};
 
 const formatDate = (iso: string): string => {
   const date = new Date(iso);
@@ -36,7 +47,13 @@ export const DataSettings = () => {
   const handleExport = () => {
     const backup = buildBackup();
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-    void deliverFile(blob, `ulysse-sauvegarde-${toDateKey()}.json`);
+    const filename = `ulysse-sauvegarde-${toDateKey()}.json`;
+    if (isNativeReminders()) {
+      // Appli mobile : le fichier passe par la feuille de partage du téléphone
+      deliverFile(blob, filename).catch(() => toast.error(t("data.errors.export")));
+      return;
+    }
+    void deliverFile(blob, filename);
     toast.success(t("data.exportedTitle"), {
       description: t("data.exported", { count: Object.keys(backup.data).length }),
     });
@@ -72,12 +89,12 @@ export const DataSettings = () => {
       setImportError(t("data.errors.full"));
       return;
     }
-    window.location.reload();
+    void reloadAfterDataChange();
   };
 
   const confirmClear = () => {
     clearAppData();
-    window.location.reload();
+    void reloadAfterDataChange();
   };
 
   return (

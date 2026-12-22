@@ -63,15 +63,14 @@ Dans `src/lib/premium.ts` :
 - `PREMIUM_FEATURES` : la liste des avantages. Chaque avantage a un `id` et un `textKey` (clé de traduction à créer dans les 4 fichiers de `src/locales/`). **Tant que la liste est vide, le lien « Ulysse Premium » reste masqué.**
 - `TERMS_URL` : adresse des conditions d'utilisation. Vide, l'écran utilise les conditions standard d'Apple sur iOS et n'affiche aucun lien sur Android.
 
-## 4. Générer les applis (sur un Mac)
+## 4. Générer les applis
 
-Les dossiers `ios/` et `android/` ne sont pas dans le dépôt. Ils se créent une fois :
+Le dossier `android/` est dans le dépôt (voir `docs/ANDROID.md`, où `launchMode="singleTop"` est déjà réglé). Le dossier `ios/` n'y est pas ; il se crée une fois, sur un Mac :
 
 ```
 npm install
 npm run build
 npx cap add ios
-npx cap add android
 ```
 
 Puis, après chaque modification du code web :
