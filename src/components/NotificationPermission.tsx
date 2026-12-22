@@ -58,7 +58,7 @@ const NotificationPermission = () => {
   if (!isVisible || isDismissed || permission !== "default") return null;
 
   return (
-    <div className="fixed top-4 left-4 right-4 z-50 animate-slide-up">
+    <div className="fixed top-safe-4 left-4 right-4 z-50 animate-slide-up">
       <div className="max-w-md mx-auto bg-card border border-border rounded-2xl p-4 shadow-soft">
         <div className="flex items-start gap-3">
           <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">

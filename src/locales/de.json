@@ -361,7 +361,8 @@
   "privacy": {
     "device": {
       "title": "Deine Daten bleiben auf deinem Gerät",
-      "text": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird nur in diesem Browser auf diesem Gerät gespeichert."
+      "text": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird nur in diesem Browser auf diesem Gerät gespeichert.",
+      "nativeText": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird in der App auf deinem Telefon gespeichert. Wenn du dein Telefon sicherst, kann diese Sicherung die Daten ebenfalls enthalten."
     },
     "server": {
       "title": "Nichts wird an einen Server gesendet",
@@ -379,7 +380,8 @@
       "title": "Herausgeber und Kontakt",
       "text": "Ulysse wird herausgegeben von MINERVE, SAS (französische Gesellschaft) mit einem Kapital von 200 €, 59 rue de Ponthieu, Büro 326, 75008 Paris, France, RCS Paris 944 175 835. Kontakt: contact@outspan.so."
     },
-    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht."
+    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht.",
+    "nativeFooter": "Wenn du die App deinstallierst, werden auch deine Ulysse-Daten gelöscht."
   },
   "notFound": {
     "text": "Hoppla! Diese Seite gibt es nicht",

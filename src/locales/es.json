@@ -361,7 +361,8 @@
   "privacy": {
     "device": {
       "title": "Tus datos se quedan en tu dispositivo",
-      "text": "Todo lo que introduces en Ulysse (días, objetivos, recordatorios, antojos, ajustes) se guarda únicamente en este navegador, en este dispositivo."
+      "text": "Todo lo que introduces en Ulysse (días, objetivos, recordatorios, antojos, ajustes) se guarda únicamente en este navegador, en este dispositivo.",
+      "nativeText": "Todo lo que introduces en Ulysse (días, objetivos, recordatorios, antojos, ajustes) se guarda en la app, en tu teléfono. Si haces una copia de seguridad del teléfono, esa copia también puede contener estos datos."
     },
     "server": {
       "title": "No se envía nada a ningún servidor",
@@ -379,7 +380,8 @@
       "title": "Editor y contacto",
       "text": "Ulysse está editado por MINERVE, SAS (sociedad francesa) con un capital de 200 €, 59 rue de Ponthieu, oficina 326, 75008 Paris, France, RCS Paris 944 175 835. Contacto: contact@outspan.so."
     },
-    "footer": "Si borras los datos del navegador o desinstalas la app, tus datos de Ulysse se eliminan con ellos."
+    "footer": "Si borras los datos del navegador o desinstalas la app, tus datos de Ulysse se eliminan con ellos.",
+    "nativeFooter": "Si desinstalas la app, tus datos de Ulysse se eliminan con ella."
   },
   "notFound": {
     "text": "¡Vaya! Esta página no existe",

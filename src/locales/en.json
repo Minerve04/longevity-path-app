@@ -361,7 +361,8 @@
   "privacy": {
     "device": {
       "title": "Your data stays on your device",
-      "text": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored only in this browser, on this device."
+      "text": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored only in this browser, on this device.",
+      "nativeText": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored in the app, on your phone. If you back up your phone, that backup may also contain this data."
     },
     "server": {
       "title": "Nothing is sent to a server",
@@ -379,7 +380,8 @@
       "title": "Publisher and contact",
       "text": "Ulysse is published by MINERVE, SAS (French company) with a share capital of €200, 59 rue de Ponthieu, office 326, 75008 Paris, France, RCS Paris 944 175 835. Contact: contact@outspan.so."
     },
-    "footer": "If you clear your browser data or uninstall the app, your Ulysse data is deleted with it."
+    "footer": "If you clear your browser data or uninstall the app, your Ulysse data is deleted with it.",
+    "nativeFooter": "If you uninstall the app, your Ulysse data is deleted with it."
   },
   "notFound": {
     "text": "Oops! This page doesn't exist",

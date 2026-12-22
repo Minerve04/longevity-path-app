@@ -340,7 +340,7 @@ const Stats = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background p-4 pb-24">
+    <div className="min-h-screen bg-background p-4 pt-safe-4 pb-24">
       <div className="max-w-md mx-auto space-y-6">
         <div className="text-center pt-4">
           <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">{t("stats.title")}</h1>

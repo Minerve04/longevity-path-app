@@ -10,6 +10,10 @@
 
 @layer base {
   :root {
+    /* Encoche et barres système (0 dans un navigateur classique) */
+    --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+    --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+
     /* Charte Outspan : vert forêt, sauge, touche dorée */
     --background: 0 0% 98%;               /* #FAFAFA */
     --foreground: 151.6 31.1% 12%;        /* #15281F vert forêt */
@@ -183,4 +187,11 @@
 /* Notifications (sonner) : même police que l'appli */
 [data-sonner-toaster] {
   font-family: 'Inter', system-ui, sans-serif;
+}
+
+@layer utilities {
+  .pt-safe-4 { padding-top: calc(1rem + var(--safe-top)); }
+  .top-safe-4 { top: calc(1rem + var(--safe-top)); }
+  .bottom-safe-16 { bottom: calc(4rem + var(--safe-bottom)); }
+  .h-safe-bottom { height: var(--safe-bottom); }
 }

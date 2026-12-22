@@ -13,7 +13,8 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === "development" && componentTagger(),
-    VitePWA({
+    // Versions natives : fichiers déjà dans l'appli, donc pas de service worker
+    mode !== "native" && VitePWA({
       registerType: "autoUpdate",
       includeAssets: [
         "favicon.ico",

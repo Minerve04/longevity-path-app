@@ -12,6 +12,7 @@ import i18n from "@/i18n";
 import { formatClock } from "@/lib/locale";
 import { getNotificationPermission, showNotification } from "@/lib/notifications";
 import { haptic } from "@/lib/haptics";
+import { isNative } from "@/lib/native";
 
 /**
  * Vérifie régulièrement les rappels dus.
@@ -30,6 +31,8 @@ export const ReminderRunner = () => {
         markFiredToday(reminder.id);
         // Déjà fait aujourd'hui : pas de rappel
         if (isReminderTaskDone(reminder)) return;
+        // Versions natives : le système affiche déjà la notification
+        if (isNative() && getNotificationPermission() === "granted") return;
         haptic("medium");
         const title = reminderTitle(reminder);
 

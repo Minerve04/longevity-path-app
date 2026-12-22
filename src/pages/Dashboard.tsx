@@ -497,7 +497,7 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-background pb-44">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4">
+      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-safe-4 pb-4">
         <div className="max-w-md mx-auto">
           <div className="flex items-end justify-between">
             <div>
@@ -763,7 +763,7 @@ const Dashboard = () => {
       </main>
 
       {/* CTA : Valider ma journée */}
-      <div className="fixed bottom-16 left-0 right-0 z-40 px-4 pb-3 pt-3 bg-background/95 backdrop-blur-xl">
+      <div className="fixed bottom-safe-16 left-0 right-0 z-40 px-4 pb-3 pt-3 bg-background/95 backdrop-blur-xl">
         <div className="max-w-md mx-auto">
           <button
             onClick={handleValidateDay}

@@ -40,7 +40,7 @@ export const BottomNav = () => {
         })}
       </div>
       {/* Safe area padding for mobile */}
-      <div className="h-safe-area-inset-bottom bg-background" />
+      <div className="h-safe-bottom bg-background" />
     </nav>
   );
 };

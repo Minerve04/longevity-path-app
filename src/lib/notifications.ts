@@ -1,21 +1,24 @@
 import i18n from "@/i18n";
+import { isNative, nativePermission, requestNativePermission } from "@/lib/native";
 
 // Notification permission status
 export type NotificationPermission = "granted" | "denied" | "default";
 
 // Check if notifications are supported
 export const isNotificationSupported = (): boolean => {
-  return "Notification" in window;
+  return isNative() || "Notification" in window;
 };
 
 // Get current permission status
 export const getNotificationPermission = (): NotificationPermission => {
+  if (isNative()) return nativePermission();
   if (!isNotificationSupported()) return "denied";
   return Notification.permission as NotificationPermission;
 };
 
 // Request notification permission
 export const requestNotificationPermission = async (): Promise<NotificationPermission> => {
+  if (isNative()) return requestNativePermission();
   if (!isNotificationSupported()) return "denied";
   
   try {
@@ -28,6 +31,8 @@ export const requestNotificationPermission = async (): Promise<NotificationPermi
 
 // Show a notification
 export const showNotification = (title: string, options?: NotificationOptions): void => {
+  // Versions natives : les rappels sont programmés par src/lib/native.ts
+  if (isNative()) return;
   if (!isNotificationSupported() || Notification.permission !== "granted") return;
   
   const notification = new Notification(title, {

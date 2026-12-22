@@ -1,0 +1,123 @@
+// Versions iPhone et Android (Capacitor). Sur le web, rien de ce fichier ne s'exécute.
+import { Capacitor } from "@capacitor/core";
+import { LocalNotifications } from "@capacitor/local-notifications";
+import { Preferences } from "@capacitor/preferences";
+import i18n, { LANGUAGE_KEY, setLanguage, type Language } from "@/i18n";
+import { listAppKeys } from "@/lib/storage";
+import {
+  areRemindersEnabled,
+  ensureDefaultReminders,
+  isReminderTaskDone,
+  loadReminders,
+  reminderTitle,
+} from "@/lib/reminders";
+import { planReminders } from "@/lib/reminder-plan";
+import type { NotificationPermission } from "@/lib/notifications";
+
+export const isNative = (): boolean => Capacitor.isNativePlatform();
+
+const CHANNEL_ID = "reminders";
+const MIRROR_KEY = "ulysse-data";
+
+let permission: NotificationPermission = "default";
+export const nativePermission = (): NotificationPermission => permission;
+
+const readPermission = (display: string): NotificationPermission =>
+  display === "granted" ? "granted" : display === "denied" ? "denied" : "default";
+
+const refreshPermission = async () => {
+  permission = readPermission((await LocalNotifications.checkPermissions()).display);
+};
+
+export const requestNativePermission = async (): Promise<NotificationPermission> => {
+  permission = readPermission((await LocalNotifications.requestPermissions()).display);
+  void syncNativeReminders();
+  return permission;
+};
+
+/* ---------- Rappels : programmés dans le système, appli fermée comprise ---------- */
+
+let queue: Promise<void> = Promise.resolve();
+
+const applyReminders = async () => {
+  const { notifications: pending } = await LocalNotifications.getPending();
+  if (pending.length > 0) {
+    await LocalNotifications.cancel({ notifications: pending.map(({ id }) => ({ id })) });
+  }
+  if (permission !== "granted" || !areRemindersEnabled()) return;
+
+  const plan = planReminders(loadReminders(), new Date(), (reminder) => isReminderTaskDone(reminder));
+  if (plan.length === 0) return;
+  await LocalNotifications.schedule({
+    notifications: plan.map(({ id, reminder, at }) => ({
+      id,
+      title: i18n.t("reminders.notifTitle"),
+      body: reminderTitle(reminder),
+      channelId: CHANNEL_ID,
+      schedule: { at, allowWhileIdle: true },
+    })),
+  });
+};
+
+/** Reprogramme tous les rappels ; les appels se suivent sans se chevaucher. */
+export const syncNativeReminders = (): Promise<void> => {
+  if (!isNative()) return Promise.resolve();
+  queue = queue.then(applyReminders).catch((error) => {
+    console.error("Rappels non programmés", error);
+  });
+  return queue;
+};
+
+/* ---------- Copie de sécurité : iOS peut vider le stockage web s'il manque de place ---------- */
+
+const saveMirror = async () => {
+  const data: Record<string, string> = {};
+  [...listAppKeys(), LANGUAGE_KEY].forEach((key) => {
+    const value = localStorage.getItem(key);
+    if (value !== null) data[key] = value;
+  });
+  await Preferences.set({ key: MIRROR_KEY, value: JSON.stringify(data) });
+};
+
+const restoreMirror = async () => {
+  if (listAppKeys().length > 0) return;
+  const { value } = await Preferences.get({ key: MIRROR_KEY });
+  if (!value) return;
+  const data = JSON.parse(value) as Record<string, string>;
+  Object.entries(data).forEach(([key, item]) => localStorage.setItem(key, item));
+  if (data[LANGUAGE_KEY]) setLanguage(data[LANGUAGE_KEY] as Language);
+};
+
+/** À appeler après un effacement volontaire, pour que les données ne reviennent pas. */
+export const clearMirror = async (): Promise<void> => {
+  if (isNative()) await Preferences.remove({ key: MIRROR_KEY });
+};
+
+/** Prépare la version native avant le premier affichage. */
+export const initNative = async (): Promise<void> => {
+  if (!isNative()) return;
+  document.documentElement.classList.add("native");
+  await restoreMirror().catch((error) => console.error("Copie de sécurité illisible", error));
+  ensureDefaultReminders();
+  await refreshPermission().catch(() => undefined);
+  if (Capacitor.getPlatform() === "android") {
+    await LocalNotifications.createChannel({
+      id: CHANNEL_ID,
+      name: i18n.t("reminders.title"),
+      importance: 4,
+    }).catch(() => undefined);
+  }
+  void syncNativeReminders();
+
+  window.addEventListener("hero-reminders-changed", () => void syncNativeReminders());
+  i18n.on("languageChanged", () => void syncNativeReminders());
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      void saveMirror().catch(() => undefined);
+      void syncNativeReminders();
+    } else {
+      // L'autorisation a pu changer dans les réglages du téléphone
+      void refreshPermission().catch(() => undefined).then(syncNativeReminders);
+    }
+  });
+};

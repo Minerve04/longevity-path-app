@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Backup, buildBackup, clearAppData, importBackup, parseBackup } from "@/lib/storage";
 import { deliverFile } from "@/lib/download";
+import { clearMirror } from "@/lib/native";
 import { toDateKey } from "@/lib/history";
 import i18n, { getLanguage } from "@/i18n";
 import { useTranslation } from "react-i18next";
@@ -75,8 +76,9 @@ export const DataSettings = () => {
     window.location.reload();
   };
 
-  const confirmClear = () => {
+  const confirmClear = async () => {
     clearAppData();
+    await clearMirror().catch(() => undefined);
     window.location.reload();
   };
 

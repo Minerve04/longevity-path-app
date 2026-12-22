@@ -32,7 +32,7 @@ const SettingsPage = () => {
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4">
+      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-safe-4 pb-4">
         <div className="max-w-md mx-auto">
           <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">{t("nav.settings")}</h1>
           <p className="text-xs text-muted-foreground">{t("settings.subtitle")}</p>

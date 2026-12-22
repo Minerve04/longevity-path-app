@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { X, Download, Share } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { isNative } from "@/lib/native";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -25,6 +26,9 @@ const PWAInstallPrompt = () => {
   const [showIOSInstructions, setShowIOSInstructions] = useState(false);
 
   useEffect(() => {
+    // Déjà une vraie appli : rien à installer
+    if (isNative()) return;
+
     // Check if already dismissed this session
     const dismissed = sessionStorage.getItem("pwa-install-dismissed");
     if (dismissed) {

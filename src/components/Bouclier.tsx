@@ -251,8 +251,8 @@ export const Bouclier = () => {
               onDark ? "bg-primary text-primary-foreground" : "bg-background"
             }`}
             style={{
-              paddingTop: "env(safe-area-inset-top)",
-              paddingBottom: "env(safe-area-inset-bottom)",
+              paddingTop: "var(--safe-top)",
+              paddingBottom: "var(--safe-bottom)",
             }}
           >
             <div className="flex items-center justify-between px-4 pt-3 max-w-md w-full mx-auto">
