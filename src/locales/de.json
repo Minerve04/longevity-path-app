@@ -554,5 +554,16 @@
     "noResult": "Kein Vorschlag. Du kannst ein eigenes anlegen.",
     "back": "Zurück zu den Vorschlägen",
     "supplementNote": "Frag ärztlich oder in der Apotheke nach, bevor du ein Nahrungsergänzungsmittel beginnst."
+  },
+  "share": {
+    "button": "Meinen Monat teilen",
+    "streak_one": "{{count}} Tag in Folge",
+    "streak_other": "{{count}} Tage in Folge",
+    "month": "Mein Monat",
+    "fullDays_one": "{{count}} Tag zu 100 % geschafft",
+    "fullDays_other": "{{count}} Tage zu 100 % geschafft",
+    "footer": "Bleib fit. Bleib auf Kurs. · outspan.so",
+    "message": "Mein Monat mit Ulysse. Bleib fit, bleib auf Kurs: https://outspan.so/de",
+    "error": "Teilen hat nicht geklappt. Versuch es noch einmal."
   }
 }

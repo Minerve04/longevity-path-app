@@ -554,5 +554,16 @@
     "noResult": "No suggestions. You can create your own.",
     "back": "Back to suggestions",
     "supplementNote": "Ask a doctor or pharmacist before you start a supplement."
+  },
+  "share": {
+    "button": "Share my month",
+    "streak_one": "{{count}}-day streak",
+    "streak_other": "{{count}}-day streak",
+    "month": "My month",
+    "fullDays_one": "{{count}} day at 100%",
+    "fullDays_other": "{{count}} days at 100%",
+    "footer": "Stay fit. Stay on course. · outspan.so",
+    "message": "My month with Ulysse. Stay fit, stay on course: https://outspan.so/en",
+    "error": "Sharing didn't work. Please try again."
   }
 }

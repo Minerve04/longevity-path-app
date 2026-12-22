@@ -51,6 +51,7 @@ import { loadElementLabels, loadHiddenElements } from "@/lib/elements";
 import { computeProgress, counterSteps } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
 import { StreakBadge } from "@/components/StreakBadge";
+import { maybeAskForReview } from "@/lib/review";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { haptic } from "@/lib/haptics";
 import { Bouclier } from "@/components/Bouclier";
@@ -376,6 +377,12 @@ const Dashboard = () => {
           : t("dashboard.toast.firstDay"),
     });
   };
+
+  // Après 7 jours de série, une seule demande d'avis sur le store (laissons d'abord passer la fête)
+  useEffect(() => {
+    const timer = window.setTimeout(() => void maybeAskForReview(streak), 2500);
+    return () => window.clearTimeout(timer);
+  }, [streak]);
 
   // Historique du jour tenu à jour en continu
   useEffect(() => {

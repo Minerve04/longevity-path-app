@@ -554,5 +554,16 @@
     "noResult": "Aucune suggestion. Tu peux créer le tien.",
     "back": "Retour aux suggestions",
     "supplementNote": "Demande conseil à un médecin ou à un pharmacien avant de commencer un complément."
+  },
+  "share": {
+    "button": "Partager mon mois",
+    "streak_one": "{{count}} jour de série",
+    "streak_other": "{{count}} jours de série",
+    "month": "Mon mois",
+    "fullDays_one": "{{count}} journée réussie à 100 %",
+    "fullDays_other": "{{count}} journées réussies à 100 %",
+    "footer": "Reste en forme. Garde le cap. · outspan.so",
+    "message": "Mon mois avec Ulysse. Reste en forme, garde le cap : https://outspan.so",
+    "error": "Le partage n'a pas pu se faire. Réessaie."
   }
 }

@@ -3,6 +3,7 @@ import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from "recharts
 import { Flame, Target, TrendingUp, Pill, Dumbbell, Sparkles } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
 import { MonthHeatmap } from "@/components/MonthHeatmap";
+import { ShareMonthButton } from "@/components/ShareMonthButton";
 import { MonthNavigator } from "@/components/MonthNavigator";
 import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
@@ -372,6 +373,7 @@ const Stats = () => {
 
         <PersonalRecords />
         <MonthHeatmap year={viewYear} month={viewMonth} />
+        <ShareMonthButton year={viewYear} month={viewMonth} />
         <WeeklyTrend />
         <BouclierStats />
 

@@ -554,5 +554,16 @@
     "noResult": "No hay sugerencias. Puedes crear el tuyo.",
     "back": "Volver a las sugerencias",
     "supplementNote": "Consulta a un médico o farmacéutico antes de empezar un suplemento."
+  },
+  "share": {
+    "button": "Compartir mi mes",
+    "streak_one": "{{count}} día seguido",
+    "streak_other": "{{count}} días seguidos",
+    "month": "Mi mes",
+    "fullDays_one": "{{count}} día al 100 %",
+    "fullDays_other": "{{count}} días al 100 %",
+    "footer": "Mantente en forma. Mantén el rumbo. · outspan.so",
+    "message": "Mi mes con Ulysse. Mantente en forma, mantén el rumbo: https://outspan.so/es",
+    "error": "No se ha podido compartir. Inténtalo de nuevo."
   }
 }
