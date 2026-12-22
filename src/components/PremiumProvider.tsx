@@ -15,6 +15,9 @@ import {
   restorePurchases,
 } from "@/lib/purchases";
 
+/** Au-delà, on affiche une erreur avec « Réessayer » plutôt qu'un chargement sans fin. */
+const LOAD_TIMEOUT_MS = 20_000;
+
 /**
  * Statut premium de l'appli. Sur le web (ou sans clé RevenueCat), le statut est
  * « unavailable » dès le départ et rien n'est chargé. isPremium n'est jamais
@@ -36,6 +39,11 @@ export const PremiumProvider = ({ children }: { children: ReactNode }) => {
 
     setStatus("loading");
     setErrorKind(null);
+    const timeout = setTimeout(() => {
+      if (cancelled) return;
+      setErrorKind("other");
+      setStatus((current) => (current === "loading" ? "error" : current));
+    }, LOAD_TIMEOUT_MS);
     (async () => {
       try {
         if (!(await initPurchases())) {
@@ -58,11 +66,14 @@ export const PremiumProvider = ({ children }: { children: ReactNode }) => {
         if (cancelled) return;
         setErrorKind(classifyError(error) === "offline" ? "offline" : "other");
         setStatus("error");
+      } finally {
+        clearTimeout(timeout);
       }
     })();
 
     return () => {
       cancelled = true;
+      clearTimeout(timeout);
       stopListening?.();
     };
   }, [available, attempt]);

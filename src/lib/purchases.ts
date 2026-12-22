@@ -99,11 +99,18 @@ export const getAvailability = (): Availability => {
   return { available: true, platform, apiKey };
 };
 
-let sdkPromise: Promise<PurchasesPlugin | null> | null = null;
+/**
+ * Le plugin est toujours transporté dans un objet, jamais renvoyé seul par une
+ * fonction async : JavaScript appellerait Purchases.then(), que Capacitor transmet
+ * au téléphone, et l'attente ne se terminerait jamais.
+ */
+type SdkBox = { purchases: PurchasesPlugin };
+
+let sdkPromise: Promise<SdkBox | null> | null = null;
 let lastCustomerInfo: CustomerInfo | null = null;
 
 /** Charge et configure le SDK une seule fois. null = indisponible. */
-const getSdk = (): Promise<PurchasesPlugin | null> => {
+const getSdk = (): Promise<SdkBox | null> => {
   if (!sdkPromise) {
     sdkPromise = (async () => {
       const availability = getAvailability();
@@ -115,7 +122,7 @@ const getSdk = (): Promise<PurchasesPlugin | null> => {
         diagnosticsEnabled: false,
         adTrackingEnabled: false,
       });
-      return Purchases;
+      return { purchases: Purchases };
     })();
     // Un échec de configuration ne doit pas bloquer une nouvelle tentative.
     sdkPromise.catch(() => {
@@ -138,7 +145,7 @@ const remember = (info: CustomerInfo): boolean => {
 
 /** Statut premium lu dans customerInfo.entitlements.active. */
 export const getPremiumStatus = async (): Promise<boolean> => {
-  const sdk = await getSdk();
+  const sdk = (await getSdk())?.purchases;
   if (!sdk) return false;
   const { customerInfo } = await sdk.getCustomerInfo();
   return remember(customerInfo);
@@ -148,7 +155,7 @@ export const getPremiumStatus = async (): Promise<boolean> => {
 export const onPremiumChange = async (
   listener: (isPremium: boolean) => void
 ): Promise<() => void> => {
-  const sdk = await getSdk();
+  const sdk = (await getSdk())?.purchases;
   if (!sdk) return () => {};
   const id = await sdk.addCustomerInfoUpdateListener((info) => listener(remember(info)));
   return () => {
@@ -188,7 +195,7 @@ const INTRO_ELIGIBLE = 2;
 
 /** Offre courante de RevenueCat, formule annuelle en premier. null s'il n'y en a pas. */
 export const getCurrentOffering = async (): Promise<PremiumOffering | null> => {
-  const sdk = await getSdk();
+  const sdk = (await getSdk())?.purchases;
   if (!sdk) return null;
   const { current } = await sdk.getOfferings();
   if (!current || current.availablePackages.length === 0) return null;
@@ -254,7 +261,7 @@ export const classifyError = (error: unknown): FailureKind => {
 /** Achat d'une formule. L'annulation par l'utilisateur n'est pas une erreur. */
 export const purchasePlan = async (plan: PremiumPlan): Promise<PurchaseResult> => {
   try {
-    const sdk = await getSdk();
+    const sdk = (await getSdk())?.purchases;
     if (!sdk) return { outcome: "error" };
     const { customerInfo } = await sdk.purchasePackage({ aPackage: plan.pkg });
     return { outcome: "purchased", isPremium: remember(customerInfo) };
@@ -266,7 +273,7 @@ export const purchasePlan = async (plan: PremiumPlan): Promise<PurchaseResult> =
 /** Restauration des achats du compte App Store / Google Play. */
 export const restorePurchases = async (): Promise<RestoreResult> => {
   try {
-    const sdk = await getSdk();
+    const sdk = (await getSdk())?.purchases;
     if (!sdk) return { outcome: "error" };
     const { customerInfo } = await sdk.restorePurchases();
     return { outcome: "restored", isPremium: remember(customerInfo) };
@@ -287,7 +294,7 @@ export const openSubscriptionManagement = async (): Promise<boolean> => {
   let url = lastCustomerInfo?.managementURL ?? null;
   if (!url) {
     try {
-      const sdk = await getSdk();
+      const sdk = (await getSdk())?.purchases;
       if (sdk) url = (await sdk.getCustomerInfo()).customerInfo.managementURL;
     } catch {
       url = null;

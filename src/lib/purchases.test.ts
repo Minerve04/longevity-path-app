@@ -14,6 +14,9 @@ const sdk = vi.hoisted(() => ({
     checkTrialOrIntroductoryPriceEligibility: vi.fn(),
     setAttributes: vi.fn(),
     logIn: vi.fn(),
+    // Un vrai plugin Capacitor répond à TOUT nom, « then » compris : renvoyé tel quel
+    // par une fonction async, il est pris pour une promesse qui n'aboutit jamais.
+    then: vi.fn(),
   },
 }));
 const device = vi.hoisted(() => ({ native: false, platform: "web" }));
