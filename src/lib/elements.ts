@@ -2,6 +2,8 @@
 // Masquer un élément ne supprime aucune donnée : il n'est simplement plus affiché
 // ni compté dans le pourcentage du jour.
 
+import i18n from "@/i18n";
+
 const HIDDEN_KEY = "hero-hidden-elements";
 
 export type ElementId =
@@ -17,20 +19,22 @@ export type ElementId =
 
 export interface DefaultElement {
   id: ElementId;
-  label: string;
   group: "sport" | "supplement";
 }
 
+/** Nom d'origine d'un élément, dans la langue active. */
+export const defaultElementLabel = (id: ElementId): string => i18n.t(`elements.${id}`);
+
 export const DEFAULT_ELEMENTS: DefaultElement[] = [
-  { id: "pushups", label: "Pompes", group: "sport" },
-  { id: "abs", label: "Abdos", group: "sport" },
-  { id: "squats", label: "Squats", group: "sport" },
-  { id: "footing", label: "Footing", group: "sport" },
-  { id: "bike", label: "Vélo", group: "sport" },
-  { id: "codLiverOil", label: "Huile de foie de morue", group: "supplement" },
-  { id: "pumpkinOil", label: "Huile de courge", group: "supplement" },
-  { id: "garlicCapsule", label: "Gélule d'ail", group: "supplement" },
-  { id: "antioxidantTea", label: "Tisane antioxydante", group: "supplement" },
+  { id: "pushups", group: "sport" },
+  { id: "abs", group: "sport" },
+  { id: "squats", group: "sport" },
+  { id: "footing", group: "sport" },
+  { id: "bike", group: "sport" },
+  { id: "codLiverOil", group: "supplement" },
+  { id: "pumpkinOil", group: "supplement" },
+  { id: "garlicCapsule", group: "supplement" },
+  { id: "antioxidantTea", group: "supplement" },
 ];
 
 const KNOWN = new Set<string>(DEFAULT_ELEMENTS.map((e) => e.id));
@@ -59,7 +63,9 @@ export const MAX_LABEL_LENGTH = 40;
 export type ElementLabels = Record<ElementId, string>;
 
 const defaultLabels = (): ElementLabels =>
-  Object.fromEntries(DEFAULT_ELEMENTS.map((e) => [e.id, e.label])) as ElementLabels;
+  Object.fromEntries(
+    DEFAULT_ELEMENTS.map((e) => [e.id, defaultElementLabel(e.id)])
+  ) as ElementLabels;
 
 const readCustomLabels = (): Partial<ElementLabels> => {
   try {

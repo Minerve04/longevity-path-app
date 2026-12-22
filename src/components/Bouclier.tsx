@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Shield, X, ArrowRight, Footprints, Wind, GlassWater, Phone, LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -89,6 +90,7 @@ const primaryBtn = "w-full h-[54px] text-base font-medium";
 const quietBtn = "w-full h-12 text-base font-medium";
 
 export const Bouclier = () => {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [session, setSession] = useState<BouclierSession | null>(null);
   const [done, setDone] = useState<CravingOutcome | null>(null);
@@ -348,7 +350,7 @@ export const Bouclier = () => {
                           {trigger.emoji}
                         </span>
                         <span className="block text-base font-medium text-foreground">
-                          {trigger.label}
+                          {t(`bouclier.triggers.${trigger.id}`)}
                         </span>
                       </button>
                     ))}
@@ -406,7 +408,7 @@ export const Bouclier = () => {
                             </span>
                             <span className="flex-1">
                               <span className="flex items-center gap-2 text-base font-medium text-foreground">
-                                {item.label}
+                                {t(`bouclier.missions.${item.id}.label`)}
                                 {item.recommended && (
                                   <span className="rounded-full bg-primary text-primary-foreground text-[11px] font-medium px-2.5 py-0.5">
                                     Recommandé
@@ -414,7 +416,7 @@ export const Bouclier = () => {
                                 )}
                               </span>
                               <span className="block text-xs text-muted-foreground">
-                                {item.hint}
+                                {t(`bouclier.missions.${item.id}.hint`)}
                               </span>
                             </span>
                           </button>
@@ -459,14 +461,14 @@ export const Bouclier = () => {
                         </span>
                         {mission && (
                           <span className="mt-1 text-sm font-medium text-muted-foreground">
-                            {mission.label}
+                            {t(`bouclier.missions.${mission.id}.label`)}
                           </span>
                         )}
                       </div>
                     </div>
                     {mission && (
                       <p className="text-center text-base text-muted-foreground">
-                        {mission.hint}
+                        {t(`bouclier.missions.${mission.id}.hint`)}
                       </p>
                     )}
                     {plan && <PlanCard plan={plan} />}

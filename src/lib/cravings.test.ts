@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   Craving,
-  DEFAULT_PHRASE,
+  getDefaultPhrase,
   TIMER_MS,
   getCravingStats,
   getPhrase,
@@ -93,7 +93,7 @@ describe("timer", () => {
 
 describe("settings", () => {
   it("uses the default phrase until the user writes their own", () => {
-    expect(getPhrase()).toBe(DEFAULT_PHRASE);
+    expect(getPhrase()).toBe(getDefaultPhrase());
     saveBouclierSettings({ phrase: "  Je suis plus fort que ça.  ", plan: "" });
     expect(getPhrase()).toBe("Je suis plus fort que ça.");
   });

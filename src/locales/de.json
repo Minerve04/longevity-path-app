@@ -1,0 +1,395 @@
+{
+  "app": {
+    "tagline": "Widerstehe dem Heißhunger, lebe länger",
+    "logoAlt": "Ulysse-Logo"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "add": "Hinzufügen",
+    "delete": "Löschen",
+    "close": "Schließen",
+    "name": "Name",
+    "days_one": "{{count}} Tag",
+    "days_other": "{{count}} Tage"
+  },
+  "nav": {
+    "today": "Heute",
+    "stats": "Statistik",
+    "settings": "Einstellungen"
+  },
+  "elements": {
+    "pushups": "Liegestütze",
+    "abs": "Sit-ups",
+    "squats": "Kniebeugen",
+    "footing": "Joggen",
+    "bike": "Radfahren",
+    "codLiverOil": "Lebertran",
+    "pumpkinOil": "Kürbiskernöl",
+    "garlicCapsule": "Knoblauchkapsel",
+    "antioxidantTea": "Antioxidativer Kräutertee"
+  },
+  "dashboard": {
+    "setGoals": "Meine Ziele anpassen",
+    "noStreak": "Noch keine Serie",
+    "streak_one": "Serie · {{count}} Tag",
+    "streak_other": "Serie · {{count}} Tage",
+    "actionsDone": "{{done}}/{{total}} Aktionen heute erledigt",
+    "sections": {
+      "cure": "Kur-Aufgaben",
+      "sport": "Sport",
+      "nutrition": "Ernährung & Supplemente"
+    },
+    "validate": "Tag abschließen",
+    "validated": "Tag abgeschlossen!",
+    "toast": {
+      "validatedTitle": "Bravo! Tag abgeschlossen",
+      "streak_one": "{{count}} Tag in Folge. Weiter so!",
+      "streak_other": "{{count}} Tage in Folge. Weiter so!",
+      "firstDay": "Deine Energie steigt. Komm morgen wieder und starte deine Serie.",
+      "sportTitle": "Sport bei 100 %!",
+      "sportText": "Dein Körper sagt Danke 💪",
+      "nutritionTitle": "Ernährung bei 100 %!",
+      "nutritionText": "Alle Supplemente sind genommen 🥗",
+      "cureTitle": "Kur bei 100 %!",
+      "cureText": "Perfekt drangeblieben ✨"
+    }
+  },
+  "counter": {
+    "reset": "{{label}} auf null zurücksetzen"
+  },
+  "timer": {
+    "reset": "Timer für {{label}} zurücksetzen",
+    "pause": "Pause",
+    "start": "Starten",
+    "markDone": "{{label}} als erledigt markieren"
+  },
+  "item": {
+    "move": "{{label}} verschieben",
+    "edit": "{{label}} bearbeiten",
+    "remove": "{{label}} löschen",
+    "addExercise": "Übung hinzufügen",
+    "addSupplement": "Supplement hinzufügen",
+    "editExercise": "Übung bearbeiten",
+    "editSupplement": "Supplement bearbeiten",
+    "placeholderExercise": "z. B. Klimmzüge, Plank…",
+    "placeholderSupplement": "z. B. Vitamin D, Gläser Wasser…",
+    "tracking": "Erfassung",
+    "checkbox": "Abhaken",
+    "counter": "Zähler",
+    "goalPerDay": "Tagesziel",
+    "goalPlaceholder": "z. B. 50",
+    "goalInvalid": "Gib eine ganze Zahl zwischen 1 und 100.000 ein.",
+    "goalHelp": "Zählt anteilig zum Ziel für deinen Tag."
+  },
+  "cure": {
+    "activate": "Kur aktivieren",
+    "active": "{{name}} aktiv",
+    "programs": "Kurprogramme",
+    "new": "Neu",
+    "custom": "Eigene",
+    "meta_one": "{{description}} • {{count}} Tag",
+    "meta_other": "{{description}} • {{count}} Tage",
+    "deactivate": "Deaktivieren",
+    "activateBtn": "Aktivieren",
+    "editAria": "Kur {{name}} bearbeiten",
+    "deleteAria": "Kur {{name}} löschen",
+    "editTitle": "Kur bearbeiten",
+    "createTitle": "Kur erstellen",
+    "namePlaceholder": "z. B. Spirulina",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "z. B. Belebendes Superfood",
+    "duration": "Dauer (Tage)",
+    "tasks": "Tägliche Aufgaben",
+    "taskPlaceholder": "Aufgabe {{n}}",
+    "removeTask": "Aufgabe {{n}} entfernen",
+    "addTask": "Aufgabe hinzufügen",
+    "create": "Kur erstellen",
+    "defaultDescription": "Eigene Kur"
+  },
+  "cures": {
+    "gingembre": {
+      "name": "Ingwer",
+      "description": "Natürlicher Entzündungshemmer",
+      "task": "Ingwer einnehmen"
+    },
+    "curcuma": {
+      "name": "Kurkuma",
+      "description": "Starkes Antioxidans",
+      "task": "Kurkuma einnehmen"
+    },
+    "propolis": {
+      "name": "Propolis",
+      "description": "Stärkt die Abwehrkräfte",
+      "task": "Propolis einnehmen"
+    },
+    "rhodiola": {
+      "name": "Rhodiola",
+      "description": "Adaptogen gegen Stress",
+      "task": "Rhodiola einnehmen"
+    },
+    "chana": {
+      "name": "Chana",
+      "description": "Hormonelles Gleichgewicht",
+      "task": "Chana einnehmen"
+    },
+    "reishi": {
+      "name": "Reishi",
+      "description": "Adaptogener Pilz",
+      "task": "Reishi einnehmen"
+    }
+  },
+  "goals": {
+    "title": "Ziele anpassen",
+    "goalFor": "Ziel: {{label}}",
+    "durationFor": "Dauer: {{label}}",
+    "decrease": "{{label}} verringern",
+    "increase": "{{label}} erhöhen",
+    "reps": "Wiederholungen",
+    "minutes": "Minuten",
+    "minShort": "Min."
+  },
+  "bouclier": {
+    "name": "Schild",
+    "cta": "Ich habe Heißhunger",
+    "ctaSub": "Widerstehe den Sirenen: Öffne deinen Schild",
+    "stepAria": "Schritt {{n}} von 4",
+    "quit": "Schild schließen",
+    "steps": {
+      "stop": "Stopp",
+      "trigger": "Was ist gerade los?",
+      "hunger": "Wenn du wirklich Hunger hast, iss",
+      "mission": "Halte 10 Minuten durch",
+      "timer": "Halte 10 Minuten durch",
+      "check": "Und?"
+    },
+    "defaultPhrase": "Dieser Heißhunger geht vorbei. Halte 10 Minuten durch.",
+    "continue": "Weiter",
+    "triggers": {
+      "faim": "Hunger",
+      "stress": "Stress",
+      "ennui": "Langeweile",
+      "fatigue": "Müdigkeit",
+      "habitude": "Gewohnheit",
+      "autre": "Anderes"
+    },
+    "hungerIntro": "Hunger ist kein Heißhunger, den du bekämpfen musst. Ein paar einfache Ideen:",
+    "snacks": {
+      "fruit": "Ein Stück Obst",
+      "yogurt": "Ein Naturjoghurt",
+      "nuts": "Eine Handvoll Nüsse",
+      "bread": "Eine Scheibe Vollkornbrot"
+    },
+    "snackYes": "Ich esse einen Snack",
+    "snackNo": "Es ist eher Heißhunger",
+    "missionIntro": "Wähle eine Mission für diese 10 Minuten.",
+    "recommended": "Empfohlen",
+    "missions": {
+      "marche": {
+        "label": "Zügiger Spaziergang",
+        "hint": "Draußen oder im Flur, mit flottem Schritt"
+      },
+      "respiration": {
+        "label": "Atmen",
+        "hint": "4 Sekunden einatmen, 6 Sekunden ausatmen"
+      },
+      "eau": {
+        "label": "Glas Wasser",
+        "hint": "Ein großes Glas, in kleinen Schlucken"
+      },
+      "appel": {
+        "label": "Jemanden anrufen",
+        "hint": "Ein paar Minuten, um auf andere Gedanken zu kommen"
+      }
+    },
+    "timeLeft": "Verbleibende Zeit: {{time}}",
+    "alreadyPassed": "Schon vorbei",
+    "checkIntro": "Die 10 Minuten sind um. Wie steht es um deinen Heißhunger?",
+    "passed": "Es ist vorbei",
+    "more": "Noch 10 Min.",
+    "ate": "Ich esse etwas davon, und das ist okay",
+    "done": {
+      "passed": {
+        "title": "Es ist vorbei",
+        "text": "Bravo, du hast die Welle vorbeiziehen lassen. Das ist in deinem Schild vermerkt."
+      },
+      "snack": {
+        "title": "Gute Idee",
+        "text": "Auf deinen Hunger zu hören heißt, gut für dich zu sorgen. Guten Appetit!"
+      },
+      "ate": {
+        "title": "Kein Problem",
+        "text": "Genieß es, und wir machen weiter."
+      }
+    },
+    "finish": "Fertig",
+    "myPlan": "Mein Plan",
+    "settings": {
+      "subtitle": "Deine Worte für Heißhunger-Momente",
+      "phrase": "Mein Satz",
+      "phraseHelp": "Wird groß angezeigt, wenn du den Schild öffnest.",
+      "planPlaceholder": "Wenn ich nach dem Mittagessen Lust auf Süßes habe, dann gehe ich spazieren",
+      "planHelp": "Im Format „Wenn … dann …“. Du siehst ihn während der 10 Minuten."
+    },
+    "stats": {
+      "overcome": "Überwundener Heißhunger",
+      "last30": "Letzte 30 Tage",
+      "allTime": "Seit Beginn",
+      "topSlot": "Häufigste Uhrzeit",
+      "topTrigger": "Häufigster Auslöser",
+      "slot": "{{start}} – {{end}}",
+      "notEnough": "Noch ein paar Einsätze, dann siehst du deine kritischen Uhrzeiten."
+    }
+  },
+  "stats": {
+    "title": "Statistik",
+    "subtitle": "Dein Fortschritt",
+    "noDataMonth": "Keine Daten für diesen Monat",
+    "streakGlobal": "Aktuelle Serie (gesamt)",
+    "completion": "Erfüllung",
+    "thisMonth": "diesen Monat",
+    "goal": "Ziel: {{value}}",
+    "total": "Gesamt: {{value}}",
+    "exercises": "Übungen",
+    "supplements": "Supplemente",
+    "cures": "Kuren",
+    "noExercises": "Keine Übungsdaten für diesen Monat",
+    "noSupplements": "Keine Supplement-Daten für diesen Monat",
+    "activeDays": "Aktive Tage:",
+    "fullDays": "100-%-Tage:",
+    "records": {
+      "title": "Persönliche Rekorde",
+      "rule": "Ein Tag zählt für die Serie ab {{threshold}} % Erfüllung.",
+      "current": "Aktuelle Serie",
+      "best": "Beste Serie",
+      "validated": "Abgeschlossene Tage"
+    },
+    "heatmapNoData": "Keine Daten in diesem Monat",
+    "weekTitle": "Letzte 7 Tage",
+    "weekAvg": "Ø {{value}} %",
+    "prevYear": "Vorheriges Jahr",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "nextYear": "Nächstes Jahr"
+  },
+  "settings": {
+    "subtitle": "Passe die App an dich an",
+    "goals": "Ziele",
+    "modify": "Ändern",
+    "version": "Version {{version}}",
+    "disclaimer": "Ulysse ist ein Wellness-Tool und ersetzt keinen ärztlichen Rat.",
+    "privacy": "Datenschutz"
+  },
+  "language": {
+    "title": "Sprache",
+    "subtitle": "Wähle die Sprache der App"
+  },
+  "elementsSettings": {
+    "title": "Meine Elemente",
+    "help": "Benenne sie um oder blende sie aus. Ein ausgeblendetes Element zählt nicht mehr für deinen Tag. Dein Verlauf bleibt erhalten.",
+    "sport": "Sport",
+    "supplements": "Supplemente",
+    "rename": "{{label}} umbenennen",
+    "renameTitle": "Element umbenennen",
+    "renameHelp": "Nur der Name ändert sich: Verlauf und Statistik bleiben gleich.",
+    "backTo": "Zurück zu „{{label}}“"
+  },
+  "routine": {
+    "title": "Standardroutine",
+    "summary": "{{exercises}} Übungen • {{supplements}} Supplemente • {{tasks}} Kur-Aufgaben",
+    "empty": "Speichere deine übliche Einrichtung",
+    "apply": "Übernehmen",
+    "savedTitle": "Routine gespeichert",
+    "savedText": "Du kannst jeden Tag mit dieser Einrichtung starten.",
+    "none": "Noch keine Routine gespeichert",
+    "applied": "Tag aus deiner Routine neu gestartet"
+  },
+  "reminders": {
+    "title": "Erinnerungen",
+    "system": "Systembenachrichtigungen aktiv",
+    "inApp": "Erinnerungen in der App",
+    "enable": "Erinnerungen aktivieren",
+    "empty": "Keine Erinnerungen eingerichtet",
+    "enableOne": "Erinnerung {{title}} aktivieren",
+    "editOne": "Erinnerung {{title}} bearbeiten",
+    "deleteOne": "Erinnerung {{title}} löschen",
+    "add": "Erinnerung hinzufügen",
+    "deleteTitle": "Diese Erinnerung löschen?",
+    "deleteText": "Du wirst nicht mehr an „{{title}}“ erinnert.",
+    "editTitle": "Erinnerung bearbeiten",
+    "newTitle": "Neue Erinnerung",
+    "fieldTitle": "Titel der Erinnerung",
+    "placeholder": "z. B. Vitamine nehmen",
+    "time": "Uhrzeit",
+    "defaults": {
+      "morning": "Supplemente am Morgen",
+      "sport": "Sporteinheit",
+      "tea": "Antioxidativer Kräutertee"
+    },
+    "notifTitle": "Ulysse — Erinnerung",
+    "toastAt": "Erinnerung um {{time}}"
+  },
+  "data": {
+    "backupTitle": "Sicherung",
+    "backupHelp": "Bewahre eine Kopie deiner Daten auf oder übertrage sie auf ein anderes Gerät.",
+    "export": "Meine Daten exportieren",
+    "import": "Sicherung importieren",
+    "fileAria": "Zu importierende Sicherungsdatei",
+    "clearTitle": "Daten löschen",
+    "clearSub": "App zurücksetzen",
+    "clear": "Löschen",
+    "importConfirmTitle": "Diese Sicherung importieren?",
+    "importConfirmText": "Sicherung ({{date}}). Sie ersetzt alle aktuellen Ulysse-Daten auf diesem Gerät.",
+    "unknownDate": "Datum unbekannt",
+    "importBtn": "Importieren",
+    "clearConfirmTitle": "Alle deine Daten löschen?",
+    "clearConfirmText": "Dein Verlauf, deine Ziele, Erinnerungen und Einstellungen werden von diesem Gerät gelöscht. Das lässt sich nicht rückgängig machen: Exportiere am besten vorher eine Sicherung.",
+    "clearAll": "Alles löschen",
+    "exportedTitle": "Sicherung bereit",
+    "exported_one": "{{count}} Element exportiert.",
+    "exported_other": "{{count}} Elemente exportiert.",
+    "errors": {
+      "read": "Diese Datei lässt sich nicht lesen. Versuch es mit einer anderen Datei.",
+      "full": "Der Import konnte nicht abgeschlossen werden: Der Speicher des Geräts ist voll.",
+      "json": "Diese Datei ist nicht lesbar: Sie ist keine gültige JSON-Datei.",
+      "notUlysse": "Diese Datei ist keine Ulysse-Sicherung. Wähle eine Datei, die mit „Meine Daten exportieren“ erstellt wurde.",
+      "newer": "Diese Sicherung stammt aus einer neueren Ulysse-Version und kann hier nicht importiert werden.",
+      "empty": "Diese Sicherung ist leer: Sie enthält keine Daten.",
+      "damaged": "Diese Sicherung ist beschädigt: Sie enthält unerwartete Daten. Es wurde nichts geändert."
+    }
+  },
+  "privacy": {
+    "device": {
+      "title": "Deine Daten bleiben auf deinem Gerät",
+      "text": "Alles, was du in Ulysse einträgst (Tage, Ziele, Erinnerungen, Heißhunger, Einstellungen), wird nur in diesem Browser auf diesem Gerät gespeichert."
+    },
+    "server": {
+      "title": "Nichts wird an einen Server gesendet",
+      "text": "Ulysse funktioniert ohne Konto. Deine Daten werden nirgendwo außer auf deinem Gerät übertragen, geteilt oder ausgewertet."
+    },
+    "control": {
+      "title": "Du behältst die Kontrolle",
+      "text": "In den Einstellungen kannst du jederzeit alle deine Daten in eine Datei exportieren, auf einem anderen Gerät importieren oder alles löschen."
+    },
+    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht. Ulysse ist ein Wellness-Tool und ersetzt keinen ärztlichen Rat."
+  },
+  "notFound": {
+    "text": "Hoppla! Diese Seite gibt es nicht",
+    "home": "Zur Startseite"
+  },
+  "pwa": {
+    "title": "Ulysse installieren",
+    "ios": "Tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“",
+    "other": "Öffne die App von deinem Startbildschirm",
+    "close": "Installationshinweis schließen",
+    "install": "Installieren"
+  },
+  "notif": {
+    "title": "Benachrichtigungen aktivieren",
+    "text": "Erhalte Erinnerungen an deine täglichen Gewohnheiten und Übungen",
+    "later": "Später",
+    "allow": "Erlauben",
+    "enabledTitle": "Benachrichtigungen aktiviert",
+    "enabledText": "Du erhältst ab jetzt deine Ulysse-Erinnerungen"
+  }
+}

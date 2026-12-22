@@ -8,7 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Cure, DEFAULT_CURES, loadCustomCures, saveCustomCures } from "@/lib/cures";
+import { Cure, getDefaultCures, loadCustomCures, saveCustomCures } from "@/lib/cures";
 import { AddCureModal } from "./AddCureModal";
 
 const getIconComponent = (icon: Cure["icon"]) => {
@@ -47,7 +47,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
     setCustomCures(loadCustomCures());
   }, []);
 
-  const allCures = [...DEFAULT_CURES, ...customCures];
+  const allCures = [...getDefaultCures(), ...customCures];
 
   const handleActivate = (cure: Cure) => {
     onActivate(cure.id, cure.tasks, cure.duration);

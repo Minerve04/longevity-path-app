@@ -1,3 +1,5 @@
+import i18n from "@/i18n";
+
 export interface Cure {
   id: string;
   name: string;
@@ -8,56 +10,35 @@ export interface Cure {
   isCustom?: boolean;
 }
 
-export const DEFAULT_CURES: Cure[] = [
-  {
-    id: "gingembre",
-    name: "Gingembre",
-    description: "Anti-inflammatoire naturel",
-    duration: 21,
-    tasks: ["Prendre gingembre"],
-    icon: "ginger",
-  },
-  {
-    id: "curcuma",
-    name: "Curcuma",
-    description: "Antioxydant puissant",
-    duration: 21,
-    tasks: ["Prendre curcuma"],
-    icon: "turmeric",
-  },
-  {
-    id: "propolis",
-    name: "Propolis",
-    description: "Renforce l'immunité",
-    duration: 14,
-    tasks: ["Prendre propolis"],
-    icon: "propolis",
-  },
-  {
-    id: "rhodiola",
-    name: "Rhodiola",
-    description: "Adaptogène anti-stress",
-    duration: 30,
-    tasks: ["Prendre rhodiola"],
-    icon: "rhodiola",
-  },
-  {
-    id: "chana",
-    name: "Chana",
-    description: "Équilibre hormonal",
-    duration: 30,
-    tasks: ["Prendre chana"],
-    icon: "chana",
-  },
-  {
-    id: "reishi",
-    name: "Reishi",
-    description: "Champignon adaptogène",
-    duration: 30,
-    tasks: ["Prendre reishi"],
-    icon: "reishi",
-  },
+const DEFAULT_CURE_DEFS: Pick<Cure, "id" | "duration" | "icon">[] = [
+  { id: "gingembre", duration: 21, icon: "ginger" },
+  { id: "curcuma", duration: 21, icon: "turmeric" },
+  { id: "propolis", duration: 14, icon: "propolis" },
+  { id: "rhodiola", duration: 30, icon: "rhodiola" },
+  { id: "chana", duration: 30, icon: "chana" },
+  { id: "reishi", duration: 30, icon: "reishi" },
 ];
+
+/** Cures prédéfinies, dans la langue active. */
+export const getDefaultCures = (): Cure[] =>
+  DEFAULT_CURE_DEFS.map((def) => ({
+    ...def,
+    name: i18n.t(`cures.${def.id}.name`),
+    description: i18n.t(`cures.${def.id}.description`),
+    tasks: [i18n.t(`cures.${def.id}.task`)],
+  }));
+
+/**
+ * Libellé affiché d'une tâche de cure : traduit pour une cure prédéfinie
+ * (le texte enregistré date du jour de l'activation), tel quel pour une cure perso.
+ */
+export const cureTaskLabel = (
+  cureId: string | null | undefined,
+  task: { id: string; label: string }
+): string =>
+  DEFAULT_CURE_DEFS.some((def) => def.id === cureId) && task.id === "cure-0"
+    ? i18n.t(`cures.${cureId}.task`)
+    : task.label;
 
 const CUSTOM_CURES_KEY = "longevity-custom-cures";
 
@@ -75,5 +56,5 @@ export const saveCustomCures = (cures: Cure[]) => {
 };
 
 export const getAllCures = (): Cure[] => {
-  return [...DEFAULT_CURES, ...loadCustomCures()];
+  return [...getDefaultCures(), ...loadCustomCures()];
 };

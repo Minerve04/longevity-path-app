@@ -1,4 +1,5 @@
 // Gestion centralisée des rappels (persistance localStorage + fallback in-app)
+import i18n, { LANGUAGES } from "@/i18n";
 import { toDateKey } from "@/lib/history";
 import { readStoredDay } from "@/lib/day";
 import { loadHiddenElements } from "@/lib/elements";
@@ -21,6 +22,35 @@ export const DEFAULT_REMINDERS: Reminder[] = [
   { id: "2", title: "Session sport", time: "09:00", enabled: true },
   { id: "3", title: "Tisane antioxydante", time: "20:00", enabled: true },
 ];
+
+// Titres des rappels par défaut : enregistrés en français (langue de référence),
+// affichés dans la langue active tant que l'utilisateur ne les a pas modifiés.
+const DEFAULT_TITLE_KEYS: Record<string, string> = {
+  "1": "reminders.defaults.morning",
+  "2": "reminders.defaults.sport",
+  "3": "reminders.defaults.tea",
+};
+
+const defaultTitles = (id: string): string[] => {
+  const key = DEFAULT_TITLE_KEYS[id];
+  if (!key) return [];
+  const original = DEFAULT_REMINDERS.find((d) => d.id === id)?.title;
+  return [...LANGUAGES.map((l) => i18n.t(key, { lng: l.code })), ...(original ? [original] : [])];
+};
+
+/** Vrai pour un rappel par défaut dont le titre n'a pas été modifié. */
+export const isDefaultReminder = (reminder: Pick<Reminder, "id" | "title">): boolean =>
+  defaultTitles(reminder.id).includes(reminder.title.trim());
+
+/** Titre à afficher : traduit pour un rappel par défaut non modifié, sinon tel que saisi. */
+export const reminderTitle = (reminder: Pick<Reminder, "id" | "title">): string =>
+  isDefaultReminder(reminder) ? i18n.t(DEFAULT_TITLE_KEYS[reminder.id]) : reminder.title;
+
+/** Titre à enregistrer : un titre par défaut laissé tel quel reste le titre de référence. */
+export const storedReminderTitle = (id: string | undefined, title: string): string => {
+  const original = DEFAULT_REMINDERS.find((d) => d.id === id);
+  return original && id && defaultTitles(id).includes(title.trim()) ? original.title : title;
+};
 
 export const loadReminders = (): Reminder[] => {
   try {
@@ -116,8 +146,7 @@ const readList = (key: string): { id: string; label: string }[] => {
  * aujourd'hui. Les rappels créés ou renommés par l'utilisateur sonnent toujours.
  */
 export const isReminderTaskDone = (reminder: Reminder, now: Date = new Date()): boolean => {
-  const original = DEFAULT_REMINDERS.find((d) => d.id === reminder.id);
-  if (!original || original.title !== reminder.title) return false;
+  if (!isDefaultReminder(reminder)) return false;
   try {
     const day = readStoredDay(now);
     if (!day) return false;

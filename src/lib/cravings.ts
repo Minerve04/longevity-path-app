@@ -1,6 +1,9 @@
 // Bouclier : envies (chocolat / sucre). Tout est local (localStorage),
 // et n'a aucun lien avec l'historique, la série ou les badges.
 
+import i18n from "@/i18n";
+import { formatHour } from "@/lib/locale";
+
 const CRAVINGS_KEY = "hero-cravings";
 const SESSION_KEY = "hero-bouclier-session";
 const SETTINGS_KEY = "hero-bouclier-settings";
@@ -18,25 +21,21 @@ export interface Craving {
   extensions: number;
 }
 
-export const TRIGGERS: { id: CravingTrigger; label: string; emoji: string }[] = [
-  { id: "faim", label: "Faim", emoji: "🍽️" },
-  { id: "stress", label: "Stress", emoji: "🌪️" },
-  { id: "ennui", label: "Ennui", emoji: "💭" },
-  { id: "fatigue", label: "Fatigue", emoji: "😴" },
-  { id: "habitude", label: "Habitude", emoji: "🔁" },
-  { id: "autre", label: "Autre", emoji: "✨" },
+// Les libellés sont dans les fichiers de traduction (bouclier.triggers / bouclier.missions).
+export const TRIGGERS: { id: CravingTrigger; emoji: string }[] = [
+  { id: "faim", emoji: "🍽️" },
+  { id: "stress", emoji: "🌪️" },
+  { id: "ennui", emoji: "💭" },
+  { id: "fatigue", emoji: "😴" },
+  { id: "habitude", emoji: "🔁" },
+  { id: "autre", emoji: "✨" },
 ];
 
-export const MISSIONS: {
-  id: CravingMission;
-  label: string;
-  hint: string;
-  recommended?: boolean;
-}[] = [
-  { id: "marche", label: "Marche rapide", hint: "Dehors ou dans le couloir, d'un bon pas", recommended: true },
-  { id: "respiration", label: "Respiration", hint: "Inspire 4 secondes, expire 6 secondes" },
-  { id: "eau", label: "Verre d'eau", hint: "Un grand verre, à petites gorgées" },
-  { id: "appel", label: "Appeler un proche", hint: "Quelques minutes pour penser à autre chose" },
+export const MISSIONS: { id: CravingMission; recommended?: boolean }[] = [
+  { id: "marche", recommended: true },
+  { id: "respiration" },
+  { id: "eau" },
+  { id: "appel" },
 ];
 
 const TRIGGER_IDS = TRIGGERS.map((t) => t.id);
@@ -182,7 +181,8 @@ export const resolveStep = (session: BouclierSession, now: number = Date.now()):
 
 // ---------- Réglages ----------
 
-export const DEFAULT_PHRASE = "Cette envie va passer. Tiens 10 minutes.";
+/** Phrase par défaut de l'étape « Stop », dans la langue active. */
+export const getDefaultPhrase = (): string => i18n.t("bouclier.defaultPhrase");
 
 export interface BouclierSettings {
   phrase: string;
@@ -207,7 +207,7 @@ export const saveBouclierSettings = (settings: BouclierSettings): void => {
 };
 
 /** Phrase de l'étape « Stop » : celle de l'utilisateur, sinon la phrase par défaut. */
-export const getPhrase = (): string => loadBouclierSettings().phrase.trim() || DEFAULT_PHRASE;
+export const getPhrase = (): string => loadBouclierSettings().phrase.trim() || getDefaultPhrase();
 
 export const getPlan = (): string => loadBouclierSettings().plan.trim();
 
@@ -258,7 +258,13 @@ export const getCravingStats = (
     passedLast30: passed.filter((c) => new Date(c.startedAt).getTime() >= since).length,
     passedTotal: passed.length,
     total: cravings.length,
-    topSlot: slotStart === null ? null : `${slotStart} h – ${slotStart + 2} h`,
-    topTrigger: trigger === null ? null : TRIGGERS.find((t) => t.id === trigger)?.label ?? null,
+    topSlot:
+      slotStart === null
+        ? null
+        : i18n.t("bouclier.stats.slot", {
+            start: formatHour(slotStart),
+            end: formatHour(slotStart + 2),
+          }),
+    topTrigger: trigger === null ? null : i18n.t(`bouclier.triggers.${trigger}`),
   };
 };

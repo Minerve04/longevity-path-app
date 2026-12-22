@@ -1,3 +1,5 @@
+import i18n from "@/i18n";
+
 // Notification permission status
 export type NotificationPermission = "granted" | "denied" | "default";
 
@@ -81,7 +83,7 @@ export const scheduleReminder = (id: string, title: string, time: string): void 
   const msUntil = getMsUntilTime(time);
   
   const timeoutId = setTimeout(() => {
-    showNotification("Ulysse — Rappel", {
+    showNotification(i18n.t("reminders.notifTitle"), {
       body: title,
       tag: `reminder-${id}`,
       requireInteraction: true,

@@ -1,4 +1,6 @@
 // Historique quotidien : % global, actions faites/total, validation
+import i18n from "@/i18n";
+
 const HISTORY_KEY = "hero-history";
 
 export interface HistoryEntry {
@@ -148,7 +150,7 @@ export interface Badge {
 export const BADGE_THRESHOLDS = [3, 7, 30];
 
 export const getBadges = (streak: number): Badge[] => [
-  { id: "streak-3", label: "3 jours", emoji: "🌱", threshold: 3, unlocked: streak >= 3 },
-  { id: "streak-7", label: "7 jours", emoji: "⚡", threshold: 7, unlocked: streak >= 7 },
-  { id: "streak-30", label: "30 jours", emoji: "🏆", threshold: 30, unlocked: streak >= 30 },
+  { id: "streak-3", label: i18n.t("common.days", { count: 3 }), emoji: "🌱", threshold: 3, unlocked: streak >= 3 },
+  { id: "streak-7", label: i18n.t("common.days", { count: 7 }), emoji: "⚡", threshold: 7, unlocked: streak >= 7 },
+  { id: "streak-30", label: i18n.t("common.days", { count: 30 }), emoji: "🏆", threshold: 30, unlocked: streak >= 30 },
 ];

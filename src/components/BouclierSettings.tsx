@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import {
   BouclierSettings as Settings,
-  DEFAULT_PHRASE,
+  getDefaultPhrase,
   loadBouclierSettings,
   saveBouclierSettings,
 } from "@/lib/cravings";
@@ -45,7 +45,7 @@ export const BouclierSettings = () => {
           className="h-11"
           value={settings.phrase}
           maxLength={120}
-          placeholder={DEFAULT_PHRASE}
+          placeholder={getDefaultPhrase()}
           onChange={(e) => update({ phrase: e.target.value })}
         />
         <p className="text-[11px] text-muted-foreground">Affichée en grand quand tu ouvres le Bouclier.</p>

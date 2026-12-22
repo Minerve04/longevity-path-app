@@ -14,6 +14,7 @@ import {
 import {
   DEFAULT_ELEMENTS,
   DefaultElement,
+  defaultElementLabel,
   ElementId,
   ElementLabels,
   MAX_LABEL_LENGTH,
@@ -140,13 +141,13 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
                   onChange={(e) => setDraft(e.target.value)}
                   autoFocus
                 />
-                {labels[editing.id] !== editing.label && (
+                {labels[editing.id] !== defaultElementLabel(editing.id) && (
                   <button
                     type="button"
                     onClick={() => saveLabel("")}
                     className="min-h-11 text-sm font-medium text-foreground underline underline-offset-4"
                   >
-                    Revenir à « {editing.label} »
+                    Revenir à « {defaultElementLabel(editing.id)} »
                   </button>
                 )}
               </div>

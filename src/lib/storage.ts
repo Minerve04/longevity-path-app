@@ -1,6 +1,8 @@
 // Données de l'appli dans localStorage : effacement, export et import.
 // Seules les clés de l'appli sont concernées (préfixes historiques conservés).
 
+import i18n from "@/i18n";
+
 export const APP_KEY_PREFIXES = ["hero-", "longevity-"];
 const BACKUP_APP = "ulysse";
 const BACKUP_VERSION = 1;
@@ -46,10 +48,7 @@ export const parseBackup = (text: string): ParsedBackup => {
   try {
     parsed = JSON.parse(text);
   } catch {
-    return {
-      ok: false,
-      error: "Ce fichier n'est pas lisible : ce n'est pas un fichier JSON valide.",
-    };
+    return { ok: false, error: i18n.t("data.errors.json") };
   }
 
   const candidate = parsed as Partial<Backup> | null;
@@ -62,28 +61,19 @@ export const parseBackup = (text: string): ParsedBackup => {
     typeof candidate.data !== "object" ||
     Array.isArray(candidate.data)
   ) {
-    return {
-      ok: false,
-      error: "Ce fichier n'est pas une sauvegarde Ulysse. Choisis un fichier créé avec « Exporter mes données ».",
-    };
+    return { ok: false, error: i18n.t("data.errors.notUlysse") };
   }
 
   if (typeof candidate.version !== "number" || candidate.version > BACKUP_VERSION) {
-    return {
-      ok: false,
-      error: "Cette sauvegarde vient d'une version plus récente d'Ulysse et ne peut pas être importée ici.",
-    };
+    return { ok: false, error: i18n.t("data.errors.newer") };
   }
 
   const entries = Object.entries(candidate.data);
   if (entries.length === 0) {
-    return { ok: false, error: "Cette sauvegarde est vide : elle ne contient aucune donnée." };
+    return { ok: false, error: i18n.t("data.errors.empty") };
   }
   if (entries.some(([key, value]) => !isAppKey(key) || typeof value !== "string")) {
-    return {
-      ok: false,
-      error: "Cette sauvegarde est abîmée : elle contient des données inattendues. Rien n'a été modifié.",
-    };
+    return { ok: false, error: i18n.t("data.errors.damaged") };
   }
 
   return {
