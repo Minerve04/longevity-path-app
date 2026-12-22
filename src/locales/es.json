@@ -378,7 +378,9 @@
     },
     "purchases": {
       "title": "Si se ofreciera una suscripción",
-      "text": "En la app móvil, si se ofreciera una suscripción, la compra la gestionaría Apple o Google. Nuestro proveedor RevenueCat recibiría un identificador anónimo y tu historial de compras, para saber si tu suscripción está activa. Tus datos de salud y de hábitos no se le transmitirían."
+      "text": "En la app móvil, si se ofreciera una suscripción, la compra la gestionaría Apple o Google. Nuestro proveedor RevenueCat recibiría un identificador anónimo y tu historial de compras, para saber si tu suscripción está activa. Tus datos de salud y de hábitos no se le transmitirían.",
+      "activeTitle": "La suscripción",
+      "activeText": "La suscripción abre la pestaña Estadísticas. La compra la gestiona Apple o Google. Nuestro proveedor RevenueCat recibe un identificador anónimo y tu historial de compras, para saber si tu suscripción está activa. Tus datos de salud y de hábitos no se le transmiten."
     },
     "visits": {
       "title": "Visitas contadas sin identificarte",
@@ -454,6 +456,14 @@
       "month_other": "{{count}} meses de prueba gratis",
       "year_one": "{{count}} año de prueba gratis",
       "year_other": "{{count}} años de prueba gratis"
+    },
+    "intro": "La suscripción abre la pestaña Estadísticas. Hoy, el Escudo y los recordatorios siguen siendo gratis.",
+    "afterTrial": "{{trial}}, después {{price}} {{period}}. No pagas nada si cancelas antes de que termine la prueba.",
+    "features": {
+      "records": "Tus rachas y récords personales",
+      "calendar": "El calendario del mes y la tendencia de los últimos 7 días",
+      "details": "El detalle de cada ejercicio, suplemento y programa",
+      "shield": "El resumen de tus antojos con el Escudo"
     }
   }
 }

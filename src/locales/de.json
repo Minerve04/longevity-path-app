@@ -378,7 +378,9 @@
     },
     "purchases": {
       "title": "Falls ein Abo angeboten würde",
-      "text": "Falls in der mobilen App ein Abo angeboten würde, würde der Kauf von Apple oder Google abgewickelt. Unser Dienstleister RevenueCat würde eine anonyme Kennung und deinen Kaufverlauf erhalten, um zu wissen, ob dein Abo aktiv ist. Deine Gesundheits- und Gewohnheitsdaten würden nicht an ihn übermittelt."
+      "text": "Falls in der mobilen App ein Abo angeboten würde, würde der Kauf von Apple oder Google abgewickelt. Unser Dienstleister RevenueCat würde eine anonyme Kennung und deinen Kaufverlauf erhalten, um zu wissen, ob dein Abo aktiv ist. Deine Gesundheits- und Gewohnheitsdaten würden nicht an ihn übermittelt.",
+      "activeTitle": "Das Abo",
+      "activeText": "Das Abo öffnet den Tab Statistik. Der Kauf wird von Apple oder Google abgewickelt. Unser Dienstleister RevenueCat erhält eine anonyme Kennung und deinen Kaufverlauf, um zu wissen, ob dein Abo aktiv ist. Deine Gesundheits- und Gewohnheitsdaten werden nicht an ihn übermittelt."
     },
     "visits": {
       "title": "Besuche werden gezählt, ohne dich zu identifizieren",
@@ -454,6 +456,14 @@
       "month_other": "{{count}} Monate kostenlos testen",
       "year_one": "{{count}} Jahr kostenlos testen",
       "year_other": "{{count}} Jahre kostenlos testen"
+    },
+    "intro": "Das Abo öffnet den Tab Statistik. Heute, der Schild und die Erinnerungen bleiben kostenlos.",
+    "afterTrial": "{{trial}}, danach {{price}} {{period}}. Du zahlst nichts, wenn du vor Ende der Testphase kündigst.",
+    "features": {
+      "records": "Deine Serien und persönlichen Rekorde",
+      "calendar": "Der Monatskalender und der Trend der letzten 7 Tage",
+      "details": "Details zu jeder Übung, Nahrungsergänzung und Kur",
+      "shield": "Die Übersicht deiner Heißhungermomente mit dem Schild"
     }
   }
 }

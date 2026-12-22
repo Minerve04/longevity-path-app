@@ -13,9 +13,9 @@ vi.mock("@/hooks/usePremium", async (original) => {
 });
 
 describe("lien « Ulysse Premium » dans Paramètres", () => {
-  it("reste masqué tant que PREMIUM_FEATURES est vide, même si les achats sont prêts", () => {
-    expect(PREMIUM_FEATURES).toEqual([]);
-    premium.status = "ready";
+  it("reste masqué tant que les achats ne sont pas prêts", () => {
+    expect(PREMIUM_FEATURES.length).toBeGreaterThan(0);
+    premium.status = "unavailable";
     render(
       <MemoryRouter>
         <PremiumLink />
@@ -25,7 +25,7 @@ describe("lien « Ulysse Premium » dans Paramètres", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
-  it("n'apparaîtrait que si les achats sont prêts ET qu'il y a des avantages", () => {
+  it("n'apparaît que si les achats sont prêts ET qu'il y a des avantages", () => {
     const features = [{ id: "exemple", textKey: "premium.title" }];
     expect(shouldShowPremiumLink("ready", features)).toBe(true);
     expect(shouldShowPremiumLink("ready", [])).toBe(false);

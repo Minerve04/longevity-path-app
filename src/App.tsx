@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
-import Stats from "./pages/Stats";
+import StatsGate from "./components/StatsGate";
 import Settings from "./pages/Settings";
 import Confidentialite from "./pages/Confidentialite";
 import NotFound from "./pages/NotFound";
@@ -34,7 +34,7 @@ const App = () => (
         <Sonner />
         <Routes>
           <Route path="/" element={<Dashboard />} />
-          <Route path="/stats" element={<Stats />} />
+          <Route path="/stats" element={<StatsGate />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="/confidentialite" element={<Confidentialite />} />
           <Route path="/premium" element={<Premium />} />

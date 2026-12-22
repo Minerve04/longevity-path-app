@@ -378,7 +378,9 @@
     },
     "purchases": {
       "title": "Si un abonnement était proposé",
-      "text": "Dans l'appli mobile, si un abonnement était proposé, l'achat serait traité par Apple ou Google. Notre prestataire RevenueCat recevrait un identifiant anonyme et ton historique d'achat, pour savoir si ton abonnement est actif. Tes données de santé et d'habitudes ne lui seraient pas transmises."
+      "text": "Dans l'appli mobile, si un abonnement était proposé, l'achat serait traité par Apple ou Google. Notre prestataire RevenueCat recevrait un identifiant anonyme et ton historique d'achat, pour savoir si ton abonnement est actif. Tes données de santé et d'habitudes ne lui seraient pas transmises.",
+      "activeTitle": "L'abonnement",
+      "activeText": "L'abonnement ouvre l'onglet Statistiques. L'achat est traité par Apple ou Google. Notre prestataire RevenueCat reçoit un identifiant anonyme et ton historique d'achat, pour savoir si ton abonnement est actif. Tes données de santé et d'habitudes ne lui sont pas transmises."
     },
     "visits": {
       "title": "Des visites comptées sans t'identifier",
@@ -454,6 +456,14 @@
       "month_other": "{{count}} mois d'essai gratuit",
       "year_one": "{{count}} an d'essai gratuit",
       "year_other": "{{count}} ans d'essai gratuit"
+    },
+    "intro": "L'abonnement ouvre l'onglet Statistiques. Aujourd'hui, le Bouclier et les rappels restent gratuits.",
+    "afterTrial": "{{trial}}, puis {{price}} {{period}}. Tu ne paies rien si tu résilies avant la fin de l'essai.",
+    "features": {
+      "records": "Tes séries et tes records personnels",
+      "calendar": "Le calendrier du mois et la tendance des 7 derniers jours",
+      "details": "Le détail par exercice, complément et cure",
+      "shield": "Le bilan de tes envies avec le Bouclier"
     }
   }
 }

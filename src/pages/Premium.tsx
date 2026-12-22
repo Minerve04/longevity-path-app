@@ -11,7 +11,8 @@ import { Period, isNativeApp } from "@/lib/purchases";
 const cardClass = "bg-card border border-border rounded-2xl p-5";
 const wideBtn = "w-full min-h-12 h-auto py-2.5 whitespace-normal leading-tight";
 
-const Premium = () => {
+/** Écran de l'abonnement. inStatsTab : affiché à la place des statistiques, sans lien de retour. */
+const Premium = ({ inStatsTab = false }: { inStatsTab?: boolean }) => {
   const { t } = useTranslation();
   const { status, isPremium, offering, errorKind, platform, purchase, restore, manage, reload } =
     usePremium();
@@ -68,18 +69,21 @@ const Premium = () => {
 
   return (
     <div className="min-h-screen bg-background pb-24">
-      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4">
+      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-safe-4 pb-4">
         <div className="max-w-md mx-auto">
-          <Link
-            to="/settings"
-            className="inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-primary hover:underline"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {t("nav.settings")}
-          </Link>
+          {!inStatsTab && (
+            <Link
+              to="/settings"
+              className="inline-flex items-center gap-1.5 min-h-11 text-sm font-medium text-primary hover:underline"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              {t("nav.settings")}
+            </Link>
+          )}
           <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">
-            {t("premium.title")}
+            {t(inStatsTab ? "stats.title" : "premium.title")}
           </h1>
+          <p className="mt-1 text-sm text-muted-foreground">{t("premium.intro")}</p>
         </div>
       </header>
 
@@ -195,6 +199,16 @@ const Premium = () => {
               {busy === "purchase" && <Loader2 className="h-4 w-4 mr-2 animate-spin motion-reduce:animate-none" aria-hidden="true" />}
               {t("premium.subscribe")}
             </Button>
+
+            {selected?.trial && (
+              <p className="px-1 text-sm text-foreground">
+                {t("premium.afterTrial", {
+                  trial: trialLabel(selected.trial),
+                  price: selected.priceString,
+                  period: periodLabel(selected.period),
+                })}
+              </p>
+            )}
 
             <p className="px-1 text-xs text-muted-foreground">
               {platform === "ios" ? t("premium.renewalIos") : t("premium.renewalAndroid")}

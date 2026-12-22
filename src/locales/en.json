@@ -378,7 +378,9 @@
     },
     "purchases": {
       "title": "If a subscription were offered",
-      "text": "In the mobile app, if a subscription were offered, the purchase would be handled by Apple or Google. Our provider RevenueCat would receive an anonymous identifier and your purchase history, to know whether your subscription is active. Your health and habit data would not be shared with it."
+      "text": "In the mobile app, if a subscription were offered, the purchase would be handled by Apple or Google. Our provider RevenueCat would receive an anonymous identifier and your purchase history, to know whether your subscription is active. Your health and habit data would not be shared with it.",
+      "activeTitle": "The subscription",
+      "activeText": "The subscription opens the Statistics tab. The purchase is handled by Apple or Google. Our provider RevenueCat receives an anonymous identifier and your purchase history, to know whether your subscription is active. Your health and habit data is not shared with it."
     },
     "visits": {
       "title": "Visits counted without identifying you",
@@ -454,6 +456,14 @@
       "month_other": "{{count}}-month free trial",
       "year_one": "{{count}}-year free trial",
       "year_other": "{{count}}-year free trial"
+    },
+    "intro": "The subscription opens the Statistics tab. Today, the Shield and reminders stay free.",
+    "afterTrial": "{{trial}}, then {{price}} {{period}}. You pay nothing if you cancel before the trial ends.",
+    "features": {
+      "records": "Your streaks and personal records",
+      "calendar": "The monthly calendar and your 7-day trend",
+      "details": "Details for each exercise, supplement and program",
+      "shield": "A summary of your cravings with the Shield"
     }
   }
 }

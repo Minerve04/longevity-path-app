@@ -1,4 +1,4 @@
-// Réglages de l'écran Premium. Rien n'est payant tant que PREMIUM_FEATURES est vide.
+// Réglages de l'abonnement. Rien n'est payant sur le web ni sans clé RevenueCat.
 import type { StorePlatform } from "@/lib/purchases";
 
 export interface PremiumFeature {
@@ -8,13 +8,19 @@ export interface PremiumFeature {
 }
 
 /**
- * Avantages de l'abonnement. VIDE pour l'instant : le contenu premium n'est pas
- * décidé. Tant que la liste est vide, le lien « Ulysse Premium » reste masqué.
+ * L'abonnement ouvre l'onglet Statistiques ; Aujourd'hui et Paramètres restent gratuits.
+ * Prix et essai (3,99 €/mois ou 29,99 €/an, 7 jours gratuits) se règlent dans les
+ * stores : ils ne sont jamais écrits dans l'appli.
  */
-export const PREMIUM_FEATURES: PremiumFeature[] = [];
+export const PREMIUM_FEATURES: PremiumFeature[] = [
+  { id: "records", textKey: "premium.features.records" },
+  { id: "calendar", textKey: "premium.features.calendar" },
+  { id: "details", textKey: "premium.features.details" },
+  { id: "shield", textKey: "premium.features.shield" },
+];
 
-/** Conditions d'utilisation propres à Ulysse. Vide = conditions standard d'Apple sur iOS, pas de lien sur Android. */
-export const TERMS_URL = "";
+/** Conditions d'utilisation d'Ulysse. Vide = conditions standard d'Apple sur iOS, pas de lien sur Android. */
+export const TERMS_URL = "https://outspan.so/terms";
 
 export const APPLE_STANDARD_TERMS_URL =
   "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
@@ -34,3 +40,20 @@ export const shouldShowPremiumLink = (
   status: string,
   features: PremiumFeature[] = PREMIUM_FEATURES
 ): boolean => status === "ready" && features.length > 0;
+
+export type StatsAccess = "open" | "loading" | "locked";
+
+/**
+ * Onglet Statistiques : libre sur le web et tant que les achats ne sont pas
+ * configurés (sinon personne ne pourrait s'abonner), réservé aux abonnés ailleurs.
+ */
+export const getStatsAccess = (
+  status: string,
+  isPremium: boolean,
+  hasPlans: boolean
+): StatsAccess => {
+  if (status === "unavailable" || isPremium) return "open";
+  // Aucune formule à vendre : on ne bloque pas un onglet que personne ne pourrait ouvrir
+  if (status === "ready" && !hasPlans) return "open";
+  return status === "loading" ? "loading" : "locked";
+};

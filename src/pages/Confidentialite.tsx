@@ -3,7 +3,7 @@ import { ArrowLeft, Smartphone, CloudOff, HardDrive, CreditCard, BarChart3, Buil
 import { BottomNav } from "@/components/BottomNav";
 import { useTranslation } from "react-i18next";
 import { isNative } from "@/lib/native";
-import { getStorePlatform } from "@/lib/purchases";
+import { getAvailability, getStorePlatform } from "@/lib/purchases";
 
 const POINTS = [
   { icon: Smartphone, key: "device" },
@@ -21,6 +21,15 @@ const Confidentialite = () => {
   const ios = getStorePlatform() === "ios";
   // La mesure des visites vient de l'hébergeur du site : elle n'existe pas dans l'appli installée
   const points = native ? POINTS.filter(({ key }) => key !== "visits") : POINTS;
+  // Au présent seulement dans une version où l'abonnement est vraiment proposé
+  const selling = getAvailability().available;
+  const titleKey = (key: string) =>
+    selling && key === "purchases" ? "privacy.purchases.activeTitle" : `privacy.${key}.title`;
+  const textKey = (key: string) => {
+    if (ios && key === "device") return "privacy.device.nativeText";
+    if (selling && key === "purchases") return "privacy.purchases.activeText";
+    return `privacy.${key}.text`;
+  };
   return (
   <div className="min-h-screen bg-background pb-24">
     <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-safe-4 pb-4">
@@ -43,8 +52,8 @@ const Confidentialite = () => {
             <Icon className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h2 className="text-[22px] leading-tight text-foreground">{t(`privacy.${key}.title`)}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t(ios && key === "device" ? "privacy.device.nativeText" : `privacy.${key}.text`)}</p>
+            <h2 className="text-[22px] leading-tight text-foreground">{t(titleKey(key))}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t(textKey(key))}</p>
           </div>
         </section>
       ))}

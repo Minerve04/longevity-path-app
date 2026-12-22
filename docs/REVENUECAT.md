@@ -1,5 +1,20 @@
 # RevenueCat dans Ulysse
 
+## Offre retenue (22 décembre 2026)
+
+| Élément | Valeur |
+| --- | --- |
+| Droit d'accès RevenueCat | `premium` |
+| Offre courante RevenueCat | `default`, formules `Annual` et `Monthly` |
+| Abonnement annuel | 29,99 €/an, produit `ulysse_premium` forfait `annuel` (Google), `ulysse_premium_annuel` (Apple) |
+| Abonnement mensuel | 3,99 €/mois, forfait `mensuel` (Google), `ulysse_premium_mensuel` (Apple) |
+| Essai | 7 jours gratuits, réglé dans chaque store sur les deux formules, nouveaux abonnés seulement |
+| Gratuit | Aujourd'hui, Bouclier, cures, rappels, Paramètres |
+| Payant | Onglet Statistiques (`src/components/StatsGate.tsx`) |
+
+L'essai démarre quand l'utilisateur s'abonne ; le premier paiement tombe à la fin des 7 jours.
+Sur le web, et dans une version construite sans clé RevenueCat, l'onglet Statistiques reste ouvert.
+
 Ce document explique comment brancher les abonnements App Store / Google Play.
 Le code est déjà en place ; **tant que les étapes ci-dessous ne sont pas faites, rien n'est payant
 et rien ne s'affiche** (ni sur le web, ni dans l'appli mobile).
@@ -11,7 +26,7 @@ et rien ne s'affiche** (ni sur le web, ni dans l'appli mobile).
 | `src/lib/purchases.ts` | Seul fichier qui parle à RevenueCat (chargement du SDK, statut, offre, achat, restauration, gestion). |
 | `src/components/PremiumProvider.tsx` + `src/hooks/usePremium.ts` | Donne à l'appli `status`, `isPremium`, `offering`, `purchase`, `restore`, `manage`. |
 | `src/pages/Premium.tsx` | Écran `/premium`. |
-| `src/lib/premium.ts` | `PREMIUM_FEATURES` (liste des avantages, **vide**) et `TERMS_URL`. |
+| `src/lib/premium.ts` | Avantages, `TERMS_URL` et règle d'accès aux Statistiques. |
 | `capacitor.config.ts` | Appli mobile : `so.outspan.ulysse`, nom « Ulysse », dossier `dist`. |
 
 Règles respectées par le code :
@@ -22,7 +37,7 @@ Règles respectées par le code :
 - Le droit d'accès s'appelle `premium` (constante `ENTITLEMENT_ID`).
 - Prix, devise et durée viennent toujours du store.
 - Le lien « Ulysse Premium » des Paramètres n'apparaît que si les achats sont prêts **et** que `PREMIUM_FEATURES` n'est pas vide.
-- Aucune fonction existante n'est verrouillée.
+- Seul l'onglet Statistiques est réservé aux abonnés.
 
 ## 1. Créer les produits dans les stores
 
@@ -60,8 +75,8 @@ Une clé absente ne provoque aucune erreur : les achats sont simplement indispon
 
 Dans `src/lib/premium.ts` :
 
-- `PREMIUM_FEATURES` : la liste des avantages. Chaque avantage a un `id` et un `textKey` (clé de traduction à créer dans les 4 fichiers de `src/locales/`). **Tant que la liste est vide, le lien « Ulysse Premium » reste masqué.**
-- `TERMS_URL` : adresse des conditions d'utilisation. Vide, l'écran utilise les conditions standard d'Apple sur iOS et n'affiche aucun lien sur Android.
+- `PREMIUM_FEATURES` : la liste des avantages affichés, avec un `id` et un `textKey` (clé présente dans les 4 fichiers de `src/locales/`).
+- `TERMS_URL` : https://outspan.so/terms. Cette page doit décrire l'abonnement avant la mise en vente.
 
 ## 4. Générer les applis
 
@@ -118,7 +133,8 @@ Dans l'appli mobile, le service worker n'est pas enregistré et la proposition d
 - [ ] `PREMIUM_FEATURES` est rempli avec les vrais avantages, traduits dans les 4 langues, et le contenu premium existe réellement dans l'appli.
 - [ ] `TERMS_URL` est rempli si Ulysse a ses propres conditions (obligatoire pour afficher un lien sur Android).
 - [ ] Les fiches App Store et Google Play contiennent le lien vers la politique de confidentialité et, sur l'App Store, vers les conditions d'utilisation.
-- [ ] La page Confidentialité de l'appli est mise à jour : sa section sur l'abonnement est écrite au conditionnel et doit passer au présent.
+- [x] La page Confidentialité de l'appli passe au présent d'elle-même dans une version construite avec une clé RevenueCat.
+- [ ] outspan.so : retirer « Gratuite » là où c'est inexact et décrire l'abonnement dans les conditions d'utilisation.
 - [ ] Les déclarations de confidentialité des stores (« Confidentialité de l'app » chez Apple, « Sécurité des données » chez Google) mentionnent l'historique d'achat et l'identifiant transmis à RevenueCat.
 - [ ] L'écran `/premium` affiche le prix, la durée, le renouvellement automatique, « Restaurer mes achats » et les liens légaux (exigences des stores).
 - [ ] Les clés utilisées dans la version publiée sont les clés publiques de production, pas une clé de test.
