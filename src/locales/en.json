@@ -285,7 +285,11 @@
     "modify": "Edit",
     "version": "Version {{version}}",
     "disclaimer": "Ulysse is a wellness tool, not a medical device: it is not intended to diagnose, treat, cure or prevent any medical condition. Ask a healthcare professional before starting a supplement or a program, especially if you are pregnant, ill or on medication.",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "feedback": "Share feedback",
+    "feedbackHint": "An idea or a problem? Write to us at contact@outspan.so.",
+    "feedbackSubject": "My feedback on Ulysse",
+    "feedbackBody": "Hello,\n\n\n\n—\nUlysse {{version}} · {{platform}}"
   },
   "language": {
     "title": "Language",

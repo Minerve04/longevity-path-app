@@ -285,7 +285,11 @@
     "modify": "Ändern",
     "version": "Version {{version}}",
     "disclaimer": "Ulysse ist ein Wellness-Tool und kein Medizinprodukt: Es dient nicht dazu, Krankheiten zu diagnostizieren, zu behandeln, zu heilen oder ihnen vorzubeugen. Frag medizinisches Fachpersonal, bevor du mit einem Nahrungsergänzungsmittel oder einer Kur beginnst, besonders bei Schwangerschaft, Krankheit oder wenn du Medikamente nimmst.",
-    "privacy": "Datenschutz"
+    "privacy": "Datenschutz",
+    "feedback": "Feedback geben",
+    "feedbackHint": "Eine Idee oder ein Problem? Schreib uns an contact@outspan.so.",
+    "feedbackSubject": "Mein Feedback zu Ulysse",
+    "feedbackBody": "Hallo,\n\n\n\n—\nUlysse {{version}} · {{platform}}"
   },
   "language": {
     "title": "Sprache",

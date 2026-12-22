@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Info, Target, ChevronRight } from "lucide-react";
+import { Info, Target, ChevronRight, MessageSquare } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
 import { ReminderManager } from "@/components/ReminderManager";
@@ -15,6 +15,7 @@ import { DataSettings } from "@/components/DataSettings";
 import { LanguageSettings } from "@/components/LanguageSettings";
 import { PremiumLink } from "@/components/PremiumLink";
 import { APP_VERSION } from "@/lib/version";
+import { feedbackContext, feedbackMailto } from "@/lib/feedback";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
@@ -96,6 +97,19 @@ const SettingsPage = () => {
             {t("settings.disclaimer")}
           </p>
           <PremiumLink />
+          <a
+            href={feedbackMailto(t("settings.feedbackSubject"), t("settings.feedbackBody", feedbackContext()))}
+            className="flex items-center justify-between gap-3 min-h-11 -mx-1 px-1 rounded-lg text-sm font-medium text-primary hover:underline"
+          >
+            <span className="flex items-center gap-2">
+              <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {t("settings.feedback")}
+                <span className="block text-xs font-normal text-muted-foreground">{t("settings.feedbackHint")}</span>
+              </span>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
           <Link
             to="/confidentialite"
             className="flex items-center justify-between min-h-11 -mx-1 px-1 rounded-lg text-sm font-medium text-primary hover:underline"

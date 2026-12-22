@@ -285,7 +285,11 @@
     "modify": "Modifier",
     "version": "Version {{version}}",
     "disclaimer": "Ulysse est un outil de bien-être, pas un dispositif médical : il ne sert ni à diagnostiquer, ni à traiter, ni à guérir, ni à prévenir une maladie. Demande conseil à un professionnel de santé avant de commencer un complément ou une cure, surtout en cas de grossesse, de maladie ou de traitement.",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "feedback": "Donner mon avis",
+    "feedbackHint": "Une idée, un souci ? Écris-nous à contact@outspan.so.",
+    "feedbackSubject": "Mon avis sur Ulysse",
+    "feedbackBody": "Bonjour,\n\n\n\n—\nUlysse {{version}} · {{platform}}"
   },
   "language": {
     "title": "Langue",
