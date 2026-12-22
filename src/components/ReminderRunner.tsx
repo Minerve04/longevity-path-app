@@ -1,7 +1,12 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { Bell } from "lucide-react";
-import { getDueReminders, markFiredToday } from "@/lib/reminders";
+import {
+  ensureDefaultReminders,
+  getDueReminders,
+  isReminderTaskDone,
+  markFiredToday,
+} from "@/lib/reminders";
 import { getNotificationPermission, showNotification } from "@/lib/notifications";
 import { haptic } from "@/lib/haptics";
 
@@ -20,12 +25,14 @@ export const ReminderRunner = () => {
       }
       due.forEach((reminder) => {
         markFiredToday(reminder.id);
+        // Déjà fait aujourd'hui : pas de rappel
+        if (isReminderTaskDone(reminder)) return;
         haptic("medium");
 
         let shown = false;
         try {
           if (getNotificationPermission() === "granted") {
-            showNotification("Hero — Rappel", {
+            showNotification("Ulysse — Rappel", {
               body: reminder.title,
               tag: `reminder-${reminder.id}`,
             });
@@ -44,6 +51,7 @@ export const ReminderRunner = () => {
       });
     };
 
+    ensureDefaultReminders();
     check();
     const interval = setInterval(check, 30000);
     document.addEventListener("visibilitychange", check);

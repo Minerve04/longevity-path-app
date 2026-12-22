@@ -108,8 +108,8 @@ export const ReminderManager = () => {
   const sortedReminders = [...reminders].sort((a, b) => a.time.localeCompare(b.time));
 
   return (
-    <section className="animate-slide-up space-y-3" style={{ animationDelay: "0.4s" }}>
-      <div className="glass-card rounded-2xl p-4 flex items-center justify-between">
+    <section className="space-y-3">
+      <div className="bg-card border border-border rounded-2xl shadow-soft p-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
             className={`w-10 h-10 rounded-xl flex items-center justify-center ${
@@ -123,20 +123,22 @@ export const ReminderManager = () => {
             )}
           </div>
           <div>
-            <h3 className="text-sm font-bold text-foreground">Rappels intelligents</h3>
-            <p className="text-xs text-muted-foreground">
+            <h2 className="text-base font-extrabold text-foreground">Rappels</h2>
+            <p className="text-xs font-semibold text-muted-foreground">
               {permission === "granted"
                 ? "Notifications système activées"
                 : "Rappels affichés dans l'app"}
             </p>
           </div>
         </div>
-        <Switch checked={globalEnabled} onCheckedChange={handleGlobalToggle} />
+        <Switch
+          checked={globalEnabled}
+          onCheckedChange={handleGlobalToggle}
+          aria-label="Activer les rappels"
+        />
       </div>
 
-      <h2 className="text-sm font-bold text-foreground">Horaires des rappels</h2>
-
-      <div className="glass-card rounded-2xl divide-y divide-border/50">
+            <div className="bg-card border border-border rounded-2xl shadow-soft divide-y divide-border">
         {sortedReminders.length === 0 ? (
           <div className="p-6 text-center text-muted-foreground text-sm">
             Aucun rappel configuré
@@ -174,11 +176,13 @@ export const ReminderManager = () => {
                 <Switch
                   checked={reminder.enabled}
                   disabled={!globalEnabled}
+                  aria-label={`Activer le rappel ${reminder.title}`}
                   onCheckedChange={() => handleToggle(reminder.id)}
                 />
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={`Modifier le rappel ${reminder.title}`}
                   className="h-8 w-8 text-muted-foreground hover:text-foreground"
                   onClick={() => handleEdit(reminder)}
                 >
@@ -187,6 +191,7 @@ export const ReminderManager = () => {
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={`Supprimer le rappel ${reminder.title}`}
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={() => handleDelete(reminder)}
                 >

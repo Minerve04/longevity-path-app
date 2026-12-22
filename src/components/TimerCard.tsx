@@ -72,6 +72,7 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
         <Button
           variant="ghost"
           size="icon"
+          aria-label={`Réinitialiser le minuteur ${label}`}
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
           onClick={resetTimer}
         >

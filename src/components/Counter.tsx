@@ -61,6 +61,7 @@ export const Counter = ({
         <Button
           variant="ghost"
           size="icon"
+          aria-label={`Remettre ${label} à zéro`}
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
           onClick={handleReset}
         >

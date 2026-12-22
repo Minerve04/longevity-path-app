@@ -1,5 +1,6 @@
 // « Routine type » : configuration habituelle réutilisable jour après jour
 import { Goals, loadGoals, saveGoals } from "@/lib/goals";
+import { getDailyKey } from "@/lib/day";
 
 export interface RoutineItem {
   id: string;
@@ -19,8 +20,7 @@ const ROUTINE_KEY = "hero-routine";
 const CUSTOM_EXERCISES_KEY = "hero-custom-exercises";
 const CUSTOM_SUPPLEMENTS_KEY = "hero-custom-supplements";
 
-const dailyKey = (date: Date = new Date()) =>
-  `longevity-${date.toISOString().split("T")[0]}`;
+const dailyKey = (date: Date = new Date()) => getDailyKey(date);
 
 const readList = (key: string): RoutineItem[] => {
   try {

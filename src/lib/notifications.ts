@@ -29,8 +29,8 @@ export const showNotification = (title: string, options?: NotificationOptions): 
   if (!isNotificationSupported() || Notification.permission !== "granted") return;
   
   const notification = new Notification(title, {
-    icon: "/hero-logo.jpg",
-    badge: "/hero-logo.jpg",
+    icon: "/ulysse-logo.jpg",
+    badge: "/ulysse-logo.jpg",
     ...options,
   });
 
@@ -81,7 +81,7 @@ export const scheduleReminder = (id: string, title: string, time: string): void 
   const msUntil = getMsUntilTime(time);
   
   const timeoutId = setTimeout(() => {
-    showNotification("Hero - Rappel", {
+    showNotification("Ulysse — Rappel", {
       body: title,
       tag: `reminder-${id}`,
       requireInteraction: true,

@@ -60,6 +60,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Diminuer les pompes"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("pushups", -10)}
               >
@@ -77,6 +78,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Augmenter les pompes"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("pushups", 10)}
               >
@@ -92,6 +94,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Diminuer les abdos"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("abs", -10)}
               >
@@ -109,6 +112,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Augmenter les abdos"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("abs", 10)}
               >
@@ -124,6 +128,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Diminuer les squats"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("squats", -10)}
               >
@@ -141,6 +146,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Augmenter les squats"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("squats", 10)}
               >
@@ -156,6 +162,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Diminuer la durée du vélo"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("bikeDuration", -5)}
               >
@@ -173,6 +180,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
               <Button
                 variant="outline"
                 size="icon"
+                aria-label="Augmenter la durée du vélo"
                 className="h-10 w-10 border-border/50"
                 onClick={() => updateGoal("bikeDuration", 5)}
               >

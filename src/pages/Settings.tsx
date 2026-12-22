@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Trash2, Info, Target } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Info, Target, ChevronRight } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
 import { Button } from "@/components/ui/button";
 import { ReminderManager } from "@/components/ReminderManager";
@@ -7,112 +8,90 @@ import { RoutineCard } from "@/components/RoutineCard";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { loadGoals } from "@/lib/goals";
 import { BouclierSettings } from "@/components/BouclierSettings";
+import { ElementsSettings } from "@/components/ElementsSettings";
+import { DataSettings } from "@/components/DataSettings";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
   const [goals, setGoals] = useState(loadGoals);
 
-  const handleClearData = () => {
-    if (confirm("Voulez-vous vraiment effacer toutes les données ?")) {
-      localStorage.clear();
-      window.location.reload();
-    }
-  };
-
-  const refreshGoals = () => {
-    setGoals(loadGoals());
-  };
-
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
-      <header className="sticky top-0 z-30 glass-card border-b border-border/50 px-4 py-4">
+      <header className="sticky top-0 z-30 bg-card/90 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4 shadow-soft">
         <div className="max-w-md mx-auto">
-          <h1 className="text-xl font-bold text-gradient-emerald">Paramètres</h1>
-          <p className="text-xs text-muted-foreground">Personnalisez votre expérience</p>
+          <h1 className="text-2xl font-extrabold text-gradient-emerald">Paramètres</h1>
+          <p className="text-xs font-semibold text-muted-foreground">Personnalise ton expérience</p>
         </div>
       </header>
 
       <main className="max-w-md mx-auto px-4 py-6 space-y-4">
-        {/* Goals */}
-        <div className="glass-card rounded-2xl p-4 animate-slide-up">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+        {/* Objectifs */}
+        <section className="bg-card border border-border rounded-2xl shadow-soft p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                 <Target className="h-5 w-5 text-primary" />
               </div>
-              <div>
-                <h3 className="text-sm font-medium text-foreground">Objectifs</h3>
-                <p className="text-xs text-muted-foreground">
-                  {goals.pushups} pompes • {goals.abs} abdos • {goals.bikeDuration} min vélo
+              <div className="min-w-0">
+                <h2 className="text-base font-extrabold text-foreground">Objectifs</h2>
+                <p className="text-xs font-semibold text-muted-foreground">
+                  {goals.pushups} pompes • {goals.abs} abdos • {goals.squats} squats •{" "}
+                  {goals.bikeDuration} min vélo
                 </p>
               </div>
             </div>
             <Button
               variant="outline"
               size="sm"
-              className="border-border/50"
+              className="font-bold flex-shrink-0"
               onClick={() => setGoalsEditorOpen(true)}
             >
               Modifier
             </Button>
           </div>
-        </div>
+        </section>
 
-        {/* Routine type */}
+        <ElementsSettings />
+
         <RoutineCard />
 
-        {/* Bouclier */}
         <BouclierSettings />
 
+        <ReminderManager />
 
-        {/* Clear Data */}
-        <div className="glass-card rounded-2xl p-4 animate-slide-up" style={{ animationDelay: "0.3s" }}>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center">
-                <Trash2 className="h-5 w-5 text-destructive" />
-              </div>
-              <div>
-                <h3 className="text-sm font-medium text-foreground">Effacer les données</h3>
-                <p className="text-xs text-muted-foreground">Réinitialiser l'application</p>
-              </div>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-destructive/50 text-destructive hover:bg-destructive/10"
-              onClick={handleClearData}
-            >
-              Effacer
-            </Button>
-          </div>
-        </div>
+        <DataSettings />
 
-        {/* About */}
-        <div className="glass-card rounded-2xl p-4 animate-slide-up" style={{ animationDelay: "0.4s" }}>
+        {/* À propos */}
+        <section className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Info className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <h3 className="text-sm font-medium text-foreground">Hero</h3>
-              <p className="text-xs text-muted-foreground">Version 1.0.0</p>
+              <h2 className="text-base font-extrabold text-foreground">Ulysse</h2>
+              <p className="text-xs font-semibold text-muted-foreground">Version 1.1.0</p>
             </div>
           </div>
-        </div>
-
-        {/* Reminder Manager */}
-        <ReminderManager />
+          <p className="text-xs font-semibold text-muted-foreground">
+            Ulysse est un outil de bien-être et ne remplace pas un avis médical.
+          </p>
+          <Link
+            to="/confidentialite"
+            className="flex items-center justify-between min-h-11 -mx-1 px-1 rounded-lg text-sm font-bold text-primary hover:underline"
+          >
+            Confidentialité
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
       </main>
 
       <BottomNav />
 
-      {/* Goals Editor Modal */}
       <GoalsEditor
         open={goalsEditorOpen}
         onOpenChange={setGoalsEditorOpen}
-        onSave={refreshGoals}
+        onSave={() => setGoals(loadGoals())}
       />
     </div>
   );

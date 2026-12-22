@@ -40,7 +40,7 @@ const NotificationPermission = () => {
 
     if (result === "granted") {
       showNotification("Notifications activées", {
-        body: "Vous recevrez désormais vos rappels Hero",
+        body: "Vous recevrez désormais vos rappels Ulysse",
       });
     }
 
@@ -73,6 +73,7 @@ const NotificationPermission = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Fermer"
             onClick={handleDismiss}
             className="h-8 w-8 text-muted-foreground hover:text-foreground flex-shrink-0"
           >

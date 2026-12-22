@@ -49,6 +49,7 @@ export const SortableItem = ({
       <button
         {...attributes}
         {...listeners}
+        aria-label={`Déplacer ${label}`}
         className="h-8 w-8 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing touch-none"
       >
         <GripVertical className="h-4 w-4" />
@@ -65,6 +66,7 @@ export const SortableItem = ({
       <Button
         variant="ghost"
         size="icon"
+        aria-label={`Modifier ${label}`}
         className="h-8 w-8 text-muted-foreground hover:text-foreground flex-shrink-0"
         onClick={onEdit}
       >
@@ -73,6 +75,7 @@ export const SortableItem = ({
       <Button
         variant="ghost"
         size="icon"
+        aria-label={`Supprimer ${label}`}
         className="h-8 w-8 text-muted-foreground hover:text-destructive flex-shrink-0"
         onClick={onRemove}
       >

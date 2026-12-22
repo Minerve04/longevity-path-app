@@ -21,7 +21,7 @@ export const BouclierSettings = () => {
 
   return (
     <section
-      className="glass-card rounded-2xl p-4 space-y-4 animate-slide-up motion-reduce:animate-none"
+      className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-4"
       aria-labelledby="bouclier-settings-title"
     >
       <div className="flex items-center gap-3">
@@ -29,10 +29,10 @@ export const BouclierSettings = () => {
           <Shield className="h-5 w-5 text-supplement" />
         </div>
         <div>
-          <h3 id="bouclier-settings-title" className="text-sm font-bold text-foreground">
+          <h2 id="bouclier-settings-title" className="text-base font-extrabold text-foreground">
             Bouclier
-          </h3>
-          <p className="text-xs text-muted-foreground">Tes mots, pour les moments d'envie</p>
+          </h2>
+          <p className="text-xs font-semibold text-muted-foreground">Tes mots, pour les moments d'envie</p>
         </div>
       </div>
 

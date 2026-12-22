@@ -35,11 +35,13 @@ import { CheckItem } from "@/components/CheckItem";
 import { AddItemModal } from "@/components/AddItemModal";
 import { EditItemModal } from "@/components/EditItemModal";
 import { SortableItem } from "@/components/SortableItem";
-import { NotificationBanner } from "@/components/NotificationBanner";
 import { CureModal } from "@/components/CureModal";
 import { BottomNav } from "@/components/BottomNav";
 import { loadGoals, Goals } from "@/lib/goals";
-import { saveDayEntry, getCurrentStreak, getEntry } from "@/lib/history";
+import { saveDayEntry, getCurrentStreak, getEntry, toDateKey } from "@/lib/history";
+import { DayState, loadDayState, saveDayState } from "@/lib/day";
+import { loadHiddenElements } from "@/lib/elements";
+import { computeProgress } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
 import { StreakBadge } from "@/components/StreakBadge";
 import { GoalsEditor } from "@/components/GoalsEditor";
@@ -55,40 +57,61 @@ interface DailyCheckedState {
   [id: string]: boolean;
 }
 
-// Storage keys
+// Storage keys (préfixes historiques conservés pour ne pas perdre les données)
 const CUSTOM_EXERCISES_KEY = "hero-custom-exercises";
 const CUSTOM_SUPPLEMENTS_KEY = "hero-custom-supplements";
-const getDailyKey = (date: Date = new Date()) => `longevity-${date.toISOString().split('T')[0]}`;
-const getOldDailyKey = (date: Date = new Date()) => `longevity-${date.toDateString()}`;
+
+const readCustomItems = (key: string): CustomItem[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
 
 const Dashboard = () => {
+  // Journée affichée (date locale) et son état enregistré
+  const [initial] = useState(() => {
+    const now = new Date();
+    return { key: toDateKey(now), day: loadDayState(now) };
+  });
+  const [dayKey, setDayKey] = useState(initial.key);
+
   // Sport state
-  const [pushups, setPushups] = useState(0);
-  const [abs, setAbs] = useState(0);
-  const [squats, setSquats] = useState(0);
-  const [footing, setFooting] = useState(false);
-  const [bikeComplete, setBikeComplete] = useState(false);
-  
+  const [pushups, setPushups] = useState(initial.day.pushups);
+  const [abs, setAbs] = useState(initial.day.abs);
+  const [squats, setSquats] = useState(initial.day.squats);
+  const [footing, setFooting] = useState(initial.day.footing);
+  const [bikeComplete, setBikeComplete] = useState(initial.day.bikeComplete);
+
   // Persistent custom items (labels only)
-  const [customExercises, setCustomExercises] = useState<CustomItem[]>([]);
-  const [customSupplements, setCustomSupplements] = useState<CustomItem[]>([]);
-  
+  const [customExercises, setCustomExercises] = useState<CustomItem[]>(() =>
+    readCustomItems(CUSTOM_EXERCISES_KEY)
+  );
+  const [customSupplements, setCustomSupplements] = useState<CustomItem[]>(() =>
+    readCustomItems(CUSTOM_SUPPLEMENTS_KEY)
+  );
+
   // Daily checked states for custom items
-  const [exerciseChecked, setExerciseChecked] = useState<DailyCheckedState>({});
-  const [supplementChecked, setSupplementChecked] = useState<DailyCheckedState>({});
+  const [exerciseChecked, setExerciseChecked] = useState<DailyCheckedState>(
+    initial.day.exerciseChecked
+  );
+  const [supplementChecked, setSupplementChecked] = useState<DailyCheckedState>(
+    initial.day.supplementChecked
+  );
 
   // Nutrition state
-  const [supplements, setSupplements] = useState({
-    codLiverOil: false,
-    pumpkinOil: false,
-    garlicCapsule: false,
-    antioxidantTea: false,
-  });
+  const [supplements, setSupplements] = useState(initial.day.supplements);
 
   // Cure state
-  const [activeCure, setActiveCure] = useState<string | null>(null);
-  const [cureTasks, setCureTasks] = useState<CustomItem[]>([]);
-  const [cureChecked, setCureChecked] = useState<DailyCheckedState>({});
+  const [activeCure, setActiveCure] = useState<string | null>(initial.day.activeCure);
+  const [cureTasks, setCureTasks] = useState<CustomItem[]>(initial.day.cureTasks);
+  const [cureChecked, setCureChecked] = useState<DailyCheckedState>(initial.day.cureChecked);
+
+  // Éléments par défaut masqués depuis Paramètres
+  const [hidden] = useState(loadHiddenElements);
+  const shown = (id: (typeof hidden)[number]) => !hidden.includes(id);
 
   // Edit modal state
   const [editModalOpen, setEditModalOpen] = useState(false);
@@ -98,19 +121,16 @@ const Dashboard = () => {
   const [goals, setGoals] = useState<Goals>(loadGoals);
 
   // Validation de la journée + série
-  const [dayValidated, setDayValidated] = useState(false);
-  const [streak, setStreak] = useState(0);
+  const [dayValidated, setDayValidated] = useState(
+    () => getEntry(initial.key)?.validated ?? false
+  );
+  const [streak, setStreak] = useState(() => getCurrentStreak());
 
   // Accès rapide aux objectifs
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
 
   // Lueur de la jauge lorsque le % progresse
   const [gaugeGlow, setGaugeGlow] = useState(false);
-
-  useEffect(() => {
-    setDayValidated(getEntry(new Date())?.validated ?? false);
-    setStreak(getCurrentStreak());
-  }, []);
 
 
   // DnD sensors
@@ -125,112 +145,26 @@ const Dashboard = () => {
     })
   );
 
-  // Load persistent custom items and goals (once)
-  useEffect(() => {
-    const savedExercises = localStorage.getItem(CUSTOM_EXERCISES_KEY);
-    const savedSupplements = localStorage.getItem(CUSTOM_SUPPLEMENTS_KEY);
-    
-    if (savedExercises) {
-      try {
-        setCustomExercises(JSON.parse(savedExercises));
-      } catch {
-        setCustomExercises([]);
-      }
-    }
-    
-    if (savedSupplements) {
-      try {
-        setCustomSupplements(JSON.parse(savedSupplements));
-      } catch {
-        setCustomSupplements([]);
-      }
-    }
+  // État complet de la journée affichée
+  const day: DayState = {
+    pushups,
+    abs,
+    squats,
+    footing,
+    bikeComplete,
+    supplements,
+    exerciseChecked,
+    supplementChecked,
+    activeCure,
+    cureTasks,
+    cureChecked,
+  };
 
-    // Reload goals when returning to dashboard
-    setGoals(loadGoals());
-  }, []);
-
-  // Load daily progress with migration from old key format
+  // Save daily progress — toujours sous la clé de la journée affichée
   useEffect(() => {
-    const today = new Date();
-    const newKey = getDailyKey(today);
-    const oldKey = getOldDailyKey(today);
-    
-    // Migrate old data if exists
-    const oldData = localStorage.getItem(oldKey);
-    if (oldData && !localStorage.getItem(newKey)) {
-      localStorage.setItem(newKey, oldData);
-      localStorage.removeItem(oldKey);
-    }
-    
-    const saved = localStorage.getItem(newKey);
-    if (saved) {
-      try {
-        const data = JSON.parse(saved);
-        setPushups(data.pushups || 0);
-        setAbs(data.abs || 0);
-        setSquats(data.squats || 0);
-        setFooting(data.footing || false);
-        setBikeComplete(data.bikeComplete || false);
-        setSupplements(data.supplements || supplements);
-        
-        // Load custom exercises checked state (support both old and new format)
-        if (data.customExercises && Array.isArray(data.customExercises)) {
-          const checked: DailyCheckedState = {};
-          data.customExercises.forEach((e: { id: string; checked: boolean }) => {
-            checked[e.id] = e.checked || false;
-          });
-          setExerciseChecked(checked);
-        } else if (data.exerciseChecked) {
-          setExerciseChecked(data.exerciseChecked);
-        }
-        
-        // Load custom supplements checked state (support both old and new format)
-        if (data.customSupplements && Array.isArray(data.customSupplements)) {
-          const checked: DailyCheckedState = {};
-          data.customSupplements.forEach((s: { id: string; checked: boolean }) => {
-            checked[s.id] = s.checked || false;
-          });
-          setSupplementChecked(checked);
-        } else if (data.supplementChecked) {
-          setSupplementChecked(data.supplementChecked);
-        }
-        
-        setActiveCure(data.activeCure || null);
-        setCureTasks(data.cureTasks || []);
-        setCureChecked(data.cureChecked || {});
-      } catch {
-        // Keep defaults
-      }
-    }
-  }, []);
-
-  // Save daily progress
-  useEffect(() => {
-    const data = {
-      pushups,
-      abs,
-      squats,
-      footing,
-      bikeComplete,
-      supplements,
-      // Save custom items with full data for stats
-      customExercises: customExercises.map(e => ({
-        id: e.id,
-        label: e.label,
-        checked: exerciseChecked[e.id] || false
-      })),
-      customSupplements: customSupplements.map(s => ({
-        id: s.id,
-        label: s.label,
-        checked: supplementChecked[s.id] || false
-      })),
-      activeCure,
-      cureTasks,
-      cureChecked,
-    };
-    localStorage.setItem(getDailyKey(), JSON.stringify(data));
-  }, [pushups, abs, squats, footing, bikeComplete, supplements, exerciseChecked, supplementChecked, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
+    saveDayState(dayKey, day, customExercises, customSupplements);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dayKey, pushups, abs, squats, footing, bikeComplete, supplements, exerciseChecked, supplementChecked, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
 
   // Save persistent custom items
   useEffect(() => {
@@ -348,41 +282,17 @@ const Dashboard = () => {
     setCureChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Calculate progress
-  // Contribution au prorata pour les compteurs chiffrés (plafonnée à 1)
-  const ratio = (value: number, goal: number) =>
-    goal > 0 ? Math.min(value / goal, 1) : 0;
-
-  const countersScore =
-    ratio(pushups, goals.pushups) + ratio(abs, goals.abs) + ratio(squats, goals.squats);
-
-  const sportProgress = () => {
-    let completed = countersScore;
-    const total = 5 + customExercises.length;
-    if (footing) completed++;
-    if (bikeComplete) completed++;
-    completed += customExercises.filter((e) => exerciseChecked[e.id]).length;
-    return total ? Math.round((completed / total) * 100) : 0;
-  };
-
-  const nutritionProgress = () => {
-    const supplementsComplete = Object.values(supplements).filter(Boolean).length;
-    const customComplete = customSupplements.filter((s) => supplementChecked[s.id]).length;
-    const total = 4 + customSupplements.length;
-    return Math.round(((supplementsComplete + customComplete) / total) * 100);
-  };
-
-  const totalTasks =
-    5 + customExercises.length + 4 + customSupplements.length + cureTasks.length;
-  const doneTasks =
-    countersScore +
-    (footing ? 1 : 0) +
-    (bikeComplete ? 1 : 0) +
-    customExercises.filter((e) => exerciseChecked[e.id]).length +
-    Object.values(supplements).filter(Boolean).length +
-    customSupplements.filter((s) => supplementChecked[s.id]).length +
-    cureTasks.filter((t) => cureChecked[t.id]).length;
-  const dayProgress = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+  // Calculate progress (compteurs au prorata, éléments masqués exclus)
+  const {
+    sportPct,
+    nutritionPct,
+    curePct,
+    sportTotal,
+    nutritionTotal,
+    doneTasks,
+    totalTasks,
+    dayProgress,
+  } = computeProgress({ day, goals, hidden, customExercises, customSupplements });
 
 
   // Lueur douce sur la jauge quand le % progresse
@@ -401,6 +311,7 @@ const Dashboard = () => {
     haptic("success");
 
     saveDayEntry({
+      date: dayKey,
       progress: dayProgress,
       done: Math.round(doneTasks),
       total: totalTasks,
@@ -422,20 +333,16 @@ const Dashboard = () => {
   useEffect(() => {
     if (totalTasks === 0) return;
     saveDayEntry({
+      date: dayKey,
       progress: dayProgress,
       done: Math.round(doneTasks),
       total: totalTasks,
       validated: dayValidated,
     });
     setStreak(getCurrentStreak());
-  }, [dayProgress, doneTasks, totalTasks, dayValidated]);
+  }, [dayKey, dayProgress, doneTasks, totalTasks, dayValidated]);
 
   // Célébration lorsqu'une section atteint 100 %
-  const sportPct = sportProgress();
-  const nutritionPct = nutritionProgress();
-  const curePct = cureTasks.length
-    ? Math.round((cureTasks.filter((t) => cureChecked[t.id]).length / cureTasks.length) * 100)
-    : 0;
   const celebratedRef = useRef<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -462,25 +369,54 @@ const Dashboard = () => {
     });
   }, [sportPct, nutritionPct, curePct, cureTasks.length]);
 
+  // Changement de jour (appli restée ouverte après minuit ou revenue au premier
+  // plan le lendemain) : on charge la nouvelle journée sans toucher à la veille.
+  const dayKeyRef = useRef(dayKey);
+  dayKeyRef.current = dayKey;
+  useEffect(() => {
+    const checkDayChange = () => {
+      const now = new Date();
+      const key = toDateKey(now);
+      if (key === dayKeyRef.current) return;
+      dayKeyRef.current = key;
+
+      // Journée neuve : compteurs à zéro, cases décochées, cure active conservée
+      const next = loadDayState(now);
+      setPushups(next.pushups);
+      setAbs(next.abs);
+      setSquats(next.squats);
+      setFooting(next.footing);
+      setBikeComplete(next.bikeComplete);
+      setSupplements(next.supplements);
+      setExerciseChecked(next.exerciseChecked);
+      setSupplementChecked(next.supplementChecked);
+      setActiveCure(next.activeCure);
+      setCureTasks(next.cureTasks);
+      setCureChecked(next.cureChecked);
+      setDayValidated(getEntry(key)?.validated ?? false);
+      setStreak(getCurrentStreak());
+      celebratedRef.current = {};
+      setDayKey(key);
+    };
+
+    const interval = setInterval(checkDayChange, 60000);
+    document.addEventListener("visibilitychange", checkDayChange);
+    window.addEventListener("focus", checkDayChange);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", checkDayChange);
+      window.removeEventListener("focus", checkDayChange);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-background pb-44">
-      <NotificationBanner
-        supplements={supplements}
-        sportCompleted={{
-          pushups: pushups >= goals.pushups,
-          abs: abs >= goals.abs,
-          squats: squats >= goals.squats,
-          footing: footing,
-          bike: bikeComplete,
-        }}
-      />
-
       {/* Header */}
       <header className="sticky top-0 z-30 bg-card/90 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4 shadow-soft">
         <div className="max-w-md mx-auto">
           <div className="flex items-end justify-between">
             <div>
-              <h1 className="text-2xl font-extrabold text-gradient-emerald">Hero</h1>
+              <h1 className="text-2xl font-extrabold text-gradient-emerald">Ulysse</h1>
               <p className="text-xs font-semibold text-muted-foreground capitalize">
                 {new Date().toLocaleDateString("fr-FR", {
                   weekday: "long",
@@ -564,49 +500,62 @@ const Dashboard = () => {
               </span>
               <h2 className="text-base font-extrabold text-foreground">Sport</h2>
             </div>
-            <span className="text-xs font-bold text-sport bg-sport-soft rounded-full px-2.5 py-1">
-              {sportPct}%
-            </span>
+            {sportTotal > 0 && (
+              <span className="text-xs font-bold text-sport bg-sport-soft rounded-full px-2.5 py-1">
+                {sportPct}%
+              </span>
+            )}
           </div>
 
-          <Counter
-            label="Pompes"
-            goal={goals.pushups}
-            value={pushups}
-            onChange={setPushups}
-            increments={[20, 50]}
-          />
+          {shown("pushups") && (
+            <Counter
+              label="Pompes"
+              goal={goals.pushups}
+              value={pushups}
+              onChange={setPushups}
+              increments={[20, 50]}
+            />
+          )}
 
-          <Counter
-            label="Abdos"
-            goal={goals.abs}
-            value={abs}
-            onChange={setAbs}
-            increments={[20, 50]}
-          />
+          {shown("abs") && (
+            <Counter
+              label="Abdos"
+              goal={goals.abs}
+              value={abs}
+              onChange={setAbs}
+              increments={[20, 50]}
+            />
+          )}
 
-          <Counter
-            label="Squats"
-            goal={goals.squats}
-            value={squats}
-            onChange={setSquats}
-            increments={[20, 50]}
-          />
+          {shown("squats") && (
+            <Counter
+              label="Squats"
+              goal={goals.squats}
+              value={squats}
+              onChange={setSquats}
+              increments={[20, 50]}
+            />
+          )}
 
-          <CheckItem
-            label="Footing"
-            checked={footing}
-            onToggle={() => setFooting(!footing)}
-            variant="sport"
-            icon={Footprints}
-          />
+          {shown("footing") && (
+            <CheckItem
+              label="Footing"
+              checked={footing}
+              onToggle={() => setFooting(!footing)}
+              variant="sport"
+              icon={Footprints}
+            />
+          )}
 
-          <TimerCard
-            label="Vélo"
-            duration={goals.bikeDuration * 60}
-            isComplete={bikeComplete}
-            onComplete={setBikeComplete}
-          />
+          {shown("bike") && (
+            <TimerCard
+              key={dayKey}
+              label="Vélo"
+              duration={goals.bikeDuration * 60}
+              isComplete={bikeComplete}
+              onComplete={setBikeComplete}
+            />
+          )}
 
           <DndContext
             sensors={sensors}
@@ -647,39 +596,49 @@ const Dashboard = () => {
               </span>
               <h2 className="text-base font-extrabold text-foreground">Nutrition & Suppléments</h2>
             </div>
-            <span className="text-xs font-bold text-supplement bg-supplement-soft rounded-full px-2.5 py-1">
-              {nutritionPct}%
-            </span>
+            {nutritionTotal > 0 && (
+              <span className="text-xs font-bold text-supplement bg-supplement-soft rounded-full px-2.5 py-1">
+                {nutritionPct}%
+              </span>
+            )}
           </div>
 
-          <CheckItem
-            label="Huile de foie de morue"
-            checked={supplements.codLiverOil}
-            onToggle={() => toggleSupplement("codLiverOil")}
-            variant="supplement"
-            icon={Fish}
-          />
-          <CheckItem
-            label="Huile de courge"
-            checked={supplements.pumpkinOil}
-            onToggle={() => toggleSupplement("pumpkinOil")}
-            variant="supplement"
-            icon={Droplets}
-          />
-          <CheckItem
-            label="Gélule d'ail"
-            checked={supplements.garlicCapsule}
-            onToggle={() => toggleSupplement("garlicCapsule")}
-            variant="supplement"
-            icon={Pill}
-          />
-          <CheckItem
-            label="Tisane antioxydante"
-            checked={supplements.antioxidantTea}
-            onToggle={() => toggleSupplement("antioxidantTea")}
-            variant="supplement"
-            icon={CupSoda}
-          />
+          {shown("codLiverOil") && (
+            <CheckItem
+              label="Huile de foie de morue"
+              checked={supplements.codLiverOil}
+              onToggle={() => toggleSupplement("codLiverOil")}
+              variant="supplement"
+              icon={Fish}
+            />
+          )}
+          {shown("pumpkinOil") && (
+            <CheckItem
+              label="Huile de courge"
+              checked={supplements.pumpkinOil}
+              onToggle={() => toggleSupplement("pumpkinOil")}
+              variant="supplement"
+              icon={Droplets}
+            />
+          )}
+          {shown("garlicCapsule") && (
+            <CheckItem
+              label="Gélule d'ail"
+              checked={supplements.garlicCapsule}
+              onToggle={() => toggleSupplement("garlicCapsule")}
+              variant="supplement"
+              icon={Pill}
+            />
+          )}
+          {shown("antioxidantTea") && (
+            <CheckItem
+              label="Tisane antioxydante"
+              checked={supplements.antioxidantTea}
+              onToggle={() => toggleSupplement("antioxidantTea")}
+              variant="supplement"
+              icon={CupSoda}
+            />
+          )}
 
           <DndContext
             sensors={sensors}

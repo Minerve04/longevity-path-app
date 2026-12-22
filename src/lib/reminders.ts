@@ -1,4 +1,9 @@
 // Gestion centralisée des rappels (persistance localStorage + fallback in-app)
+import { toDateKey } from "@/lib/history";
+import { readStoredDay } from "@/lib/day";
+import { loadHiddenElements } from "@/lib/elements";
+import { loadGoals } from "@/lib/goals";
+import { computeProgress } from "@/lib/progress";
 
 export interface Reminder {
   id: string;
@@ -30,6 +35,21 @@ export const loadReminders = (): Reminder[] => {
   return DEFAULT_REMINDERS;
 };
 
+/**
+ * Première ouverture : crée les trois rappels par défaut dans le système
+ * configurable. Ils restent ensuite modifiables et supprimables (une liste
+ * vidée par l'utilisateur n'est pas recréée).
+ */
+export const ensureDefaultReminders = (): void => {
+  try {
+    if (localStorage.getItem(REMINDERS_KEY) === null) {
+      localStorage.setItem(REMINDERS_KEY, JSON.stringify(DEFAULT_REMINDERS));
+    }
+  } catch {
+    // stockage indisponible : on garde les valeurs par défaut en mémoire
+  }
+};
+
 export const saveReminders = (reminders: Reminder[]): void => {
   localStorage.setItem(REMINDERS_KEY, JSON.stringify(reminders));
   window.dispatchEvent(new Event("hero-reminders-changed"));
@@ -43,7 +63,7 @@ export const setRemindersEnabled = (enabled: boolean): void => {
   window.dispatchEvent(new Event("hero-reminders-changed"));
 };
 
-const todayKey = () => new Date().toISOString().split("T")[0];
+const todayKey = () => toDateKey();
 
 type FiredMap = { date: string; ids: string[] };
 
@@ -80,4 +100,45 @@ export const getDueReminders = (now: Date = new Date()): Reminder[] => {
     // Fenêtre de 10 minutes pour éviter de spammer d'anciens rappels
     return current >= target && current - target <= 10;
   });
+};
+
+const readList = (key: string): { id: string; label: string }[] => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+/**
+ * Rappels par défaut (non renommés) : inutile de rappeler ce qui est déjà fait
+ * aujourd'hui. Les rappels créés ou renommés par l'utilisateur sonnent toujours.
+ */
+export const isReminderTaskDone = (reminder: Reminder, now: Date = new Date()): boolean => {
+  const original = DEFAULT_REMINDERS.find((d) => d.id === reminder.id);
+  if (!original || original.title !== reminder.title) return false;
+  try {
+    const day = readStoredDay(now);
+    if (!day) return false;
+    const hidden = loadHiddenElements();
+    if (reminder.id === "2") {
+      const progress = computeProgress({
+        day,
+        goals: loadGoals(),
+        hidden,
+        customExercises: readList("hero-custom-exercises"),
+        customSupplements: [],
+      });
+      return progress.sportTotal > 0 && progress.sportPct >= 100;
+    }
+    const ids =
+      reminder.id === "1"
+        ? (["codLiverOil", "pumpkinOil", "garlicCapsule"] as const)
+        : (["antioxidantTea"] as const);
+    const visible = ids.filter((id) => !hidden.includes(id));
+    return visible.length > 0 && visible.every((id) => day.supplements[id]);
+  } catch {
+    return false;
+  }
 };

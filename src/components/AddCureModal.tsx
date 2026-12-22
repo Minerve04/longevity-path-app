@@ -150,6 +150,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
                     <Button
                       variant="ghost"
                       size="icon"
+                      aria-label={`Retirer la tâche ${index + 1}`}
                       onClick={() => handleRemoveTask(index)}
                       className="text-destructive hover:bg-destructive/10"
                     >

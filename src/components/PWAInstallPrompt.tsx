@@ -80,11 +80,11 @@ const PWAInstallPrompt = () => {
       <div className="max-w-md mx-auto glass-card rounded-xl p-4 flex items-center gap-3 shadow-lg glow-emerald">
         <img
           src="/icon-192.png"
-          alt="Hero"
+          alt=""
           className="w-10 h-10 rounded-lg flex-shrink-0"
         />
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground">Installer Hero</p>
+          <p className="text-sm font-medium text-foreground">Installer Ulysse</p>
           <p className="text-xs text-muted-foreground">
             {showIOSInstructions 
               ? "Appuyez sur Partager puis 'Sur l'écran d'accueil'"
@@ -96,6 +96,7 @@ const PWAInstallPrompt = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Fermer la proposition d'installation"
             onClick={handleDismiss}
             className="h-8 w-8 text-muted-foreground hover:text-foreground"
           >
