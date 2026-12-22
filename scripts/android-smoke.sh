@@ -18,11 +18,12 @@ adb logcat -c
 adb shell am start -W -n $APP/.MainActivity
 sleep 25
 adb exec-out screencap -p > out/1-accueil.png
-adb shell dumpsys alarm | grep -c "tag=.*$APP\|$APP" | tee out/alarmes.txt
+adb shell dumpsys alarm > out/a.txt; grep -c "Alarm{.*$APP" out/a.txt > out/alarmes.txt; rm out/a.txt
 adb shell input keyevent KEYCODE_HOME; sleep 4
 adb shell am kill $APP; sleep 2
 adb shell pidof $APP > out/processus-avant.txt
-adb shell date 122220012026.00
+# Sans alarme exacte, Android peut attendre jusqu'à une heure
+adb shell date 122221052026.00
 for i in $(seq 1 40); do
   sleep 15
   adb shell dumpsys notification --noredact > out/notifications.txt

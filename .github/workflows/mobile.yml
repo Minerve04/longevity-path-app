@@ -70,7 +70,7 @@ jobs:
       - run: |
           mkdir -p results
           echo "commit=${{ github.sha }} android=${{ needs.android.result }} ios=${{ needs.ios.result }}" > results/STATUS.txt
-          cp -r results /tmp/results
+          mv results /tmp/results
           git switch --orphan stores-builds
           cp -r /tmp/results/. .
           git config user.name github-actions && git config user.email github-actions@users.noreply.github.com

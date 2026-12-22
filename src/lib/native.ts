@@ -55,6 +55,8 @@ const applyReminders = async () => {
       body: reminderTitle(reminder),
       channelId: CHANNEL_ID,
       schedule: { at, allowWhileIdle: true },
+      // Sinon Android ouvre la page « Alarmes et rappels » des réglages au premier lancement
+      isExactNotification: false,
     })),
   });
 };
