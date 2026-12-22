@@ -13,6 +13,7 @@ import { ElementsSettings } from "@/components/ElementsSettings";
 import { loadElementLabels } from "@/lib/elements";
 import { DataSettings } from "@/components/DataSettings";
 import { LanguageSettings } from "@/components/LanguageSettings";
+import { PremiumLink } from "@/components/PremiumLink";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
@@ -93,6 +94,7 @@ const SettingsPage = () => {
           <p className="text-xs text-muted-foreground">
             {t("settings.disclaimer")}
           </p>
+          <PremiumLink />
           <Link
             to="/confidentialite"
             className="flex items-center justify-between min-h-11 -mx-1 px-1 rounded-lg text-sm font-medium text-primary hover:underline"

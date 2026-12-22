@@ -16,6 +16,8 @@ export default defineConfig(({ mode }) => ({
     // Versions natives : fichiers déjà dans l'appli, donc pas de service worker
     mode !== "native" && VitePWA({
       registerType: "autoUpdate",
+      // Enregistré par src/lib/serviceWorker.ts (web uniquement, jamais dans l'appli mobile)
+      injectRegister: null,
       includeAssets: [
         "favicon.ico",
         "favicon-32.png",

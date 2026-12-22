@@ -365,12 +365,16 @@
       "nativeText": "Tout ce que tu saisis dans Ulysse (journées, objectifs, rappels, envies, réglages) est enregistré dans l'appli, sur ton téléphone. Si tu sauvegardes ton téléphone, cette sauvegarde peut aussi contenir ces données."
     },
     "server": {
-      "title": "Rien n'est envoyé à un serveur",
-      "text": "Ulysse fonctionne sans compte. Tes données ne sont ni transmises, ni partagées, ni analysées ailleurs que sur ton appareil."
+      "title": "Ce que tu saisis n'est envoyé à aucun serveur",
+      "text": "Ulysse fonctionne sans compte. Tes journées, objectifs, envies et réglages ne sont ni transmis, ni partagés, ni analysés ailleurs que sur ton appareil."
     },
     "control": {
       "title": "Tu gardes la main",
       "text": "Depuis Paramètres, tu peux à tout moment exporter toutes tes données dans un fichier, les importer sur un autre appareil ou tout effacer."
+    },
+    "purchases": {
+      "title": "Si un abonnement était proposé",
+      "text": "Dans l'appli mobile, si un abonnement était proposé, l'achat serait traité par Apple ou Google. Notre prestataire RevenueCat recevrait un identifiant anonyme et ton historique d'achat, pour savoir si ton abonnement est actif. Tes données de santé et d'habitudes ne lui seraient pas transmises."
     },
     "visits": {
       "title": "Des visites comptées sans t'identifier",
@@ -401,5 +405,51 @@
     "allow": "Autoriser",
     "enabledTitle": "Notifications activées",
     "enabledText": "Tu recevras désormais tes rappels Ulysse"
+  },
+  "premium": {
+    "title": "Ulysse Premium",
+    "webOnly": "L'abonnement sera proposé dans l'appli mobile Ulysse. Il n'y a rien à acheter ici.",
+    "loading": "Chargement des formules…",
+    "noOffering": "Aucune formule n'est disponible pour le moment.",
+    "offline": "Pas de connexion. Vérifie ton réseau puis réessaie.",
+    "loadError": "Les formules n'ont pas pu être chargées.",
+    "retry": "Réessayer",
+    "plans": "Formules",
+    "subscribe": "S'abonner",
+    "restore": "Restaurer mes achats",
+    "manage": "Gérer mon abonnement",
+    "activeTitle": "Ton abonnement est actif",
+    "activeText": "Merci ! Tu peux le gérer ou le résilier à tout moment.",
+    "pending": "Ton achat est en attente de validation. Il sera activé dès sa confirmation, tu n'as rien d'autre à faire.",
+    "purchaseOffline": "Pas de connexion : l'achat n'a pas été lancé. Réessaie quand tu auras du réseau.",
+    "purchaseError": "L'achat n'a pas pu aboutir. Réessaie plus tard.",
+    "restored": "Tes achats ont été restaurés.",
+    "nothingToRestore": "Aucun achat à restaurer sur ce compte.",
+    "restoreError": "La restauration n'a pas pu aboutir. Réessaie plus tard.",
+    "manageError": "Impossible d'ouvrir la gestion de l'abonnement. Tu la trouveras dans les réglages de ton compte App Store ou Google Play.",
+    "featuresTitle": "Avec Premium",
+    "terms": "Conditions d'utilisation",
+    "renewalIos": "L'abonnement se renouvelle automatiquement, sauf si tu le résilies au moins 24 heures avant la fin de la période en cours. Tu peux le gérer et le résilier dans les réglages de ton compte App Store.",
+    "renewalAndroid": "L'abonnement se renouvelle automatiquement jusqu'à sa résiliation. Tu peux le gérer et le résilier dans Google Play, rubrique Abonnements.",
+    "period": {
+      "day_one": "par jour",
+      "day_other": "tous les {{count}} jours",
+      "week_one": "par semaine",
+      "week_other": "toutes les {{count}} semaines",
+      "month_one": "par mois",
+      "month_other": "tous les {{count}} mois",
+      "year_one": "par an",
+      "year_other": "tous les {{count}} ans"
+    },
+    "trial": {
+      "day_one": "{{count}} jour d'essai gratuit",
+      "day_other": "{{count}} jours d'essai gratuit",
+      "week_one": "{{count}} semaine d'essai gratuit",
+      "week_other": "{{count}} semaines d'essai gratuit",
+      "month_one": "{{count}} mois d'essai gratuit",
+      "month_other": "{{count}} mois d'essai gratuit",
+      "year_one": "{{count}} an d'essai gratuit",
+      "year_other": "{{count}} ans d'essai gratuit"
+    }
   }
 }
