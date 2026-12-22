@@ -8,6 +8,7 @@ import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
+import { BouclierStats } from "@/components/BouclierStats";
 
 
 
@@ -355,6 +356,7 @@ const Stats = () => {
         <PersonalRecords />
         <MonthHeatmap year={viewYear} month={viewMonth} />
         <WeeklyTrend />
+        <BouclierStats />
 
 
         <div className="grid grid-cols-2 gap-4">

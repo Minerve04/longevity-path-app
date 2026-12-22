@@ -6,6 +6,7 @@ import { ReminderManager } from "@/components/ReminderManager";
 import { RoutineCard } from "@/components/RoutineCard";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { loadGoals } from "@/lib/goals";
+import { BouclierSettings } from "@/components/BouclierSettings";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
@@ -60,6 +61,9 @@ const SettingsPage = () => {
 
         {/* Routine type */}
         <RoutineCard />
+
+        {/* Bouclier */}
+        <BouclierSettings />
 
 
         {/* Clear Data */}

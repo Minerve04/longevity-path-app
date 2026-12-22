@@ -44,6 +44,7 @@ import { celebrate } from "@/lib/celebrate";
 import { StreakBadge } from "@/components/StreakBadge";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { haptic } from "@/lib/haptics";
+import { Bouclier } from "@/components/Bouclier";
 
 interface CustomItem {
   id: string;
@@ -520,6 +521,9 @@ const Dashboard = () => {
       </header>
 
       <main className="max-w-md mx-auto px-4 py-6 space-y-6">
+        {/* Bouclier anti-tentation */}
+        <Bouclier />
+
         {/* Cure Button */}
         <CureModal
           activeCure={activeCure}
