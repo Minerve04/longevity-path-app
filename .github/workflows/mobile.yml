@@ -1,9 +1,14 @@
-# Compile et essaie les versions Android et iPhone. Résultats dans la branche « stores-builds ».
+# Compile et essaie la version Android (et iPhone à la demande). Résultats dans la branche « stores-builds ».
 name: mobile
 on:
   push:
     branches: [stores-ios-android]
   workflow_dispatch:
+    inputs:
+      ios:
+        description: "Essayer aussi la version iPhone (machine Apple, parfois indisponible)"
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency:
@@ -44,7 +49,9 @@ jobs:
             android/app/build/outputs/apk/debug/*.apk
             android/app/build/outputs/bundle/release/*.aab
 
+  # En pause jusqu'au compte Apple Developer : seulement à la demande (Actions > mobile > Run workflow)
   ios:
+    if: github.event_name == 'workflow_dispatch' && inputs.ios
     runs-on: macos-26
     timeout-minutes: 45
     steps:
