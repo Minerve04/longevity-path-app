@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Smartphone, CloudOff, HardDrive, BarChart3, Building2 } from "lucide-react";
+import { ArrowLeft, Smartphone, CloudOff, HardDrive, CreditCard, BarChart3, Building2 } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
 import { useTranslation } from "react-i18next";
 
@@ -7,6 +7,7 @@ const POINTS = [
   { icon: Smartphone, key: "device" },
   { icon: CloudOff, key: "server" },
   { icon: HardDrive, key: "control" },
+  { icon: CreditCard, key: "purchases" },
   { icon: BarChart3, key: "visits" },
   { icon: Building2, key: "publisher" },
 ] as const;

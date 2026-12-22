@@ -15,6 +15,8 @@ export default defineConfig(({ mode }) => ({
     mode === "development" && componentTagger(),
     VitePWA({
       registerType: "autoUpdate",
+      // Enregistré par src/lib/serviceWorker.ts (web uniquement, jamais dans l'appli mobile)
+      injectRegister: null,
       includeAssets: [
         "favicon.ico",
         "favicon-32.png",

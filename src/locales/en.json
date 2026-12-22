@@ -364,12 +364,16 @@
       "text": "Everything you enter in Ulysse (days, goals, reminders, cravings, settings) is stored only in this browser, on this device."
     },
     "server": {
-      "title": "Nothing is sent to a server",
-      "text": "Ulysse works without an account. Your data is never transmitted, shared or analyzed anywhere but on your device."
+      "title": "What you enter is never sent to a server",
+      "text": "Ulysse works without an account. Your days, goals, cravings and settings are never transmitted, shared or analyzed anywhere but on your device."
     },
     "control": {
       "title": "You stay in control",
       "text": "From Settings, you can export all your data to a file, import it on another device or erase everything at any time."
+    },
+    "purchases": {
+      "title": "If a subscription were offered",
+      "text": "In the mobile app, if a subscription were offered, the purchase would be handled by Apple or Google. Our provider RevenueCat would receive an anonymous identifier and your purchase history, to know whether your subscription is active. Your health and habit data would not be shared with it."
     },
     "visits": {
       "title": "Visits counted without identifying you",
@@ -399,5 +403,51 @@
     "allow": "Allow",
     "enabledTitle": "Notifications on",
     "enabledText": "You'll now get your Ulysse reminders"
+  },
+  "premium": {
+    "title": "Ulysse Premium",
+    "webOnly": "The subscription will be offered in the Ulysse mobile app. There's nothing to buy here.",
+    "loading": "Loading plans…",
+    "noOffering": "No plan is available right now.",
+    "offline": "No connection. Check your network and try again.",
+    "loadError": "The plans couldn't be loaded.",
+    "retry": "Try again",
+    "plans": "Plans",
+    "subscribe": "Subscribe",
+    "restore": "Restore my purchases",
+    "manage": "Manage my subscription",
+    "activeTitle": "Your subscription is active",
+    "activeText": "Thank you! You can manage or cancel it at any time.",
+    "pending": "Your purchase is awaiting approval. It will be activated as soon as it's confirmed; there's nothing else you need to do.",
+    "purchaseOffline": "No connection: the purchase didn't start. Try again once you're back online.",
+    "purchaseError": "The purchase couldn't be completed. Try again later.",
+    "restored": "Your purchases have been restored.",
+    "nothingToRestore": "No purchases to restore on this account.",
+    "restoreError": "The restore couldn't be completed. Try again later.",
+    "manageError": "Couldn't open subscription management. You'll find it in your App Store or Google Play account settings.",
+    "featuresTitle": "With Premium",
+    "terms": "Terms of use",
+    "renewalIos": "The subscription renews automatically unless you cancel it at least 24 hours before the end of the current period. You can manage and cancel it in your App Store account settings.",
+    "renewalAndroid": "The subscription renews automatically until you cancel it. You can manage and cancel it in Google Play, under Subscriptions.",
+    "period": {
+      "day_one": "per day",
+      "day_other": "every {{count}} days",
+      "week_one": "per week",
+      "week_other": "every {{count}} weeks",
+      "month_one": "per month",
+      "month_other": "every {{count}} months",
+      "year_one": "per year",
+      "year_other": "every {{count}} years"
+    },
+    "trial": {
+      "day_one": "{{count}}-day free trial",
+      "day_other": "{{count}}-day free trial",
+      "week_one": "{{count}}-week free trial",
+      "week_other": "{{count}}-week free trial",
+      "month_one": "{{count}}-month free trial",
+      "month_other": "{{count}}-month free trial",
+      "year_one": "{{count}}-year free trial",
+      "year_other": "{{count}}-year free trial"
+    }
   }
 }
