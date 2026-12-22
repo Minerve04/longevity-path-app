@@ -37,13 +37,9 @@ const SplashScreen = () => {
       }`}
     >
       <div className="flex flex-col items-center gap-4 animate-scale-in motion-reduce:animate-none">
-        <img
-          src="/ulysse-logo.jpg"
-          alt="Logo Ulysse"
-          className="w-24 h-24 rounded-2xl shadow-lg glow-emerald"
-        />
-        <h1 className="text-3xl font-extrabold text-gradient-emerald">Ulysse</h1>
-        <p className="text-sm font-semibold text-muted-foreground">
+        <img src="/ulysse-helmet.png" alt="Logo Ulysse" className="w-20 h-20" />
+        <h1 className="font-display text-5xl font-medium text-foreground">Ulysse</h1>
+        <p className="text-sm text-muted-foreground">
           Résiste aux envies, vis plus longtemps
         </p>
       </div>

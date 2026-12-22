@@ -11,7 +11,7 @@ export const BottomNav = () => {
   const location = useLocation();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-40 glass-card border-t border-border/50">
+    <nav className="fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border">
       <div className="flex items-center justify-around h-16 max-w-md mx-auto">
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -22,12 +22,12 @@ export const BottomNav = () => {
               key={item.path}
               to={item.path}
               className={`flex flex-col items-center gap-1 px-4 py-2 transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
+                isActive ? "text-primary" : "text-muted-foreground hover:text-primary"
               }`}
             >
               <div
-                className={`p-2 rounded-xl transition-all ${
-                  isActive ? "bg-primary/10 glow-emerald" : ""
+                className={`px-4 py-1.5 rounded-full transition-colors ${
+                  isActive ? "bg-secondary" : ""
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -38,7 +38,7 @@ export const BottomNav = () => {
         })}
       </div>
       {/* Safe area padding for mobile */}
-      <div className="h-safe-area-inset-bottom bg-card" />
+      <div className="h-safe-area-inset-bottom bg-background" />
     </nav>
   );
 };

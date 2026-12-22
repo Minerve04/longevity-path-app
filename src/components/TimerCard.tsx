@@ -61,19 +61,19 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
 
   return (
     <div
-      className={`rounded-2xl p-4 border-2 shadow-soft animate-slide-up transition-all duration-300 ${
-        isComplete ? "bg-sport-soft border-sport" : "bg-card border-border/60"
+      className={`rounded-2xl p-5 border bg-card animate-slide-up transition-all duration-300 ${
+        isComplete ? "border-gold" : "border-border"
       }`}
     >
-      <div className="flex items-center justify-between mb-3">
-        <span className={`text-base font-bold ${isComplete ? "text-sport" : "text-foreground"}`}>
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[15px] font-medium text-foreground">
           {label}
         </span>
         <Button
           variant="ghost"
           size="icon"
           aria-label={`Réinitialiser le minuteur ${label}`}
-          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
           onClick={resetTimer}
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -82,15 +82,15 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
 
       <div className="flex items-center gap-4 mb-4">
         <div className="relative flex-1">
-          <div className="h-2.5 bg-secondary rounded-full overflow-hidden">
+          <div className="h-1 bg-secondary rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-300 gradient-energy"
+              className="h-full rounded-full transition-all duration-300 bg-gold"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
-        <div className="text-right min-w-[60px]">
-          <span className={`text-2xl font-extrabold ${isComplete ? "text-sport" : "text-foreground"}`}>
+        <div className="text-right min-w-[80px]">
+          <span className="font-display text-[34px] leading-none font-medium tabular-nums text-foreground">
             {formatTime(timeLeft)}
           </span>
         </div>
@@ -100,7 +100,7 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
         <Button
           variant={isRunning ? "outline" : "default"}
           size="sm"
-          className={`h-9 flex-1 ${isRunning ? "border-border/50" : "bg-primary hover:bg-primary/90"}`}
+          className="h-10 flex-1"
           onClick={toggleTimer}
           disabled={isComplete}
         >
@@ -119,7 +119,8 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
         <Button
           variant="secondary"
           size="sm"
-          className="h-9 px-3"
+          className="h-10 px-4"
+          aria-label={`Marquer ${label} comme fait`}
           onClick={markComplete}
           disabled={isComplete}
         >

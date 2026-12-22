@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import {
   Dumbbell,
-  Salad,
   Sparkles,
   Footprints,
   Fish,
@@ -412,12 +411,17 @@ const Dashboard = () => {
   return (
     <div className="min-h-screen bg-background pb-44">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-card/90 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4 shadow-soft">
+      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4">
         <div className="max-w-md mx-auto">
           <div className="flex items-end justify-between">
             <div>
-              <h1 className="text-2xl font-extrabold text-gradient-emerald">Ulysse</h1>
-              <p className="text-xs font-semibold text-muted-foreground capitalize">
+              <div className="flex items-center gap-2">
+                <img src="/ulysse-helmet.png" alt="" className="h-7 w-7" />
+                <h1 className="font-display text-[32px] leading-none font-medium text-foreground">
+                  Ulysse
+                </h1>
+              </div>
+              <p className="mt-1.5 text-[13px] text-muted-foreground capitalize">
                 {new Date().toLocaleDateString("fr-FR", {
                   weekday: "long",
                   day: "numeric",
@@ -429,34 +433,36 @@ const Dashboard = () => {
               <button
                 onClick={() => setGoalsEditorOpen(true)}
                 aria-label="Régler mes objectifs"
-                className="h-9 w-9 rounded-xl bg-secondary flex items-center justify-center text-primary transition-transform active:scale-95 hover:shadow-soft"
+                className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
-                <Target className="h-4.5 w-4.5" strokeWidth={2.4} />
+                <Target className="h-[18px] w-[18px]" strokeWidth={1.8} />
               </button>
-              <div className="flex flex-col items-end gap-1">
+              <div className="flex flex-col items-end gap-1.5">
                 <StreakBadge streak={streak} />
-                <span className="text-2xl font-extrabold text-foreground">{dayProgress}%</span>
+                <span className="font-display text-[40px] leading-none font-medium text-foreground">
+                  {dayProgress}%
+                </span>
               </div>
             </div>
           </div>
 
           {/* Jauge d'énergie du jour */}
-          <div className="mt-3 h-4 rounded-full bg-secondary overflow-hidden">
+          <div className="mt-3 h-1.5 rounded-full bg-secondary overflow-hidden">
             <div
-              className={`h-full rounded-full gradient-energy transition-all duration-700 ease-out ${
+              className={`h-full rounded-full bg-gold transition-all duration-700 ease-out ${
                 gaugeGlow ? "animate-gauge-glow" : ""
               }`}
               style={{ width: `${Math.max(dayProgress, 3)}%` }}
             />
           </div>
 
-          <p className="mt-1.5 text-[11px] font-semibold text-muted-foreground">
+          <p className="mt-2 text-xs text-muted-foreground">
             {Math.round(doneTasks)}/{totalTasks} actions accomplies aujourd'hui
           </p>
         </div>
       </header>
 
-      <main className="max-w-md mx-auto px-4 py-6 space-y-6">
+      <main className="max-w-md mx-auto px-4 py-6 space-y-8">
         {/* Bouclier anti-tentation */}
         <Bouclier />
 
@@ -470,12 +476,9 @@ const Dashboard = () => {
         {/* Cure Tasks */}
         {cureTasks.length > 0 && (
           <section className="space-y-3 animate-slide-up">
-            <div className="flex items-center gap-2">
-              <span className="h-8 w-8 rounded-xl bg-cure-soft flex items-center justify-center">
-                <Sparkles className="h-4 w-4 text-cure" />
-              </span>
-              <h2 className="text-base font-extrabold text-foreground">Tâches Cure</h2>
-            </div>
+            <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
+              Tâches Cure
+            </h2>
             <div className="space-y-3">
               {cureTasks.map((task) => (
                 <CheckItem
@@ -493,17 +496,12 @@ const Dashboard = () => {
 
         {/* Sport Section */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="h-8 w-8 rounded-xl bg-sport-soft flex items-center justify-center">
-                <Dumbbell className="h-4 w-4 text-sport" />
-              </span>
-              <h2 className="text-base font-extrabold text-foreground">Sport</h2>
-            </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
+              Sport
+            </h2>
             {sportTotal > 0 && (
-              <span className="text-xs font-bold text-sport bg-sport-soft rounded-full px-2.5 py-1">
-                {sportPct}%
-              </span>
+              <span className="text-xs font-medium text-gold-text">{sportPct}%</span>
             )}
           </div>
 
@@ -589,17 +587,12 @@ const Dashboard = () => {
 
         {/* Nutrition Section */}
         <section className="space-y-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="h-8 w-8 rounded-xl bg-supplement-soft flex items-center justify-center">
-                <Salad className="h-4 w-4 text-supplement" />
-              </span>
-              <h2 className="text-base font-extrabold text-foreground">Nutrition & Suppléments</h2>
-            </div>
+          <div className="flex items-baseline justify-between gap-3">
+            <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
+              Nutrition & Suppléments
+            </h2>
             {nutritionTotal > 0 && (
-              <span className="text-xs font-bold text-supplement bg-supplement-soft rounded-full px-2.5 py-1">
-                {nutritionPct}%
-              </span>
+              <span className="text-xs font-medium text-gold-text">{nutritionPct}%</span>
             )}
           </div>
 
@@ -672,17 +665,15 @@ const Dashboard = () => {
       </main>
 
       {/* CTA : Valider ma journée */}
-      <div className="fixed bottom-16 left-0 right-0 z-40 px-4 pb-3 pt-4 bg-gradient-to-t from-background via-background to-transparent">
+      <div className="fixed bottom-16 left-0 right-0 z-40 px-4 pb-3 pt-3 bg-background/95 backdrop-blur-xl">
         <div className="max-w-md mx-auto">
           <button
             onClick={handleValidateDay}
             disabled={dayProgress === 0}
-            className={`w-full h-14 rounded-2xl text-base font-extrabold flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] ${
+            className={`w-full h-[54px] rounded-full text-base font-medium flex items-center justify-center gap-2 transition-all duration-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
               dayProgress === 0
-                ? "bg-muted text-muted-foreground"
-                : dayValidated
-                ? "bg-success text-white shadow-float"
-                : "gradient-cta text-white"
+                ? "bg-secondary text-muted-foreground"
+                : "bg-primary text-primary-foreground"
             }`}
           >
             {dayValidated ? (
@@ -692,7 +683,7 @@ const Dashboard = () => {
               </>
             ) : (
               <>
-                <Check className="h-5 w-5" strokeWidth={3} />
+                <Check className="h-5 w-5" strokeWidth={2.2} />
                 Valider ma journée
               </>
             )}

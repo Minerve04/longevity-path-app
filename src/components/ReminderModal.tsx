@@ -56,7 +56,7 @@ export const ReminderModal = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-card border-border/50 max-w-sm">
+      <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-foreground">
             {reminder ? "Modifier le rappel" : "Nouveau rappel"}
@@ -72,8 +72,7 @@ export const ReminderModal = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Prendre vitamines"
-              className="bg-background/50 border-border/50"
-            />
+              />
           </div>
           <div className="space-y-2">
             <Label htmlFor="time" className="text-sm text-muted-foreground">
@@ -84,22 +83,19 @@ export const ReminderModal = ({
               type="time"
               value={time}
               onChange={(e) => setTime(e.target.value)}
-              className="bg-background/50 border-border/50"
-            />
+              />
           </div>
         </div>
         <DialogFooter className="gap-2">
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="border-border/50"
-          >
+            >
             Annuler
           </Button>
           <Button
             onClick={handleSave}
             disabled={!title.trim()}
-            className="bg-primary hover:bg-primary/90"
           >
             Enregistrer
           </Button>

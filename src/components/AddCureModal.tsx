@@ -93,7 +93,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-card border-border/50 sm:max-w-md">
+      <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-foreground">
             {isEditing ? "Modifier la Cure" : "Créer une Cure"}
@@ -107,7 +107,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Ex: Spiruline"
-              className="mt-1 bg-secondary/50 border-border/50"
+              className="mt-1"
             />
           </div>
 
@@ -118,7 +118,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Ex: Super aliment énergisant"
-              className="mt-1 bg-secondary/50 border-border/50"
+              className="mt-1"
             />
           </div>
 
@@ -131,7 +131,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
               max={90}
               value={duration}
               onChange={(e) => setDuration(parseInt(e.target.value) || 21)}
-              className="mt-1 bg-secondary/50 border-border/50"
+              className="mt-1"
             />
           </div>
 
@@ -144,8 +144,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
                     value={task}
                     onChange={(e) => handleTaskChange(index, e.target.value)}
                     placeholder={`Tâche ${index + 1}`}
-                    className="bg-secondary/50 border-border/50"
-                  />
+                    />
                   {tasks.length > 1 && (
                     <Button
                       variant="ghost"
@@ -163,7 +162,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
                 variant="outline"
                 size="sm"
                 onClick={handleAddTask}
-                className="w-full border-primary/50 text-primary"
+                className="w-full"
               >
                 <Plus className="h-4 w-4 mr-2" />
                 Ajouter une tâche
@@ -173,7 +172,7 @@ export const AddCureModal = ({ open, onOpenChange, onAdd, onEdit, editingCure }:
 
           <Button
             onClick={handleSubmit}
-            className="w-full bg-primary hover:bg-primary/90"
+            className="w-full"
             disabled={!name.trim() || tasks.filter((t) => t.trim()).length === 0}
           >
             {isEditing ? "Enregistrer" : "Créer la Cure"}

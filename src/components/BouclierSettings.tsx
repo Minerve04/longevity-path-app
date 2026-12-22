@@ -21,23 +21,23 @@ export const BouclierSettings = () => {
 
   return (
     <section
-      className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-4"
+      className="bg-card border border-border rounded-2xl p-5 space-y-4"
       aria-labelledby="bouclier-settings-title"
     >
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-supplement-soft flex items-center justify-center">
-          <Shield className="h-5 w-5 text-supplement" />
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+          <Shield className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h2 id="bouclier-settings-title" className="text-base font-extrabold text-foreground">
+          <h2 id="bouclier-settings-title" className="text-[22px] leading-tight text-foreground">
             Bouclier
           </h2>
-          <p className="text-xs font-semibold text-muted-foreground">Tes mots, pour les moments d'envie</p>
+          <p className="text-xs text-muted-foreground">Tes mots, pour les moments d'envie</p>
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="bouclier-phrase" className="text-xs font-bold">
+        <Label htmlFor="bouclier-phrase" className="text-xs font-medium">
           Ma phrase
         </Label>
         <Input
@@ -52,7 +52,7 @@ export const BouclierSettings = () => {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="bouclier-plan" className="text-xs font-bold">
+        <Label htmlFor="bouclier-plan" className="text-xs font-medium">
           Mon plan
         </Label>
         <Textarea

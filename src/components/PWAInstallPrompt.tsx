@@ -77,11 +77,11 @@ const PWAInstallPrompt = () => {
 
   return (
     <div className="fixed bottom-20 left-4 right-4 z-50 animate-slide-up">
-      <div className="max-w-md mx-auto glass-card rounded-xl p-4 flex items-center gap-3 shadow-lg glow-emerald">
+      <div className="max-w-md mx-auto bg-card border border-border rounded-2xl p-4 flex items-center gap-3 shadow-soft">
         <img
           src="/icon-192.png"
           alt=""
-          className="w-10 h-10 rounded-lg flex-shrink-0"
+          className="w-10 h-10 rounded-full flex-shrink-0"
         />
         <div className="flex-1 min-w-0">
           <p className="text-sm font-medium text-foreground">Installer Ulysse</p>

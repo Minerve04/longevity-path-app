@@ -80,31 +80,31 @@ export const DataSettings = () => {
   return (
     <>
       <section
-        className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-3"
+        className="bg-card border border-border rounded-2xl p-5 space-y-3"
         aria-labelledby="backup-settings-title"
       >
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-supplement-soft flex items-center justify-center">
-            <HardDrive className="h-5 w-5 text-supplement" />
+          <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+            <HardDrive className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <h2 id="backup-settings-title" className="text-base font-extrabold text-foreground">
+            <h2 id="backup-settings-title" className="text-[22px] leading-tight text-foreground">
               Sauvegarde
             </h2>
-            <p className="text-xs font-semibold text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               Garde une copie de tes données ou retrouve-les sur un autre appareil.
             </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-2">
-          <Button variant="outline" className="h-11 justify-start font-bold" onClick={handleExport}>
+          <Button variant="outline" className="h-11 justify-start font-medium" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
             Exporter mes données
           </Button>
           <Button
             variant="outline"
-            className="h-11 justify-start font-bold"
+            className="h-11 justify-start font-medium"
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload className="h-4 w-4 mr-2" />
@@ -122,27 +122,27 @@ export const DataSettings = () => {
         </div>
 
         {importError && (
-          <p role="alert" className="text-sm font-semibold text-destructive">
+          <p role="alert" className="text-sm text-destructive">
             {importError}
           </p>
         )}
       </section>
 
-      <section className="bg-card border border-border rounded-2xl shadow-soft p-4">
+      <section className="bg-card border border-border rounded-2xl p-5">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-destructive/10 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
               <Trash2 className="h-5 w-5 text-destructive" />
             </div>
             <div>
-              <h2 className="text-base font-extrabold text-foreground">Effacer les données</h2>
-              <p className="text-xs font-semibold text-muted-foreground">Réinitialiser l'application</p>
+              <h2 className="text-[22px] leading-tight text-foreground">Effacer les données</h2>
+              <p className="text-xs text-muted-foreground">Réinitialiser l'application</p>
             </div>
           </div>
           <Button
             variant="outline"
             size="sm"
-            className="border-destructive/50 text-destructive hover:bg-destructive/10 font-bold"
+            className="border-destructive/50 text-destructive hover:bg-destructive/10 font-medium"
             onClick={() => setClearOpen(true)}
           >
             Effacer

@@ -40,7 +40,7 @@ export const EditItemModal = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-card border-border/50 max-w-sm">
+      <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-foreground">
             Modifier {type === "exercise" ? "l'exercice" : "le supplément"}
@@ -56,7 +56,6 @@ export const EditItemModal = ({
               value={label}
               onChange={(e) => setLabel(e.target.value)}
               placeholder={type === "exercise" ? "Ex: Squats, Tractions..." : "Ex: Vitamine D, Magnésium..."}
-              className="bg-background/50 border-border/50"
               autoFocus
               onKeyDown={(e) => {
                 if (e.key === "Enter") handleSave();
@@ -68,14 +67,12 @@ export const EditItemModal = ({
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="border-border/50"
-          >
+            >
             Annuler
           </Button>
           <Button
             onClick={handleSave}
             disabled={!label.trim()}
-            className="bg-primary hover:bg-primary/90"
           >
             Enregistrer
           </Button>

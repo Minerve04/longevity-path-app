@@ -91,29 +91,24 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
         <DialogTrigger asChild>
           <Button
             variant={activeCure ? "default" : "outline"}
-            className={`w-full h-12 ${
-              activeCure
-                ? "bg-primary hover:bg-primary/90 glow-emerald"
-                : "border-primary/50 text-primary hover:bg-primary/10"
-            }`}
+            className="w-full h-12 text-[15px]"
           >
             <Sparkles className="h-4 w-4 mr-2" />
             {activeCure ? `${activeCureData?.name} Active` : "Activer une Cure"}
           </Button>
         </DialogTrigger>
-        <DialogContent className="glass-card border-border/50 sm:max-w-md max-h-[80vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-foreground flex items-center justify-between">
+            <DialogTitle className="text-foreground flex items-center justify-between pr-6">
               <span className="flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-primary" />
+                <Sparkles className="h-5 w-5 text-primary" strokeWidth={1.8} />
                 Programmes de Cure
               </span>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => setAddModalOpen(true)}
-                className="border-primary/50 text-primary hover:bg-primary/10"
-              >
+                >
                 <Plus className="h-4 w-4 mr-1" />
                 Nouvelle
               </Button>
@@ -127,15 +122,13 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
               return (
                 <div
                   key={cure.id}
-                  className={`rounded-xl p-4 border transition-all ${
-                    isActive
-                      ? "bg-primary/10 border-primary/50"
-                      : "bg-secondary/50 border-border/50 hover:border-primary/30"
+                  className={`rounded-2xl p-4 border bg-card transition-all ${
+                    isActive ? "border-primary" : "border-border"
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div
-                      className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                      className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${
                         isActive ? "bg-primary" : "bg-secondary"
                       }`}
                     >
@@ -147,9 +140,9 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <h3 className="font-semibold text-foreground">{cure.name}</h3>
+                        <h3 className="text-xl leading-tight text-foreground">{cure.name}</h3>
                         {cure.isCustom && (
-                          <span className="text-[10px] px-1.5 py-0.5 rounded bg-primary/20 text-primary">
+                          <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-secondary text-primary">
                             Perso
                           </span>
                         )}
@@ -182,7 +175,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                       <>
                         <Button
                           size="sm"
-                          className="flex-1 bg-primary hover:bg-primary/90"
+                          className="flex-1"
                           onClick={() => handleActivate(cure)}
                           disabled={!!activeCure}
                         >
@@ -195,8 +188,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                               variant="outline"
                               size="sm"
                               onClick={() => handleOpenEdit(cure)}
-                              className="border-primary/50 text-primary hover:bg-primary/10"
-                            >
+                              >
                               <Pencil className="h-4 w-4" />
                             </Button>
                             <Button

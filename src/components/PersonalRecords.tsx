@@ -8,33 +8,33 @@ export const PersonalRecords = () => {
   const totalValidated = getTotalValidatedDays();
 
   return (
-    <div className="card-float p-4 space-y-4">
+    <div className="card-float p-5 space-y-4">
       <div className="flex items-center gap-2">
-        <span className="h-8 w-8 rounded-xl bg-sport-soft flex items-center justify-center">
-          <Trophy className="h-4 w-4 text-sport" />
+        <span className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center">
+          <Trophy className="h-4 w-4 text-primary" strokeWidth={1.8} />
         </span>
-        <h3 className="text-base font-extrabold text-foreground">Records personnels</h3>
+        <h3 className="text-[22px] leading-tight text-foreground">Records personnels</h3>
       </div>
 
-      <p className="text-[11px] font-semibold text-muted-foreground">
+      <p className="text-xs text-muted-foreground">
         Une journée compte dans la série dès {STREAK_THRESHOLD} % d'accomplissement.
       </p>
 
       <div className="grid grid-cols-3 gap-2">
         <div className="rounded-2xl bg-secondary p-3 text-center">
-          <Flame className="h-5 w-5 text-sport mx-auto mb-1" />
-          <p className="text-xl font-extrabold text-foreground">{currentStreak}</p>
-          <p className="text-[10px] font-semibold text-muted-foreground">Série en cours</p>
+          <Flame className="h-4 w-4 text-primary mx-auto mb-1.5" strokeWidth={1.8} />
+          <p className="font-display text-3xl leading-none font-medium text-foreground">{currentStreak}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Série en cours</p>
         </div>
         <div className="rounded-2xl bg-secondary p-3 text-center">
-          <Trophy className="h-5 w-5 text-accent mx-auto mb-1" />
-          <p className="text-xl font-extrabold text-foreground">{bestStreak}</p>
-          <p className="text-[10px] font-semibold text-muted-foreground">Meilleure série</p>
+          <Trophy className="h-4 w-4 text-primary mx-auto mb-1.5" strokeWidth={1.8} />
+          <p className="font-display text-3xl leading-none font-medium text-foreground">{bestStreak}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Meilleure série</p>
         </div>
         <div className="rounded-2xl bg-secondary p-3 text-center">
-          <CheckCircle2 className="h-5 w-5 text-success mx-auto mb-1" />
-          <p className="text-xl font-extrabold text-foreground">{totalValidated}</p>
-          <p className="text-[10px] font-semibold text-muted-foreground">Journées validées</p>
+          <CheckCircle2 className="h-4 w-4 text-primary mx-auto mb-1.5" strokeWidth={1.8} />
+          <p className="font-display text-3xl leading-none font-medium text-foreground">{totalValidated}</p>
+          <p className="mt-1 text-[10px] text-muted-foreground">Journées validées</p>
         </div>
       </div>
 

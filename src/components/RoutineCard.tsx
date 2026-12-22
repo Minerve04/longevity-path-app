@@ -29,14 +29,14 @@ export const RoutineCard = () => {
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-3">
+    <div className="bg-card border border-border rounded-2xl p-5 space-y-3">
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
           <Repeat className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h2 className="text-base font-extrabold text-foreground">Routine type</h2>
-          <p className="text-xs font-semibold text-muted-foreground">
+          <h2 className="text-[22px] leading-tight text-foreground">Routine type</h2>
+          <p className="text-xs text-muted-foreground">
             {routine
               ? `${routine.exercises.length} exos • ${routine.supplements.length} compléments • ${routine.cureTasks.length} tâches cure`
               : "Enregistre ta configuration habituelle"}
@@ -51,7 +51,7 @@ export const RoutineCard = () => {
         </Button>
         <Button
           size="sm"
-          className="flex-1 gradient-cta text-white"
+          className="flex-1"
           onClick={handleApply}
           disabled={!routine}
         >

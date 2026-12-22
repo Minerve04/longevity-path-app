@@ -49,20 +49,20 @@ export const Counter = ({
 
   return (
     <div
-      className={`rounded-2xl p-4 border-2 shadow-soft transition-all duration-300 ${
+      className={`rounded-2xl p-5 border bg-card transition-all duration-300 ${
         popping ? "animate-pop" : "animate-slide-up"
-      } ${isComplete ? "bg-sport-soft border-sport" : "bg-card border-border/60"}`}
+      } ${isComplete ? "border-gold" : "border-border"}`}
     >
 
-      <div className="flex items-center justify-between mb-3">
-        <span className={`text-base font-bold ${isComplete ? "text-sport" : "text-foreground"}`}>
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[15px] font-medium text-foreground">
           {label}
         </span>
         <Button
           variant="ghost"
           size="icon"
           aria-label={`Remettre ${label} à zéro`}
-          className="h-7 w-7 text-muted-foreground hover:text-foreground"
+          className="h-8 w-8 text-muted-foreground hover:text-foreground"
           onClick={handleReset}
         >
           <RotateCcw className="h-3.5 w-3.5" />
@@ -71,15 +71,15 @@ export const Counter = ({
 
       <div className="flex items-center gap-4 mb-4">
         <div className="relative flex-1">
-          <div className="h-2.5 bg-secondary rounded-full overflow-hidden">
+          <div className="h-1 bg-secondary rounded-full overflow-hidden">
             <div
-              className="h-full rounded-full transition-all duration-500 ease-out gradient-energy"
+              className="h-full rounded-full transition-all duration-500 ease-out bg-gold"
               style={{ width: `${progress}%` }}
             />
           </div>
         </div>
         <div className={`text-right min-w-[80px] transition-transform ${isAnimating ? "animate-counter" : ""}`}>
-          <span className={`text-2xl font-extrabold ${isComplete ? "text-sport" : "text-foreground"}`}>
+          <span className="font-display text-[34px] leading-none font-medium text-foreground">
             {value}
           </span>
           <span className="text-sm text-muted-foreground">/{goal}</span>
@@ -88,9 +88,9 @@ export const Counter = ({
 
       <div className="flex gap-2">
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
-          className="h-9 px-3 border-border/50 hover:bg-secondary"
+          className="h-10 px-4"
           onClick={() => handleIncrement(-10)}
         >
           <Minus className="h-3 w-3 mr-1" />
@@ -101,7 +101,7 @@ export const Counter = ({
             key={inc}
             variant="secondary"
             size="sm"
-            className="h-9 px-3 bg-secondary hover:bg-secondary/80"
+            className="h-10 px-4"
             onClick={() => handleIncrement(inc)}
           >
             <Plus className="h-3 w-3 mr-1" />

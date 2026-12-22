@@ -109,11 +109,11 @@ export const ReminderManager = () => {
 
   return (
     <section className="space-y-3">
-      <div className="bg-card border border-border rounded-2xl shadow-soft p-4 flex items-center justify-between">
+      <div className="bg-card border border-border rounded-2xl p-5 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div
-            className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-              globalEnabled ? "bg-primary/10" : "bg-muted"
+            className={`w-10 h-10 rounded-full flex items-center justify-center ${
+              globalEnabled ? "bg-secondary" : "bg-muted"
             }`}
           >
             {globalEnabled ? (
@@ -123,8 +123,8 @@ export const ReminderManager = () => {
             )}
           </div>
           <div>
-            <h2 className="text-base font-extrabold text-foreground">Rappels</h2>
-            <p className="text-xs font-semibold text-muted-foreground">
+            <h2 className="text-[22px] leading-tight text-foreground">Rappels</h2>
+            <p className="text-xs text-muted-foreground">
               {permission === "granted"
                 ? "Notifications système activées"
                 : "Rappels affichés dans l'app"}
@@ -138,7 +138,7 @@ export const ReminderManager = () => {
         />
       </div>
 
-            <div className="bg-card border border-border rounded-2xl shadow-soft divide-y divide-border">
+            <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border">
         {sortedReminders.length === 0 ? (
           <div className="p-6 text-center text-muted-foreground text-sm">
             Aucun rappel configuré
@@ -148,8 +148,8 @@ export const ReminderManager = () => {
             <div key={reminder.id} className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                    reminder.enabled && globalEnabled ? "bg-primary/10" : "bg-muted/50"
+                  className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                    reminder.enabled && globalEnabled ? "bg-secondary" : "bg-secondary"
                   }`}
                 >
                   <Bell
@@ -162,7 +162,7 @@ export const ReminderManager = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p
-                    className={`text-sm font-bold ${
+                    className={`text-sm font-medium ${
                       reminder.enabled ? "text-foreground" : "text-muted-foreground"
                     }`}
                   >

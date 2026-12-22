@@ -7,7 +7,7 @@ interface MonthNavigatorProps {
 }
 
 const navButtonClass =
-  "h-8 w-8 rounded-lg flex items-center justify-center transition-colors bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground disabled:opacity-30 disabled:pointer-events-none";
+  "h-9 w-9 rounded-full flex items-center justify-center transition-colors bg-secondary text-primary hover:bg-border disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
 export const MonthNavigator = ({ year, month, onChange }: MonthNavigatorProps) => {
   const today = new Date();
@@ -50,7 +50,7 @@ export const MonthNavigator = ({ year, month, onChange }: MonthNavigatorProps) =
         </button>
       </div>
 
-      <span className="text-base font-extrabold text-foreground capitalize text-center">{label}</span>
+      <span className="font-display text-2xl leading-none font-medium text-foreground capitalize text-center">{label}</span>
 
       <div className="flex items-center gap-1">
         <button

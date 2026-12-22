@@ -325,17 +325,17 @@ const Stats = () => {
   const goalMultiplier = daysInMonth;
 
   const getProgressColor = (percentage: number) => {
-    if (percentage >= 80) return "bg-success";
-    if (percentage >= 50) return "bg-accent";
-    return "bg-destructive/70";
+    if (percentage >= 80) return "bg-gold";
+    if (percentage >= 50) return "bg-gold/70";
+    return "bg-gold/40";
   };
 
   return (
     <div className="min-h-screen bg-background p-4 pb-24">
       <div className="max-w-md mx-auto space-y-6">
         <div className="text-center pt-4">
-          <h1 className="text-2xl font-extrabold text-gradient-emerald">Statistiques</h1>
-          <p className="text-sm font-semibold text-muted-foreground">Votre progression</p>
+          <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">Statistiques</h1>
+          <p className="text-[13px] text-muted-foreground">Votre progression</p>
         </div>
 
         <MonthNavigator
@@ -348,7 +348,7 @@ const Stats = () => {
         />
 
         {!stats.hasAnyData && (
-          <p className="text-center text-xs font-semibold text-muted-foreground">
+          <p className="text-center text-xs text-muted-foreground">
             Aucune donnée pour ce mois
           </p>
         )}
@@ -360,38 +360,38 @@ const Stats = () => {
 
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="card-float p-4 text-center">
-            <Flame className="w-6 h-6 text-sport mx-auto mb-2" />
-            <p className="text-2xl font-extrabold text-gradient-emerald">{stats.streak}</p>
-            <p className="text-xs font-semibold text-muted-foreground">Série actuelle (globale)</p>
+          <div className="card-float p-5 text-center">
+            <Flame className="w-5 h-5 text-primary mx-auto mb-2" strokeWidth={1.8} />
+            <p className="font-display text-4xl leading-none font-medium text-foreground">{stats.streak}</p>
+            <p className="text-xs text-muted-foreground">Série actuelle (globale)</p>
           </div>
-          <div className="card-float p-4 text-center">
-            <Target className="w-6 h-6 text-primary mx-auto mb-2" />
-            <p className="text-2xl font-extrabold text-gradient-emerald">{stats.avgCompletion}%</p>
-            <p className="text-xs font-semibold text-muted-foreground">Complétion</p>
+          <div className="card-float p-5 text-center">
+            <Target className="w-5 h-5 text-primary mx-auto mb-2" strokeWidth={1.8} />
+            <p className="font-display text-4xl leading-none font-medium text-foreground">{stats.avgCompletion}%</p>
+            <p className="text-xs text-muted-foreground">Complétion</p>
           </div>
         </div>
 
         {/* Pushups Chart */}
-        <div className="card-float p-4">
+        <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-extrabold text-foreground">💪 Pompes</h3>
-            <span className="text-sm font-bold text-primary">{periodLabel}</span>
+            <h3 className="text-[22px] leading-tight text-foreground">Pompes</h3>
+            <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(215 16% 47%)', fontSize: 10 }} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }} />
                 <YAxis hide />
                 <Bar dataKey="pushups" radius={[4, 4, 0, 0]}>
                   {chartData.map((_, index) => (
-                    <Cell key={index} fill="#10b981" />
+                    <Cell key={index} fill="hsl(var(--primary))" />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
+          <div className="flex justify-between text-xs text-muted-foreground mt-2">
             <span>Objectif: {goals.pushups * goalMultiplier}</span>
             <span>Total: {stats.totalPushups}</span>
           </div>
@@ -399,25 +399,25 @@ const Stats = () => {
         </div>
 
         {/* Abs Chart */}
-        <div className="card-float p-4">
+        <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-extrabold text-foreground">🔥 Abdos</h3>
-            <span className="text-sm font-bold text-primary">{periodLabel}</span>
+            <h3 className="text-[22px] leading-tight text-foreground">Abdos</h3>
+            <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(215 16% 47%)', fontSize: 10 }} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }} />
                 <YAxis hide />
                 <Bar dataKey="abs" radius={[4, 4, 0, 0]}>
                   {chartData.map((_, index) => (
-                    <Cell key={index} fill="#f97316" />
+                    <Cell key={index} fill="hsl(var(--gold))" />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
+          <div className="flex justify-between text-xs text-muted-foreground mt-2">
             <span>Objectif: {goals.abs * goalMultiplier}</span>
             <span>Total: {stats.totalAbs}</span>
           </div>
@@ -425,25 +425,25 @@ const Stats = () => {
         </div>
 
         {/* Squats Chart */}
-        <div className="card-float p-4">
+        <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="font-extrabold text-foreground">🦵 Squats</h3>
-            <span className="text-sm font-bold text-primary">{periodLabel}</span>
+            <h3 className="text-[22px] leading-tight text-foreground">Squats</h3>
+            <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData}>
-                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(215 16% 47%)', fontSize: 10 }} />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 10 }} />
                 <YAxis hide />
                 <Bar dataKey="squats" radius={[4, 4, 0, 0]}>
                   {chartData.map((_, index) => (
-                    <Cell key={index} fill="#0ea5e9" />
+                    <Cell key={index} fill="hsl(var(--primary))" />
                   ))}
                 </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>
-          <div className="flex justify-between text-xs font-semibold text-muted-foreground mt-2">
+          <div className="flex justify-between text-xs text-muted-foreground mt-2">
             <span>Objectif: {goals.squats * goalMultiplier}</span>
             <span>Total: {stats.totalSquats}</span>
           </div>
@@ -451,15 +451,15 @@ const Stats = () => {
         </div>
 
         {/* Exercises Tracking Table */}
-        <div className="card-float p-4">
+        <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Dumbbell className="w-5 h-5 text-supplement" />
-              <h3 className="font-extrabold text-foreground">Exercices</h3>
+              <Dumbbell className="w-5 h-5 text-primary" strokeWidth={1.8} />
+              <h3 className="text-[22px] leading-tight text-foreground">Exercices</h3>
             </div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-primary" />
-              <span className="text-sm font-bold text-primary font-medium">{stats.avgExerciseRegularity}%</span>
+              <TrendingUp className="w-4 h-4 text-gold-text" />
+              <span className="text-xs font-medium text-gold-text">{stats.avgExerciseRegularity}%</span>
             </div>
           </div>
 
@@ -476,7 +476,7 @@ const Stats = () => {
                       {ex.percentage === 100 && " ⭐"}
                     </span>
                   </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${getProgressColor(ex.percentage)}`}
                       style={{ width: `${ex.percentage}%` }}
@@ -486,22 +486,22 @@ const Stats = () => {
               ))}
             </div>
           ) : (
-            <p className="text-sm font-semibold text-muted-foreground text-center py-4">
+            <p className="text-sm text-muted-foreground text-center py-4">
               Aucune donnée d'exercices pour {periodLabel}
             </p>
           )}
         </div>
 
         {/* Supplements Tracking Table */}
-        <div className="card-float p-4">
+        <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
-              <Pill className="w-5 h-5 text-cure" />
-              <h3 className="font-extrabold text-foreground">Suppléments</h3>
+              <Pill className="w-5 h-5 text-primary" strokeWidth={1.8} />
+              <h3 className="text-[22px] leading-tight text-foreground">Suppléments</h3>
             </div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-primary" />
-              <span className="text-sm font-bold text-primary font-medium">{stats.avgSupplementRegularity}%</span>
+              <TrendingUp className="w-4 h-4 text-gold-text" />
+              <span className="text-xs font-medium text-gold-text">{stats.avgSupplementRegularity}%</span>
             </div>
           </div>
 
@@ -518,7 +518,7 @@ const Stats = () => {
                       {supp.percentage === 100 && " ⭐"}
                     </span>
                   </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${getProgressColor(supp.percentage)}`}
                       style={{ width: `${supp.percentage}%` }}
@@ -528,7 +528,7 @@ const Stats = () => {
               ))}
             </div>
           ) : (
-            <p className="text-sm font-semibold text-muted-foreground text-center py-4">
+            <p className="text-sm text-muted-foreground text-center py-4">
               Aucune donnée de suppléments pour {periodLabel}
             </p>
           )}
@@ -536,26 +536,26 @@ const Stats = () => {
 
         {/* Cure Tracking Section */}
         {stats.cureTasksStats.length > 0 && (
-          <div className="card-float p-4">
+          <div className="card-float p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-accent" />
-                <h3 className="font-extrabold text-foreground">Cures</h3>
+                <Sparkles className="w-5 h-5 text-primary" strokeWidth={1.8} />
+                <h3 className="text-[22px] leading-tight text-foreground">Cures</h3>
               </div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-primary" />
-                <span className="text-sm font-bold text-primary font-medium">{stats.avgCureRegularity}%</span>
+                <TrendingUp className="w-4 h-4 text-gold-text" />
+                <span className="text-xs font-medium text-gold-text">{stats.avgCureRegularity}%</span>
               </div>
             </div>
 
             <div className="flex gap-4 mb-4 text-xs">
               <div className="flex items-center gap-1">
                 <span className="text-muted-foreground">Jours actifs:</span>
-                <span className="font-extrabold text-foreground">{stats.cureDaysActive}</span>
+                <span className="font-normal text-foreground">{stats.cureDaysActive}</span>
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-muted-foreground">Jours 100%:</span>
-                <span className="text-primary font-medium">{stats.cureDaysCompleted}</span>
+                <span className="font-normal text-gold-text">{stats.cureDaysCompleted}</span>
               </div>
             </div>
 
@@ -571,7 +571,7 @@ const Stats = () => {
                       {task.percentage === 100 && " ⭐"}
                     </span>
                   </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full transition-all ${getProgressColor(task.percentage)}`}
                       style={{ width: `${task.percentage}%` }}

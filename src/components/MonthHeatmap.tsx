@@ -4,12 +4,12 @@ import { getMonthDays, HistoryEntry, toDateKey } from "@/lib/history";
 const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
 
 const levelClass = (entry: HistoryEntry) => {
-  if (entry.progress >= 100) return "bg-success text-white";
-  if (entry.progress >= 75) return "bg-success/70 text-white";
-  if (entry.progress >= 50) return "bg-accent/70 text-white";
-  if (entry.progress >= 25) return "bg-accent/40 text-foreground";
-  if (entry.progress > 0) return "bg-sport-soft text-sport";
-  return "bg-secondary/60 text-muted-foreground/60";
+  if (entry.progress >= 100) return "bg-primary text-primary-foreground";
+  if (entry.progress >= 75) return "bg-gold text-foreground";
+  if (entry.progress >= 50) return "bg-gold/60 text-foreground";
+  if (entry.progress >= 25) return "bg-gold/30 text-foreground";
+  if (entry.progress > 0) return "bg-gold-soft text-foreground";
+  return "bg-secondary/60 text-muted-foreground";
 };
 
 interface MonthHeatmapProps {
@@ -38,18 +38,18 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
   const hasData = days.some((entry) => entry.progress > 0 || entry.validated);
 
   return (
-    <div className="card-float p-4">
+    <div className="card-float p-5">
       <div className="flex items-center gap-2 mb-3">
-        <span className="h-8 w-8 rounded-xl bg-success-soft flex items-center justify-center">
-          <CalendarDays className="h-4 w-4 text-success" />
+        <span className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center">
+          <CalendarDays className="h-4 w-4 text-primary" strokeWidth={1.8} />
         </span>
-        <h3 className="text-base font-extrabold text-foreground capitalize">{monthLabel}</h3>
+        <h3 className="text-[22px] leading-tight text-foreground capitalize">{monthLabel}</h3>
       </div>
 
 
       <div className="grid grid-cols-7 gap-1.5 mb-1.5">
         {WEEKDAYS.map((d, i) => (
-          <div key={i} className="text-center text-[10px] font-bold text-muted-foreground">
+          <div key={i} className="text-center text-[10px] font-medium text-muted-foreground">
             {d}
           </div>
         ))}
@@ -66,10 +66,10 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
             <div
               key={entry.date}
               title={`${entry.date} — ${entry.progress}%${entry.validated ? " ✓" : ""}`}
-              className={`aspect-square rounded-lg flex items-center justify-center text-[11px] font-bold transition-all ${levelClass(
+              className={`aspect-square rounded-full flex items-center justify-center text-[11px] font-medium transition-all ${levelClass(
                 entry
               )} ${isToday ? "ring-2 ring-primary ring-offset-1 ring-offset-card" : ""} ${
-                entry.validated ? "border border-success" : ""
+                entry.validated ? "border border-primary" : ""
               }`}
             >
               {dayNumber}
@@ -78,18 +78,19 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
         })}
       </div>
 
-      <div className="mt-3 flex items-center justify-end gap-1.5 text-[10px] font-semibold text-muted-foreground">
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-[10px] text-muted-foreground">
         <span>0%</span>
-        <span className="h-3 w-3 rounded bg-secondary/60" />
-        <span className="h-3 w-3 rounded bg-sport-soft" />
-        <span className="h-3 w-3 rounded bg-accent/70" />
-        <span className="h-3 w-3 rounded bg-success/70" />
-        <span className="h-3 w-3 rounded bg-success" />
+        <span className="h-3 w-3 rounded-full bg-secondary/60" />
+        <span className="h-3 w-3 rounded-full bg-gold-soft" />
+        <span className="h-3 w-3 rounded-full bg-gold/30" />
+        <span className="h-3 w-3 rounded-full bg-gold/60" />
+        <span className="h-3 w-3 rounded-full bg-gold" />
+        <span className="h-3 w-3 rounded-full bg-primary" />
         <span>100%</span>
       </div>
 
       {!hasData && (
-        <p className="mt-3 text-center text-xs text-muted-foreground/80">Aucune donnée ce mois-ci</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">Aucune donnée ce mois-ci</p>
       )}
     </div>
   );

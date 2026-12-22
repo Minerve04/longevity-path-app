@@ -44,10 +44,10 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="glass-card border-border/50 max-w-sm">
+      <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-foreground flex items-center gap-2">
-            <Target className="h-5 w-5 text-primary" />
+            <Target className="h-5 w-5 text-primary" strokeWidth={1.8} />
             Personnaliser les objectifs
           </DialogTitle>
         </DialogHeader>
@@ -61,7 +61,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Diminuer les pompes"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("pushups", -10)}
               >
                 <Minus className="h-4 w-4" />
@@ -71,7 +71,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   type="number"
                   value={goals.pushups}
                   onChange={(e) => setGoal("pushups", parseInt(e.target.value) || 10)}
-                  className="w-full text-center text-2xl font-bold bg-transparent border-none outline-none text-foreground"
+                  className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
                 <span className="text-xs text-muted-foreground">répétitions</span>
               </div>
@@ -79,7 +79,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Augmenter les pompes"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("pushups", 10)}
               >
                 <Plus className="h-4 w-4" />
@@ -95,7 +95,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Diminuer les abdos"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("abs", -10)}
               >
                 <Minus className="h-4 w-4" />
@@ -105,7 +105,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   type="number"
                   value={goals.abs}
                   onChange={(e) => setGoal("abs", parseInt(e.target.value) || 10)}
-                  className="w-full text-center text-2xl font-bold bg-transparent border-none outline-none text-foreground"
+                  className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
                 <span className="text-xs text-muted-foreground">répétitions</span>
               </div>
@@ -113,7 +113,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Augmenter les abdos"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("abs", 10)}
               >
                 <Plus className="h-4 w-4" />
@@ -129,7 +129,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Diminuer les squats"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("squats", -10)}
               >
                 <Minus className="h-4 w-4" />
@@ -139,7 +139,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   type="number"
                   value={goals.squats}
                   onChange={(e) => setGoal("squats", parseInt(e.target.value) || 10)}
-                  className="w-full text-center text-2xl font-bold bg-transparent border-none outline-none text-foreground"
+                  className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
                 <span className="text-xs text-muted-foreground">répétitions</span>
               </div>
@@ -147,7 +147,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Augmenter les squats"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("squats", 10)}
               >
                 <Plus className="h-4 w-4" />
@@ -163,7 +163,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Diminuer la durée du vélo"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("bikeDuration", -5)}
               >
                 <Minus className="h-4 w-4" />
@@ -173,7 +173,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   type="number"
                   value={goals.bikeDuration}
                   onChange={(e) => setGoal("bikeDuration", parseInt(e.target.value) || 5)}
-                  className="w-full text-center text-2xl font-bold bg-transparent border-none outline-none text-foreground"
+                  className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
                 <span className="text-xs text-muted-foreground">minutes</span>
               </div>
@@ -181,7 +181,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                 variant="outline"
                 size="icon"
                 aria-label="Augmenter la durée du vélo"
-                className="h-10 w-10 border-border/50"
+                className="h-10 w-10"
                 onClick={() => updateGoal("bikeDuration", 5)}
               >
                 <Plus className="h-4 w-4" />
@@ -194,11 +194,10 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
           <Button
             variant="outline"
             onClick={() => onOpenChange(false)}
-            className="border-border/50"
-          >
+            >
             Annuler
           </Button>
-          <Button onClick={handleSave} className="bg-primary hover:bg-primary/90">
+          <Button onClick={handleSave}>
             Enregistrer
           </Button>
         </DialogFooter>

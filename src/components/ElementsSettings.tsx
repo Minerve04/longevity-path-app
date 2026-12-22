@@ -14,18 +14,18 @@ export const ElementsSettings = () => {
 
   return (
     <section
-      className="bg-card border border-border rounded-2xl shadow-soft p-4 space-y-4"
+      className="bg-card border border-border rounded-2xl p-5 space-y-4"
       aria-labelledby="elements-settings-title"
     >
       <div className="flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-sport-soft flex items-center justify-center">
-          <ListChecks className="h-5 w-5 text-sport" />
+        <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center">
+          <ListChecks className="h-5 w-5 text-primary" />
         </div>
         <div>
-          <h2 id="elements-settings-title" className="text-base font-extrabold text-foreground">
+          <h2 id="elements-settings-title" className="text-[22px] leading-tight text-foreground">
             Mes éléments
           </h2>
-          <p className="text-xs font-semibold text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Un élément masqué ne compte plus dans ta journée. Ton historique est conservé.
           </p>
         </div>
@@ -33,7 +33,7 @@ export const ElementsSettings = () => {
 
       {GROUPS.map((group) => (
         <div key={group.id} className="space-y-1">
-          <h3 className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">
+          <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
             {group.title}
           </h3>
           <ul className="divide-y divide-border">
@@ -43,7 +43,7 @@ export const ElementsSettings = () => {
                 <li key={element.id} className="flex items-center justify-between gap-3 min-h-11 py-1.5">
                   <label
                     htmlFor={`element-${element.id}`}
-                    className={`flex-1 text-sm font-bold ${
+                    className={`flex-1 text-sm font-medium ${
                       visible ? "text-foreground" : "text-muted-foreground"
                     }`}
                   >

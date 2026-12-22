@@ -57,9 +57,9 @@ const NotificationPermission = () => {
 
   return (
     <div className="fixed top-4 left-4 right-4 z-50 animate-slide-up">
-      <div className="max-w-md mx-auto glass-card rounded-xl p-4 shadow-lg border-primary/20">
+      <div className="max-w-md mx-auto bg-card border border-border rounded-2xl p-4 shadow-soft">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
             <Bell className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
@@ -85,8 +85,7 @@ const NotificationPermission = () => {
             variant="outline"
             size="sm"
             onClick={handleDismiss}
-            className="border-border/50 text-muted-foreground"
-          >
+            >
             Plus tard
           </Button>
           <Button

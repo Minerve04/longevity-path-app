@@ -1,8 +1,8 @@
 import confetti from "canvas-confetti";
 
-/** Explosion de confettis énergétiques (orange / citron / émeraude). */
+/** Explosion de confettis (doré, vert forêt, sauge). */
 export const celebrate = (intensity: "small" | "big" = "big") => {
-  const colors = ["#f97316", "#fb7185", "#facc15", "#22c55e", "#38bdf8"];
+  const colors = ["#B98236", "#D9A55B", "#15281F", "#E8EDEB"];
 
   if (intensity === "small") {
     confetti({
