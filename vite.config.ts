@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => ({
       manifest: {
         name: "Ulysse",
         short_name: "Ulysse",
-        description: "Résiste aux envies, vis plus longtemps",
+        description: "Reste en forme. Garde le cap.",
         theme_color: "#15281F",
         background_color: "#FAFAFA",
         display: "standalone",
