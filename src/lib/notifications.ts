@@ -29,8 +29,8 @@ export const showNotification = (title: string, options?: NotificationOptions): 
   if (!isNotificationSupported() || Notification.permission !== "granted") return;
   
   const notification = new Notification(title, {
-    icon: "/ulysse-logo.jpg",
-    badge: "/ulysse-logo.jpg",
+    icon: "/icon-192.png",
+    badge: "/notification-badge.png",
     ...options,
   });
 
