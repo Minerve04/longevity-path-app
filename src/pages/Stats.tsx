@@ -8,6 +8,7 @@ import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
+import { loadElementLabels } from "@/lib/elements";
 import { BouclierStats } from "@/components/BouclierStats";
 
 
@@ -70,6 +71,8 @@ const defaultSupplements = [
 ];
 
 const Stats = () => {
+  // Noms choisis pour les éléments par défaut
+  const [labels] = useState(loadElementLabels);
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
@@ -219,7 +222,7 @@ const Stats = () => {
     // Build exercise stats
     const exercisesStats: ExerciseStat[] = defaultExercises.map(ex => ({
       id: ex.id,
-      name: ex.name,
+      name: labels[ex.id as keyof typeof labels] ?? ex.name,
       emoji: ex.emoji,
       daysDone: exerciseCounts[ex.id] || 0,
       totalDays,
@@ -245,7 +248,7 @@ const Stats = () => {
     // Build supplements stats
     const supplementsStats: SupplementStat[] = defaultSupplements.map(supp => ({
       id: supp.id,
-      name: supp.name,
+      name: labels[supp.id as keyof typeof labels] ?? supp.name,
       emoji: supp.emoji,
       daysTaken: supplementCounts[supp.id] || 0,
       totalDays,
@@ -375,7 +378,7 @@ const Stats = () => {
         {/* Pushups Chart */}
         <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[22px] leading-tight text-foreground">Pompes</h3>
+            <h3 className="text-[22px] leading-tight text-foreground">{labels.pushups}</h3>
             <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">
@@ -401,7 +404,7 @@ const Stats = () => {
         {/* Abs Chart */}
         <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[22px] leading-tight text-foreground">Abdos</h3>
+            <h3 className="text-[22px] leading-tight text-foreground">{labels.abs}</h3>
             <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">
@@ -427,7 +430,7 @@ const Stats = () => {
         {/* Squats Chart */}
         <div className="card-float p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[22px] leading-tight text-foreground">Squats</h3>
+            <h3 className="text-[22px] leading-tight text-foreground">{labels.squats}</h3>
             <span className="text-xs text-muted-foreground">{periodLabel}</span>
           </div>
           <div className="h-32">

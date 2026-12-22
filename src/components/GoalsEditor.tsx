@@ -9,6 +9,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Goals, loadGoals, saveGoals, DEFAULT_GOALS } from "@/lib/goals";
+import { loadElementLabels } from "@/lib/elements";
 
 interface GoalsEditorProps {
   open: boolean;
@@ -19,8 +20,11 @@ interface GoalsEditorProps {
 export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) => {
   const [goals, setGoals] = useState<Goals>(DEFAULT_GOALS);
 
+  const [labels, setLabels] = useState(loadElementLabels);
+
   useEffect(() => {
     if (open) {
+      setLabels(loadElementLabels());
       setGoals(loadGoals());
     }
   }, [open]);
@@ -55,7 +59,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
         <div className="space-y-6 py-4">
           {/* Pushups Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif Pompes</label>
+            <label className="text-sm text-muted-foreground">Objectif {labels.pushups}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
@@ -89,7 +93,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Abs Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif Abdos</label>
+            <label className="text-sm text-muted-foreground">Objectif {labels.abs}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
@@ -123,7 +127,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Squats Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif Squats</label>
+            <label className="text-sm text-muted-foreground">Objectif {labels.squats}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
@@ -157,7 +161,7 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Bike Duration */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Durée Vélo</label>
+            <label className="text-sm text-muted-foreground">Durée {labels.bike}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"

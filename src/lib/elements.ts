@@ -51,3 +51,44 @@ export const setElementHidden = (id: ElementId, hidden: boolean): ElementId[] =>
   localStorage.setItem(HIDDEN_KEY, JSON.stringify(next));
   return next;
 };
+
+// Noms personnalisés des éléments par défaut (l'identifiant et l'historique ne changent pas).
+const LABELS_KEY = "hero-element-labels";
+export const MAX_LABEL_LENGTH = 40;
+
+export type ElementLabels = Record<ElementId, string>;
+
+const defaultLabels = (): ElementLabels =>
+  Object.fromEntries(DEFAULT_ELEMENTS.map((e) => [e.id, e.label])) as ElementLabels;
+
+const readCustomLabels = (): Partial<ElementLabels> => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LABELS_KEY) ?? "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const result: Partial<ElementLabels> = {};
+    Object.entries(parsed).forEach(([id, label]) => {
+      if (KNOWN.has(id) && typeof label === "string" && label.trim()) {
+        result[id as ElementId] = label.trim().slice(0, MAX_LABEL_LENGTH);
+      }
+    });
+    return result;
+  } catch {
+    return {};
+  }
+};
+
+/** Nom affiché de chaque élément par défaut : le nom choisi, sinon le nom d'origine. */
+export const loadElementLabels = (): ElementLabels => ({
+  ...defaultLabels(),
+  ...readCustomLabels(),
+});
+
+/** Renomme un élément par défaut. Un nom vide ou identique à l'origine rétablit le nom d'origine. */
+export const setElementLabel = (id: ElementId, label: string): ElementLabels => {
+  const custom = readCustomLabels();
+  const clean = label.trim().slice(0, MAX_LABEL_LENGTH);
+  if (!clean || clean === defaultLabels()[id]) delete custom[id];
+  else custom[id] = clean;
+  localStorage.setItem(LABELS_KEY, JSON.stringify(custom));
+  return loadElementLabels();
+};

@@ -15,7 +15,13 @@ const getLegacyDailyKey = (date: Date): string => `${DAILY_PREFIX}${date.toDateS
 export interface DayItem {
   id: string;
   label: string;
+  /** Objectif chiffré par jour : l'élément est alors un compteur, sinon une case à cocher. */
+  goal?: number;
 }
+
+/** Vrai si l'élément personnalisé est un compteur chiffré. */
+export const isCounterItem = (item: DayItem): boolean =>
+  typeof item.goal === "number" && Number.isFinite(item.goal) && item.goal > 0;
 
 export interface SupplementsState {
   codLiverOil: boolean;
@@ -35,6 +41,8 @@ export interface DayState {
   supplements: SupplementsState;
   exerciseChecked: CheckedState;
   supplementChecked: CheckedState;
+  /** Valeur du jour des compteurs personnalisés, par identifiant. */
+  counterValues: Record<string, number>;
   activeCure: string | null;
   cureTasks: DayItem[];
   cureChecked: CheckedState;
@@ -54,6 +62,7 @@ export const emptyDay = (): DayState => ({
   },
   exerciseChecked: {},
   supplementChecked: {},
+  counterValues: {},
   activeCure: null,
   cureTasks: [],
   cureChecked: {},
@@ -71,6 +80,19 @@ const checkedFrom = (list: unknown, fallback: unknown): CheckedState => {
     return checked;
   }
   return fallback && typeof fallback === "object" ? (fallback as CheckedState) : {};
+};
+
+const valuesFrom = (...lists: unknown[]): Record<string, number> => {
+  const values: Record<string, number> = {};
+  lists.forEach((list) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((item) => {
+      if (item && typeof item.id === "string" && num(item.value) > 0) {
+        values[item.id] = num(item.value);
+      }
+    });
+  });
+  return values;
 };
 
 const parseDay = (raw: string | null): DayState | null => {
@@ -91,6 +113,7 @@ const parseDay = (raw: string | null): DayState | null => {
       },
       exerciseChecked: checkedFrom(data.customExercises, data.exerciseChecked),
       supplementChecked: checkedFrom(data.customSupplements, data.supplementChecked),
+      counterValues: valuesFrom(data.customExercises, data.customSupplements),
       activeCure: typeof data.activeCure === "string" ? data.activeCure : null,
       cureTasks: Array.isArray(data.cureTasks) ? data.cureTasks : [],
       cureChecked:
@@ -160,6 +183,15 @@ export const loadDayState = (now: Date = new Date()): DayState => {
   return { ...emptyDay(), ...previousCure(now) };
 };
 
+// Un compteur est « fait » (pour les statistiques) quand son objectif est atteint.
+const storedItem = (item: DayItem, checked: CheckedState, day: DayState) => {
+  if (!isCounterItem(item)) {
+    return { id: item.id, label: item.label, checked: checked[item.id] || false };
+  }
+  const value = day.counterValues[item.id] || 0;
+  return { id: item.id, label: item.label, goal: item.goal, value, checked: value >= item.goal };
+};
+
 /** Enregistre la journée `dateKey` (YYYY-MM-DD) — jamais une autre. */
 export const saveDayState = (
   dateKey: string,
@@ -175,16 +207,8 @@ export const saveDayState = (
     bikeComplete: day.bikeComplete,
     supplements: day.supplements,
     // Libellés conservés avec la journée pour les statistiques
-    customExercises: customExercises.map((e) => ({
-      id: e.id,
-      label: e.label,
-      checked: day.exerciseChecked[e.id] || false,
-    })),
-    customSupplements: customSupplements.map((s) => ({
-      id: s.id,
-      label: s.label,
-      checked: day.supplementChecked[s.id] || false,
-    })),
+    customExercises: customExercises.map((e) => storedItem(e, day.exerciseChecked, day)),
+    customSupplements: customSupplements.map((s) => storedItem(s, day.supplementChecked, day)),
     activeCure: day.activeCure,
     cureTasks: day.cureTasks,
     cureChecked: day.cureChecked,

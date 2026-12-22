@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Plus, X } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import {
   Dialog,
   DialogContent,
@@ -9,27 +8,43 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { ItemFields, parseItemGoal } from "@/components/ItemFields";
 
 interface AddItemModalProps {
-  onAdd: (label: string) => void;
+  /** `goal` est défini quand l'élément est un compteur chiffré. */
+  onAdd: (label: string, goal?: number) => void;
   type: "exercise" | "supplement";
 }
 
 export const AddItemModal = ({ onAdd, type }: AddItemModalProps) => {
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState("");
+  const [counter, setCounter] = useState(false);
+  const [goal, setGoal] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (label.trim()) {
-      onAdd(label.trim());
+  const parsedGoal = counter ? parseItemGoal(goal) : null;
+  const valid = label.trim() !== "" && (!counter || parsedGoal !== null);
+
+  const handleOpenChange = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
       setLabel("");
-      setOpen(false);
+      setCounter(false);
+      setGoal("");
     }
   };
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!valid) return;
+    onAdd(label.trim(), parsedGoal ?? undefined);
+    handleOpenChange(false);
+  };
+
+  const title = `Ajouter ${type === "exercise" ? "un exercice" : "un supplément"}`;
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         <Button
           variant="outline"
@@ -37,36 +52,34 @@ export const AddItemModal = ({ onAdd, type }: AddItemModalProps) => {
           className="w-full h-10 border-dashed text-muted-foreground hover:text-foreground hover:border-primary/50"
         >
           <Plus className="h-4 w-4 mr-2" />
-          Ajouter {type === "exercise" ? "un exercice" : "un supplément"}
+          {title}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle className="text-foreground">
-            Ajouter {type === "exercise" ? "un exercice" : "un supplément"}
-          </DialogTitle>
+          <DialogTitle className="text-foreground">{title}</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit} className="space-y-4 mt-4">
-          <Input
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            placeholder={type === "exercise" ? "Ex: Squats, Tractions..." : "Ex: Vitamine D, Magnésium..."}
-            autoFocus
+        <form onSubmit={handleSubmit} className="space-y-5 mt-2">
+          <ItemFields
+            idPrefix={`add-${type}`}
+            type={type}
+            label={label}
+            onLabelChange={setLabel}
+            counter={counter}
+            onCounterChange={setCounter}
+            goal={goal}
+            onGoalChange={setGoal}
           />
           <div className="flex gap-3">
             <Button
               type="button"
               variant="outline"
               className="flex-1"
-              onClick={() => setOpen(false)}
+              onClick={() => handleOpenChange(false)}
             >
               Annuler
             </Button>
-            <Button
-              type="submit"
-              className="flex-1"
-              disabled={!label.trim()}
-            >
+            <Button type="submit" className="flex-1" disabled={!valid}>
               Ajouter
             </Button>
           </div>

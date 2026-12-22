@@ -35,3 +35,29 @@ describe("pourcentage du jour", () => {
     expect(p.doneTasks).toBe(0);
   });
 });
+
+describe("compteurs personnalisés", () => {
+  const tractions = { id: "t1", label: "Tractions", goal: 50 };
+
+  it("comptent au prorata de leur objectif (25/50 = une demi-action)", () => {
+    const day = { ...emptyDay(), counterValues: { t1: 25 } };
+    const p = computeProgress({ goals, hidden: [], day, customExercises: [tractions], customSupplements: [] });
+    expect(p.totalTasks).toBe(10);
+    expect(p.doneTasks).toBe(0.5);
+  });
+
+  it("sont plafonnés à une action même au-delà de l'objectif", () => {
+    const day = { ...emptyDay(), counterValues: { t1: 80 } };
+    const p = computeProgress({ goals, hidden: [], day, customExercises: [tractions], customSupplements: [] });
+    expect(p.doneTasks).toBe(1);
+  });
+
+  it("un élément sans objectif reste une case à cocher", () => {
+    const day = { ...emptyDay(), exerciseChecked: { g1: true }, counterValues: { g1: 999 } };
+    const p = computeProgress({
+      goals, hidden: [], day,
+      customExercises: [{ id: "g1", label: "Gainage" }], customSupplements: [],
+    });
+    expect(p.doneTasks).toBe(1);
+  });
+});

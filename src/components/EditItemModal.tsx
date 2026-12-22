@@ -4,37 +4,45 @@ import {
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ItemFields, parseItemGoal } from "@/components/ItemFields";
 
 interface EditItemModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   currentLabel: string;
+  /** Objectif actuel si l'élément est un compteur. */
+  currentGoal?: number;
   type: "exercise" | "supplement";
-  onSave: (newLabel: string) => void;
+  onSave: (newLabel: string, newGoal?: number) => void;
 }
 
 export const EditItemModal = ({
   open,
   onOpenChange,
   currentLabel,
+  currentGoal,
   type,
   onSave,
 }: EditItemModalProps) => {
   const [label, setLabel] = useState(currentLabel);
+  const [counter, setCounter] = useState(!!currentGoal);
+  const [goal, setGoal] = useState(currentGoal ? String(currentGoal) : "");
 
   useEffect(() => {
     setLabel(currentLabel);
-  }, [currentLabel, open]);
+    setCounter(!!currentGoal);
+    setGoal(currentGoal ? String(currentGoal) : "");
+  }, [currentLabel, currentGoal, open]);
 
-  const handleSave = () => {
-    if (label.trim() && label.trim() !== currentLabel) {
-      onSave(label.trim());
-    }
+  const parsedGoal = counter ? parseItemGoal(goal) : null;
+  const valid = label.trim() !== "" && (!counter || parsedGoal !== null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!valid) return;
+    onSave(label.trim(), parsedGoal ?? undefined);
     onOpenChange(false);
   };
 
@@ -46,37 +54,31 @@ export const EditItemModal = ({
             Modifier {type === "exercise" ? "l'exercice" : "le supplément"}
           </DialogTitle>
         </DialogHeader>
-        <div className="space-y-4 py-4">
-          <div className="space-y-2">
-            <Label htmlFor="label" className="text-sm text-muted-foreground">
-              Nom
-            </Label>
-            <Input
-              id="label"
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              placeholder={type === "exercise" ? "Ex: Squats, Tractions..." : "Ex: Vitamine D, Magnésium..."}
-              autoFocus
-              onKeyDown={(e) => {
-                if (e.key === "Enter") handleSave();
-              }}
-            />
-          </div>
-        </div>
-        <DialogFooter className="gap-2">
-          <Button
-            variant="outline"
-            onClick={() => onOpenChange(false)}
+        <form onSubmit={handleSubmit} className="space-y-5 mt-2">
+          <ItemFields
+            idPrefix={`edit-${type}`}
+            type={type}
+            label={label}
+            onLabelChange={setLabel}
+            counter={counter}
+            onCounterChange={setCounter}
+            goal={goal}
+            onGoalChange={setGoal}
+          />
+          <div className="flex gap-3">
+            <Button
+              type="button"
+              variant="outline"
+              className="flex-1"
+              onClick={() => onOpenChange(false)}
             >
-            Annuler
-          </Button>
-          <Button
-            onClick={handleSave}
-            disabled={!label.trim()}
-          >
-            Enregistrer
-          </Button>
-        </DialogFooter>
+              Annuler
+            </Button>
+            <Button type="submit" className="flex-1" disabled={!valid}>
+              Enregistrer
+            </Button>
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   );

@@ -12,7 +12,10 @@ import {
   Check,
   PartyPopper,
   Target,
+  Pencil,
+  Trash2,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DndContext,
   closestCenter,
@@ -38,9 +41,9 @@ import { CureModal } from "@/components/CureModal";
 import { BottomNav } from "@/components/BottomNav";
 import { loadGoals, Goals } from "@/lib/goals";
 import { saveDayEntry, getCurrentStreak, getEntry, toDateKey } from "@/lib/history";
-import { DayState, loadDayState, saveDayState } from "@/lib/day";
-import { loadHiddenElements } from "@/lib/elements";
-import { computeProgress } from "@/lib/progress";
+import { DayState, isCounterItem, loadDayState, saveDayState } from "@/lib/day";
+import { loadElementLabels, loadHiddenElements } from "@/lib/elements";
+import { computeProgress, counterSteps } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
 import { StreakBadge } from "@/components/StreakBadge";
 import { GoalsEditor } from "@/components/GoalsEditor";
@@ -50,6 +53,8 @@ import { Bouclier } from "@/components/Bouclier";
 interface CustomItem {
   id: string;
   label: string;
+  /** Objectif par jour : l'élément est alors un compteur chiffré. */
+  goal?: number;
 }
 
 interface DailyCheckedState {
@@ -100,6 +105,13 @@ const Dashboard = () => {
     initial.day.supplementChecked
   );
 
+  // Valeur du jour des compteurs personnalisés
+  const [counterValues, setCounterValues] = useState<Record<string, number>>(
+    initial.day.counterValues
+  );
+  const setCounterValue = (id: string, value: number) =>
+    setCounterValues((prev) => ({ ...prev, [id]: value }));
+
   // Nutrition state
   const [supplements, setSupplements] = useState(initial.day.supplements);
 
@@ -111,10 +123,12 @@ const Dashboard = () => {
   // Éléments par défaut masqués depuis Paramètres
   const [hidden] = useState(loadHiddenElements);
   const shown = (id: (typeof hidden)[number]) => !hidden.includes(id);
+  // Noms des éléments par défaut (renommables depuis Paramètres)
+  const [labels] = useState(loadElementLabels);
 
   // Edit modal state
   const [editModalOpen, setEditModalOpen] = useState(false);
-  const [editingItem, setEditingItem] = useState<{ id: string; label: string; type: "exercise" | "supplement" } | null>(null);
+  const [editingItem, setEditingItem] = useState<{ id: string; label: string; goal?: number; type: "exercise" | "supplement" } | null>(null);
 
   // Goals
   const [goals, setGoals] = useState<Goals>(loadGoals);
@@ -154,6 +168,7 @@ const Dashboard = () => {
     supplements,
     exerciseChecked,
     supplementChecked,
+    counterValues,
     activeCure,
     cureTasks,
     cureChecked,
@@ -163,7 +178,7 @@ const Dashboard = () => {
   useEffect(() => {
     saveDayState(dayKey, day, customExercises, customSupplements);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayKey, pushups, abs, squats, footing, bikeComplete, supplements, exerciseChecked, supplementChecked, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
+  }, [dayKey, pushups, abs, squats, footing, bikeComplete, supplements, exerciseChecked, supplementChecked, counterValues, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
 
   // Save persistent custom items
   useEffect(() => {
@@ -178,13 +193,17 @@ const Dashboard = () => {
     setSupplements((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
-  const addCustomExercise = (label: string) => {
-    const newItem = { id: Date.now().toString(), label };
+  const addCustomExercise = (label: string, goal?: number) => {
+    const newItem: CustomItem = { id: Date.now().toString(), label, ...(goal ? { goal } : {}) };
     setCustomExercises((prev) => [...prev, newItem]);
   };
 
   const removeCustomExercise = (id: string) => {
     setCustomExercises((prev) => prev.filter((item) => item.id !== id));
+    setCounterValues((prev) => {
+      const { [id]: _removed, ...rest } = prev;
+      return rest;
+    });
     setExerciseChecked((prev) => {
       const { [id]: _, ...rest } = prev;
       return rest;
@@ -195,19 +214,25 @@ const Dashboard = () => {
     setExerciseChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const editCustomExercise = (id: string, newLabel: string) => {
+  const editCustomExercise = (id: string, newLabel: string, goal?: number) => {
     setCustomExercises((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, label: newLabel } : item))
+      prev.map((item) =>
+        item.id === id ? { id, label: newLabel, ...(goal ? { goal } : {}) } : item
+      )
     );
   };
 
-  const addCustomSupplement = (label: string) => {
-    const newItem = { id: Date.now().toString(), label };
+  const addCustomSupplement = (label: string, goal?: number) => {
+    const newItem: CustomItem = { id: Date.now().toString(), label, ...(goal ? { goal } : {}) };
     setCustomSupplements((prev) => [...prev, newItem]);
   };
 
   const removeCustomSupplement = (id: string) => {
     setCustomSupplements((prev) => prev.filter((item) => item.id !== id));
+    setCounterValues((prev) => {
+      const { [id]: _removed, ...rest } = prev;
+      return rest;
+    });
     setSupplementChecked((prev) => {
       const { [id]: _, ...rest } = prev;
       return rest;
@@ -218,23 +243,25 @@ const Dashboard = () => {
     setSupplementChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const editCustomSupplement = (id: string, newLabel: string) => {
+  const editCustomSupplement = (id: string, newLabel: string, goal?: number) => {
     setCustomSupplements((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, label: newLabel } : item))
+      prev.map((item) =>
+        item.id === id ? { id, label: newLabel, ...(goal ? { goal } : {}) } : item
+      )
     );
   };
 
-  const openEditModal = (id: string, label: string, type: "exercise" | "supplement") => {
-    setEditingItem({ id, label, type });
+  const openEditModal = (item: CustomItem, type: "exercise" | "supplement") => {
+    setEditingItem({ ...item, type });
     setEditModalOpen(true);
   };
 
-  const handleEditSave = (newLabel: string) => {
+  const handleEditSave = (newLabel: string, newGoal?: number) => {
     if (!editingItem) return;
     if (editingItem.type === "exercise") {
-      editCustomExercise(editingItem.id, newLabel);
+      editCustomExercise(editingItem.id, newLabel, newGoal);
     } else {
-      editCustomSupplement(editingItem.id, newLabel);
+      editCustomSupplement(editingItem.id, newLabel, newGoal);
     }
   };
 
@@ -389,6 +416,7 @@ const Dashboard = () => {
       setSupplements(next.supplements);
       setExerciseChecked(next.exerciseChecked);
       setSupplementChecked(next.supplementChecked);
+      setCounterValues(next.counterValues);
       setActiveCure(next.activeCure);
       setCureTasks(next.cureTasks);
       setCureChecked(next.cureChecked);
@@ -407,6 +435,47 @@ const Dashboard = () => {
       window.removeEventListener("focus", checkDayChange);
     };
   }, []);
+
+  // Compteur personnalisé : mêmes boutons que les compteurs d'origine, pas adaptés à l'objectif
+  const renderCustomCounter = (
+    item: CustomItem,
+    type: "exercise" | "supplement",
+    onRemove: (id: string) => void
+  ) => {
+    const steps = counterSteps(item.goal);
+    return (
+      <Counter
+        label={item.label}
+        goal={item.goal}
+        value={counterValues[item.id] || 0}
+        onChange={(value) => setCounterValue(item.id, value)}
+        increments={steps.increments}
+        decrement={steps.decrement}
+        actions={
+          <>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Modifier ${item.label}`}
+              className="h-8 w-8 text-muted-foreground hover:text-foreground"
+              onClick={() => openEditModal(item, type)}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label={`Supprimer ${item.label}`}
+              className="h-8 w-8 text-muted-foreground hover:text-destructive"
+              onClick={() => onRemove(item.id)}
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </Button>
+          </>
+        }
+      />
+    );
+  };
 
   return (
     <div className="min-h-screen bg-background pb-44">
@@ -507,7 +576,7 @@ const Dashboard = () => {
 
           {shown("pushups") && (
             <Counter
-              label="Pompes"
+              label={labels.pushups}
               goal={goals.pushups}
               value={pushups}
               onChange={setPushups}
@@ -517,7 +586,7 @@ const Dashboard = () => {
 
           {shown("abs") && (
             <Counter
-              label="Abdos"
+              label={labels.abs}
               goal={goals.abs}
               value={abs}
               onChange={setAbs}
@@ -527,7 +596,7 @@ const Dashboard = () => {
 
           {shown("squats") && (
             <Counter
-              label="Squats"
+              label={labels.squats}
               goal={goals.squats}
               value={squats}
               onChange={setSquats}
@@ -537,7 +606,7 @@ const Dashboard = () => {
 
           {shown("footing") && (
             <CheckItem
-              label="Footing"
+              label={labels.footing}
               checked={footing}
               onToggle={() => setFooting(!footing)}
               variant="sport"
@@ -548,7 +617,7 @@ const Dashboard = () => {
           {shown("bike") && (
             <TimerCard
               key={dayKey}
-              label="Vélo"
+              label={labels.bike}
               duration={goals.bikeDuration * 60}
               isComplete={bikeComplete}
               onComplete={setBikeComplete}
@@ -565,19 +634,25 @@ const Dashboard = () => {
               strategy={verticalListSortingStrategy}
             >
               <div className="space-y-3">
-                {customExercises.map((exercise) => (
-                  <SortableItem
-                    key={exercise.id}
-                    id={exercise.id}
-                    label={exercise.label}
-                    checked={exerciseChecked[exercise.id] || false}
-                    onToggle={() => toggleCustomExercise(exercise.id)}
-                    onEdit={() => openEditModal(exercise.id, exercise.label, "exercise")}
-                    onRemove={() => removeCustomExercise(exercise.id)}
-                    variant="sport"
-                    icon={Dumbbell}
-                  />
-                ))}
+                {customExercises.map((exercise) =>
+                  isCounterItem(exercise) ? (
+                    <SortableItem key={exercise.id} id={exercise.id} label={exercise.label}>
+                      {renderCustomCounter(exercise, "exercise", removeCustomExercise)}
+                    </SortableItem>
+                  ) : (
+                    <SortableItem
+                      key={exercise.id}
+                      id={exercise.id}
+                      label={exercise.label}
+                      checked={exerciseChecked[exercise.id] || false}
+                      onToggle={() => toggleCustomExercise(exercise.id)}
+                      onEdit={() => openEditModal(exercise, "exercise")}
+                      onRemove={() => removeCustomExercise(exercise.id)}
+                      variant="sport"
+                      icon={Dumbbell}
+                    />
+                  )
+                )}
               </div>
             </SortableContext>
           </DndContext>
@@ -598,7 +673,7 @@ const Dashboard = () => {
 
           {shown("codLiverOil") && (
             <CheckItem
-              label="Huile de foie de morue"
+              label={labels.codLiverOil}
               checked={supplements.codLiverOil}
               onToggle={() => toggleSupplement("codLiverOil")}
               variant="supplement"
@@ -607,7 +682,7 @@ const Dashboard = () => {
           )}
           {shown("pumpkinOil") && (
             <CheckItem
-              label="Huile de courge"
+              label={labels.pumpkinOil}
               checked={supplements.pumpkinOil}
               onToggle={() => toggleSupplement("pumpkinOil")}
               variant="supplement"
@@ -616,7 +691,7 @@ const Dashboard = () => {
           )}
           {shown("garlicCapsule") && (
             <CheckItem
-              label="Gélule d'ail"
+              label={labels.garlicCapsule}
               checked={supplements.garlicCapsule}
               onToggle={() => toggleSupplement("garlicCapsule")}
               variant="supplement"
@@ -625,7 +700,7 @@ const Dashboard = () => {
           )}
           {shown("antioxidantTea") && (
             <CheckItem
-              label="Tisane antioxydante"
+              label={labels.antioxidantTea}
               checked={supplements.antioxidantTea}
               onToggle={() => toggleSupplement("antioxidantTea")}
               variant="supplement"
@@ -643,19 +718,25 @@ const Dashboard = () => {
               strategy={verticalListSortingStrategy}
             >
               <div className="space-y-3">
-                {customSupplements.map((supplement) => (
-                  <SortableItem
-                    key={supplement.id}
-                    id={supplement.id}
-                    label={supplement.label}
-                    checked={supplementChecked[supplement.id] || false}
-                    onToggle={() => toggleCustomSupplement(supplement.id)}
-                    onEdit={() => openEditModal(supplement.id, supplement.label, "supplement")}
-                    onRemove={() => removeCustomSupplement(supplement.id)}
-                    variant="supplement"
-                    icon={Leaf}
-                  />
-                ))}
+                {customSupplements.map((supplement) =>
+                  isCounterItem(supplement) ? (
+                    <SortableItem key={supplement.id} id={supplement.id} label={supplement.label}>
+                      {renderCustomCounter(supplement, "supplement", removeCustomSupplement)}
+                    </SortableItem>
+                  ) : (
+                    <SortableItem
+                      key={supplement.id}
+                      id={supplement.id}
+                      label={supplement.label}
+                      checked={supplementChecked[supplement.id] || false}
+                      onToggle={() => toggleCustomSupplement(supplement.id)}
+                      onEdit={() => openEditModal(supplement, "supplement")}
+                      onRemove={() => removeCustomSupplement(supplement.id)}
+                      variant="supplement"
+                      icon={Leaf}
+                    />
+                  )
+                )}
               </div>
             </SortableContext>
           </DndContext>
@@ -699,6 +780,7 @@ const Dashboard = () => {
           open={editModalOpen}
           onOpenChange={setEditModalOpen}
           currentLabel={editingItem.label}
+          currentGoal={editingItem.goal}
           type={editingItem.type}
           onSave={handleEditSave}
         />

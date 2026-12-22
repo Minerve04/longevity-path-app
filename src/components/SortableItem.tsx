@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Pencil, Trash2, LucideIcon } from "lucide-react";
@@ -7,12 +8,14 @@ import { Button } from "@/components/ui/button";
 interface SortableItemProps {
   id: string;
   label: string;
-  checked: boolean;
-  onToggle: () => void;
-  onEdit: () => void;
-  onRemove: () => void;
+  checked?: boolean;
+  onToggle?: () => void;
+  onEdit?: () => void;
+  onRemove?: () => void;
   variant?: CheckVariant;
   icon?: LucideIcon;
+  /** Contenu libre (compteur) à la place de la case à cocher et de ses boutons. */
+  children?: ReactNode;
 }
 
 export const SortableItem = ({
@@ -24,6 +27,7 @@ export const SortableItem = ({
   onRemove,
   variant,
   icon,
+  children,
 }: SortableItemProps) => {
   const {
     attributes,
@@ -54,6 +58,10 @@ export const SortableItem = ({
       >
         <GripVertical className="h-4 w-4" />
       </button>
+      {children ? (
+        <div className="flex-1 min-w-0">{children}</div>
+      ) : (
+        <>
       <div className="flex-1">
         <CheckItem
           label={label}
@@ -81,6 +89,8 @@ export const SortableItem = ({
       >
         <Trash2 className="h-4 w-4" />
       </Button>
+        </>
+      )}
     </div>
   );
 };

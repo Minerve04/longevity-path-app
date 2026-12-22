@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { Plus, Minus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptic } from "@/lib/haptics";
@@ -9,6 +9,9 @@ interface CounterProps {
   value: number;
   onChange: (value: number) => void;
   increments?: number[];
+  decrement?: number;
+  /** Boutons supplémentaires dans l'en-tête (modifier, supprimer). */
+  actions?: ReactNode;
 }
 
 export const Counter = ({ 
@@ -16,7 +19,9 @@ export const Counter = ({
   goal, 
   value, 
   onChange, 
-  increments = [10, 20, 50] 
+  increments = [10, 20, 50],
+  decrement = 10,
+  actions,
 }: CounterProps) => {
   const [isAnimating, setIsAnimating] = useState(false);
   const [popping, setPopping] = useState(false);
@@ -55,18 +60,21 @@ export const Counter = ({
     >
 
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[15px] font-medium text-foreground">
+        <span className="min-w-0 break-words text-[15px] font-medium text-foreground">
           {label}
         </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={`Remettre ${label} à zéro`}
-          className="h-8 w-8 text-muted-foreground hover:text-foreground"
-          onClick={handleReset}
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-        </Button>
+        <div className="flex items-center">
+          {actions}
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Remettre ${label} à zéro`}
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            onClick={handleReset}
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+          </Button>
+        </div>
       </div>
 
       <div className="flex items-center gap-4 mb-4">
@@ -91,10 +99,10 @@ export const Counter = ({
           variant="secondary"
           size="sm"
           className="h-10 px-4"
-          onClick={() => handleIncrement(-10)}
+          onClick={() => handleIncrement(-decrement)}
         >
           <Minus className="h-3 w-3 mr-1" />
-          10
+          {decrement}
         </Button>
         {increments.map((inc) => (
           <Button

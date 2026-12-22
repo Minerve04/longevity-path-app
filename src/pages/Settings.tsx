@@ -9,11 +9,13 @@ import { GoalsEditor } from "@/components/GoalsEditor";
 import { loadGoals } from "@/lib/goals";
 import { BouclierSettings } from "@/components/BouclierSettings";
 import { ElementsSettings } from "@/components/ElementsSettings";
+import { loadElementLabels } from "@/lib/elements";
 import { DataSettings } from "@/components/DataSettings";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
   const [goals, setGoals] = useState(loadGoals);
+  const [labels, setLabels] = useState(loadElementLabels);
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -36,8 +38,9 @@ const SettingsPage = () => {
               <div className="min-w-0">
                 <h2 className="text-[22px] leading-tight text-foreground">Objectifs</h2>
                 <p className="text-xs text-muted-foreground">
-                  {goals.pushups} pompes • {goals.abs} abdos • {goals.squats} squats •{" "}
-                  {goals.bikeDuration} min vélo
+                  {goals.pushups} {labels.pushups.toLowerCase()} • {goals.abs}{" "}
+                  {labels.abs.toLowerCase()} • {goals.squats} {labels.squats.toLowerCase()} •{" "}
+                  {goals.bikeDuration} min {labels.bike.toLowerCase()}
                 </p>
               </div>
             </div>
@@ -52,7 +55,7 @@ const SettingsPage = () => {
           </div>
         </section>
 
-        <ElementsSettings />
+        <ElementsSettings onLabelsChange={setLabels} />
 
         <RoutineCard />
 
