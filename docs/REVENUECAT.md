@@ -6,11 +6,13 @@
 | --- | --- |
 | Droit d'accès RevenueCat | `premium` |
 | Offre courante RevenueCat | `default`, formules `Annual` et `Monthly` |
-| Abonnement annuel | 29,99 €/an, produit `ulysse_premium` forfait `annuel` (Google), `ulysse_premium_annuel` (Apple) |
-| Abonnement mensuel | 3,99 €/mois, forfait `mensuel` (Google), `ulysse_premium_mensuel` (Apple) |
+| Abonnement annuel | 29,99 €/an en zone euro, 29,99 $/an ailleurs, produit `ulysse_premium` forfait `annuel` (Google), `ulysse_premium_annuel` (Apple) |
+| Abonnement mensuel | 3,99 €/mois en zone euro, 3,99 $/mois ailleurs, forfait `mensuel` (Google), `ulysse_premium_mensuel` (Apple) |
 | Essai | 7 jours gratuits, réglé dans chaque store sur les deux formules, nouveaux abonnés seulement |
 | Gratuit | Aujourd'hui, Bouclier, cures, rappels, Paramètres |
 | Payant | Onglet Statistiques (`src/components/StatsGate.tsx`) |
+
+Les devises sont imposées par les stores : dans un pays vendu en monnaie locale (livre, franc suisse…), saisir l'équivalent du prix en dollars. L'appli affiche toujours le prix du store.
 
 L'essai démarre quand l'utilisateur s'abonne ; le premier paiement tombe à la fin des 7 jours.
 Sur le web, et dans une version construite sans clé RevenueCat, l'onglet Statistiques reste ouvert.
