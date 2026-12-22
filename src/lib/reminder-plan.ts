@@ -1,7 +1,7 @@
 import type { Reminder } from "@/lib/reminders";
 
 /** iOS garde au plus 64 notifications en attente par appli. */
-const MAX_PENDING = 60;
+const MAX_PENDING = 60; // + 2 relances d'exercice (voir nudge.ts)
 const MAX_DAYS = 30;
 
 export interface PlannedReminder {

@@ -476,5 +476,12 @@
       "details": "El detalle de cada ejercicio, suplemento y programa",
       "shield": "El resumen de tus antojos con el Escudo"
     }
+  },
+  "nudge": {
+    "title": "Ulysse",
+    "body": "Llevas {{count}} días sin hacer ejercicio. ¿Una sesión corta de 10 minutos para retomarlo?",
+    "dismiss": "Ocultar por hoy",
+    "setting": "Aviso si no hago ejercicio",
+    "settingHint": "Un mensaje breve tras 3 días sin ejercicio y otro tras 7 días."
   }
 }

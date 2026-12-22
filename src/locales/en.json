@@ -476,5 +476,12 @@
       "details": "Details for each exercise, supplement and program",
       "shield": "A summary of your cravings with the Shield"
     }
+  },
+  "nudge": {
+    "title": "Ulysse",
+    "body": "It's been {{count}} days without exercise. How about a quick 10-minute session to get going again?",
+    "dismiss": "Hide for today",
+    "setting": "Nudge when I skip exercise",
+    "settingHint": "A short note after 3 days without exercise, then after 7 days."
   }
 }

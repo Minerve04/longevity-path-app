@@ -476,5 +476,12 @@
       "details": "Details zu jeder Übung, Nahrungsergänzung und Kur",
       "shield": "Die Übersicht deiner Heißhungermomente mit dem Schild"
     }
+  },
+  "nudge": {
+    "title": "Ulysse",
+    "body": "Seit {{count}} Tagen kein Training. Wie wäre es mit 10 Minuten, um wieder einzusteigen?",
+    "dismiss": "Für heute ausblenden",
+    "setting": "Erinnern, wenn das Training ausfällt",
+    "settingHint": "Ein kurzer Hinweis nach 3 Tagen ohne Training, dann nach 7 Tagen."
   }
 }

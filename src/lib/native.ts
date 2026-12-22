@@ -12,6 +12,7 @@ import {
   reminderTitle,
 } from "@/lib/reminders";
 import { planReminders } from "@/lib/reminder-plan";
+import { isNudgeEnabled, planNudges } from "@/lib/nudge";
 import type { NotificationPermission } from "@/lib/notifications";
 
 export const isNative = (): boolean => Capacitor.isNativePlatform();
@@ -46,18 +47,29 @@ const applyReminders = async () => {
   }
   if (permission !== "granted" || !areRemindersEnabled()) return;
 
-  const plan = planReminders(loadReminders(), new Date(), (reminder) => isReminderTaskDone(reminder));
-  if (plan.length === 0) return;
+  const now = new Date();
+  const plan = planReminders(loadReminders(), now, (reminder) => isReminderTaskDone(reminder));
+  const nudges = isNudgeEnabled() ? planNudges(now) : [];
+  if (plan.length === 0 && nudges.length === 0) return;
+  // Sinon Android ouvre la page « Alarmes et rappels » des réglages au premier lancement
+  const common = { channelId: CHANNEL_ID, isExactNotification: false } as const;
   await LocalNotifications.schedule({
-    notifications: plan.map(({ id, reminder, at }) => ({
-      id,
-      title: i18n.t("reminders.notifTitle"),
-      body: reminderTitle(reminder),
-      channelId: CHANNEL_ID,
-      schedule: { at, allowWhileIdle: true },
-      // Sinon Android ouvre la page « Alarmes et rappels » des réglages au premier lancement
-      isExactNotification: false,
-    })),
+    notifications: [
+      ...plan.map(({ id, reminder, at }) => ({
+        ...common,
+        id,
+        title: i18n.t("reminders.notifTitle"),
+        body: reminderTitle(reminder),
+        schedule: { at, allowWhileIdle: true },
+      })),
+      ...nudges.map(({ id, days, at }) => ({
+        ...common,
+        id,
+        title: i18n.t("nudge.title"),
+        body: i18n.t("nudge.body", { count: days }),
+        schedule: { at, allowWhileIdle: true },
+      })),
+    ],
   });
 };
 

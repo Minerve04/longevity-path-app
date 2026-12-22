@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Plus, Pencil, Trash2, Bell, BellOff } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
+import { isNudgeEnabled, setNudgeEnabled } from "@/lib/nudge";
 import { Button } from "@/components/ui/button";
 import { ReminderModal } from "./ReminderModal";
 import {
@@ -100,6 +101,12 @@ export const ReminderManager = () => {
     }
     setDeleteDialogOpen(false);
     setReminderToDelete(null);
+  };
+
+  const [nudgeOn, setNudgeOn] = useState(isNudgeEnabled);
+  const handleNudgeToggle = (enabled: boolean) => {
+    setNudgeEnabled(enabled);
+    setNudgeOn(enabled);
   };
 
   const handleAdd = () => {
@@ -238,6 +245,14 @@ export const ReminderManager = () => {
         <Plus className="h-4 w-4 mr-1.5" />
         {t("reminders.add")}
       </Button>
+
+      <div className="bg-card border border-border rounded-2xl p-4 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm font-medium text-foreground">{t("nudge.setting")}</p>
+          <p className="text-xs text-muted-foreground">{t("nudge.settingHint")}</p>
+        </div>
+        <Switch checked={nudgeOn} onCheckedChange={handleNudgeToggle} aria-label={t("nudge.setting")} />
+      </div>
 
       <ReminderModal
         open={modalOpen}

@@ -476,5 +476,12 @@
       "details": "Le détail par exercice, complément et cure",
       "shield": "Le bilan de tes envies avec le Bouclier"
     }
+  },
+  "nudge": {
+    "title": "Ulysse",
+    "body": "Ça fait {{count}} jours sans exercice. Une petite séance de 10 minutes pour reprendre ?",
+    "dismiss": "Masquer pour aujourd'hui",
+    "setting": "Relance si pas d'exercice",
+    "settingHint": "Un petit mot après 3 jours sans exercice, puis après 7 jours."
   }
 }

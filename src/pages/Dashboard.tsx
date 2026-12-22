@@ -44,6 +44,8 @@ import { BottomNav } from "@/components/BottomNav";
 import { loadGoals, Goals } from "@/lib/goals";
 import { saveDayEntry, getCurrentStreak, getEntry, toDateKey } from "@/lib/history";
 import { DayState, isCounterItem, loadDayState, saveDayState } from "@/lib/day";
+import { isExerciseDay } from "@/lib/nudge";
+import { NudgeBanner } from "@/components/NudgeBanner";
 import { loadElementLabels, loadHiddenElements } from "@/lib/elements";
 import { computeProgress, counterSteps } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
@@ -604,6 +606,11 @@ const Dashboard = () => {
               <span className="text-xs font-medium text-gold-text">{sportPct}%</span>
             )}
           </div>
+
+          <NudgeBanner
+            dayKey={dayKey}
+            exercisedToday={isExerciseDay(day, customExercises.map((item) => item.id))}
+          />
 
           {shown("pushups") && (
             <Counter
