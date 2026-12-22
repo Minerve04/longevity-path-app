@@ -70,7 +70,7 @@ const defaultSupplements = [
   { id: "codLiverOil", name: "Huile de foie de morue", emoji: "🐟" },
   { id: "pumpkinOil", name: "Huile de courge", emoji: "🎃" },
   { id: "garlicCapsule", name: "Gélule d'ail", emoji: "🧄" },
-  { id: "antioxidantTea", name: "Tisane antioxydante", emoji: "🍵" },
+  { id: "antioxidantTea", name: "Tisane", emoji: "🍵" },
 ];
 
 const Stats = () => {

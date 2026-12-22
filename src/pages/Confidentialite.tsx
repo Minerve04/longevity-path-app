@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, Smartphone, CloudOff, HardDrive } from "lucide-react";
+import { ArrowLeft, Smartphone, CloudOff, HardDrive, BarChart3, Building2 } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
 import { useTranslation } from "react-i18next";
 
@@ -7,6 +7,8 @@ const POINTS = [
   { icon: Smartphone, key: "device" },
   { icon: CloudOff, key: "server" },
   { icon: HardDrive, key: "control" },
+  { icon: BarChart3, key: "visits" },
+  { icon: Building2, key: "publisher" },
 ] as const;
 
 const Confidentialite = () => {
@@ -40,7 +42,7 @@ const Confidentialite = () => {
       ))}
 
       <p className="text-xs text-muted-foreground px-1">
-        {t("privacy.footer")}
+        {t("privacy.footer")} {t("settings.disclaimer")}
       </p>
     </main>
 

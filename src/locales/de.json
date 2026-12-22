@@ -27,7 +27,7 @@
     "codLiverOil": "Lebertran",
     "pumpkinOil": "Kürbiskernöl",
     "garlicCapsule": "Knoblauchkapsel",
-    "antioxidantTea": "Antioxidativer Kräutertee"
+    "antioxidantTea": "Kräutertee"
   },
   "dashboard": {
     "setGoals": "Meine Ziele anpassen",
@@ -98,7 +98,7 @@
     "createTitle": "Kur erstellen",
     "namePlaceholder": "z. B. Spirulina",
     "description": "Beschreibung",
-    "descriptionPlaceholder": "z. B. Belebendes Superfood",
+    "descriptionPlaceholder": "z. B. Als Pulver, morgens",
     "duration": "Dauer (Tage)",
     "tasks": "Tägliche Aufgaben",
     "taskPlaceholder": "Aufgabe {{n}}",
@@ -110,32 +110,32 @@
   "cures": {
     "gingembre": {
       "name": "Ingwer",
-      "description": "Natürlicher Entzündungshemmer",
+      "description": "Wurzel, zum Aufgießen oder Kochen",
       "task": "Ingwer einnehmen"
     },
     "curcuma": {
       "name": "Kurkuma",
-      "description": "Starkes Antioxidans",
+      "description": "Gewürz, als Pulver oder Kapsel",
       "task": "Kurkuma einnehmen"
     },
     "propolis": {
       "name": "Propolis",
-      "description": "Stärkt die Abwehrkräfte",
+      "description": "Bienenprodukt",
       "task": "Propolis einnehmen"
     },
     "rhodiola": {
       "name": "Rhodiola",
-      "description": "Adaptogen gegen Stress",
+      "description": "Bergpflanze",
       "task": "Rhodiola einnehmen"
     },
     "chana": {
       "name": "Chana",
-      "description": "Hormonelles Gleichgewicht",
+      "description": "Kichererbse",
       "task": "Chana einnehmen"
     },
     "reishi": {
       "name": "Reishi",
-      "description": "Adaptogener Pilz",
+      "description": "Pilz, als Pulver oder Kapsel",
       "task": "Reishi einnehmen"
     }
   },
@@ -277,7 +277,7 @@
     "goals": "Ziele",
     "modify": "Ändern",
     "version": "Version {{version}}",
-    "disclaimer": "Ulysse ist ein Wellness-Tool und ersetzt keinen ärztlichen Rat.",
+    "disclaimer": "Ulysse ist ein Wellness-Tool und kein Medizinprodukt: Es dient nicht dazu, Krankheiten zu diagnostizieren, zu behandeln, zu heilen oder ihnen vorzubeugen. Frag medizinisches Fachpersonal, bevor du mit einem Nahrungsergänzungsmittel oder einer Kur beginnst, besonders bei Schwangerschaft, Krankheit oder wenn du Medikamente nimmst.",
     "privacy": "Datenschutz"
   },
   "language": {
@@ -324,7 +324,7 @@
     "defaults": {
       "morning": "Supplemente am Morgen",
       "sport": "Sporteinheit",
-      "tea": "Antioxidativer Kräutertee"
+      "tea": "Kräutertee"
     },
     "notifTitle": "Ulysse — Erinnerung",
     "toastAt": "Erinnerung um {{time}}"
@@ -371,7 +371,15 @@
       "title": "Du behältst die Kontrolle",
       "text": "In den Einstellungen kannst du jederzeit alle deine Daten in eine Datei exportieren, auf einem anderen Gerät importieren oder alles löschen."
     },
-    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht. Ulysse ist ein Wellness-Tool und ersetzt keinen ärztlichen Rat."
+    "visits": {
+      "title": "Besuche werden gezählt, ohne dich zu identifizieren",
+      "text": "Unser Hosting-Anbieter Lovable zählt Besuche und Klicks (aufgerufene Seiten, Land, Gerätetyp), ohne Cookies und ohne dich zu identifizieren. Was du in Ulysse einträgst, gehört nicht dazu."
+    },
+    "publisher": {
+      "title": "Herausgeber und Kontakt",
+      "text": "Ulysse wird herausgegeben von MINERVE, SAS (französische Gesellschaft) mit einem Kapital von 200 €, 59 rue de Ponthieu, Büro 326, 75008 Paris, France, RCS Paris 944 175 835. Kontakt: contact@outspan.so."
+    },
+    "footer": "Wenn du die Daten deines Browsers löschst oder die App deinstallierst, werden auch deine Ulysse-Daten gelöscht."
   },
   "notFound": {
     "text": "Hoppla! Diese Seite gibt es nicht",

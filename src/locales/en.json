@@ -27,7 +27,7 @@
     "codLiverOil": "Cod liver oil",
     "pumpkinOil": "Pumpkin seed oil",
     "garlicCapsule": "Garlic capsule",
-    "antioxidantTea": "Antioxidant herbal tea"
+    "antioxidantTea": "Herbal tea"
   },
   "dashboard": {
     "setGoals": "Set my goals",
@@ -98,7 +98,7 @@
     "createTitle": "Create a program",
     "namePlaceholder": "E.g. Spirulina",
     "description": "Description",
-    "descriptionPlaceholder": "E.g. Energizing superfood",
+    "descriptionPlaceholder": "E.g. Powder, in the morning",
     "duration": "Duration (days)",
     "tasks": "Daily tasks",
     "taskPlaceholder": "Task {{n}}",
@@ -110,32 +110,32 @@
   "cures": {
     "gingembre": {
       "name": "Ginger",
-      "description": "Natural anti-inflammatory",
+      "description": "Root, for infusions or cooking",
       "task": "Take ginger"
     },
     "curcuma": {
       "name": "Turmeric",
-      "description": "Powerful antioxidant",
+      "description": "Spice, as a powder or capsule",
       "task": "Take turmeric"
     },
     "propolis": {
       "name": "Propolis",
-      "description": "Supports immunity",
+      "description": "Beehive product",
       "task": "Take propolis"
     },
     "rhodiola": {
       "name": "Rhodiola",
-      "description": "Anti-stress adaptogen",
+      "description": "Mountain plant",
       "task": "Take rhodiola"
     },
     "chana": {
       "name": "Chana",
-      "description": "Hormonal balance",
+      "description": "Chickpea",
       "task": "Take chana"
     },
     "reishi": {
       "name": "Reishi",
-      "description": "Adaptogenic mushroom",
+      "description": "Mushroom, as a powder or capsule",
       "task": "Take reishi"
     }
   },
@@ -277,7 +277,7 @@
     "goals": "Goals",
     "modify": "Edit",
     "version": "Version {{version}}",
-    "disclaimer": "Ulysse is a wellness tool and does not replace medical advice.",
+    "disclaimer": "Ulysse is a wellness tool, not a medical device: it is not intended to diagnose, treat, cure or prevent any medical condition. Ask a healthcare professional before starting a supplement or a program, especially if you are pregnant, ill or on medication.",
     "privacy": "Privacy"
   },
   "language": {
@@ -324,7 +324,7 @@
     "defaults": {
       "morning": "Morning supplements",
       "sport": "Workout session",
-      "tea": "Antioxidant herbal tea"
+      "tea": "Herbal tea"
     },
     "notifTitle": "Ulysse — Reminder",
     "toastAt": "{{time}} reminder"
@@ -371,7 +371,15 @@
       "title": "You stay in control",
       "text": "From Settings, you can export all your data to a file, import it on another device or erase everything at any time."
     },
-    "footer": "If you clear your browser data or uninstall the app, your Ulysse data is deleted with it. Ulysse is a wellness tool and does not replace medical advice."
+    "visits": {
+      "title": "Visits counted without identifying you",
+      "text": "Our host, Lovable, counts visits and clicks (pages viewed, country, device type), without cookies and without identifying you. What you enter in Ulysse is not part of it."
+    },
+    "publisher": {
+      "title": "Publisher and contact",
+      "text": "Ulysse is published by MINERVE, SAS (French company) with a share capital of €200, 59 rue de Ponthieu, office 326, 75008 Paris, France, RCS Paris 944 175 835. Contact: contact@outspan.so."
+    },
+    "footer": "If you clear your browser data or uninstall the app, your Ulysse data is deleted with it."
   },
   "notFound": {
     "text": "Oops! This page doesn't exist",

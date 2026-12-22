@@ -212,6 +212,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
               );
             })}
           </div>
+          <p className="mt-2 text-xs text-muted-foreground">{t("settings.disclaimer")}</p>
         </DialogContent>
       </Dialog>
 

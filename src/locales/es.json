@@ -27,7 +27,7 @@
     "codLiverOil": "Aceite de hígado de bacalao",
     "pumpkinOil": "Aceite de semillas de calabaza",
     "garlicCapsule": "Cápsula de ajo",
-    "antioxidantTea": "Infusión antioxidante"
+    "antioxidantTea": "Infusión"
   },
   "dashboard": {
     "setGoals": "Ajustar mis objetivos",
@@ -98,7 +98,7 @@
     "createTitle": "Crear un programa",
     "namePlaceholder": "Ej.: Espirulina",
     "description": "Descripción",
-    "descriptionPlaceholder": "Ej.: Superalimento energizante",
+    "descriptionPlaceholder": "Ej.: En polvo, por la mañana",
     "duration": "Duración (días)",
     "tasks": "Tareas diarias",
     "taskPlaceholder": "Tarea {{n}}",
@@ -110,32 +110,32 @@
   "cures": {
     "gingembre": {
       "name": "Jengibre",
-      "description": "Antiinflamatorio natural",
+      "description": "Raíz, para infusión o para cocinar",
       "task": "Tomar jengibre"
     },
     "curcuma": {
       "name": "Cúrcuma",
-      "description": "Antioxidante potente",
+      "description": "Especia, en polvo o en cápsula",
       "task": "Tomar cúrcuma"
     },
     "propolis": {
       "name": "Propóleo",
-      "description": "Refuerza las defensas",
+      "description": "Producto de la colmena",
       "task": "Tomar propóleo"
     },
     "rhodiola": {
       "name": "Rodiola",
-      "description": "Adaptógeno antiestrés",
+      "description": "Planta de montaña",
       "task": "Tomar rodiola"
     },
     "chana": {
       "name": "Chana",
-      "description": "Equilibrio hormonal",
+      "description": "Garbanzo",
       "task": "Tomar chana"
     },
     "reishi": {
       "name": "Reishi",
-      "description": "Hongo adaptógeno",
+      "description": "Hongo, en polvo o en cápsula",
       "task": "Tomar reishi"
     }
   },
@@ -277,7 +277,7 @@
     "goals": "Objetivos",
     "modify": "Editar",
     "version": "Versión {{version}}",
-    "disclaimer": "Ulysse es una herramienta de bienestar y no sustituye el consejo médico.",
+    "disclaimer": "Ulysse es una herramienta de bienestar, no un producto sanitario: no sirve para diagnosticar, tratar, curar ni prevenir ninguna enfermedad. Consulta a un profesional de la salud antes de empezar un complemento o un programa, sobre todo en caso de embarazo, enfermedad o tratamiento.",
     "privacy": "Privacidad"
   },
   "language": {
@@ -324,7 +324,7 @@
     "defaults": {
       "morning": "Suplementos de la mañana",
       "sport": "Sesión de deporte",
-      "tea": "Infusión antioxidante"
+      "tea": "Infusión"
     },
     "notifTitle": "Ulysse — Recordatorio",
     "toastAt": "Recordatorio de las {{time}}"
@@ -371,7 +371,15 @@
       "title": "Tú tienes el control",
       "text": "Desde Ajustes puedes, en cualquier momento, exportar todos tus datos a un archivo, importarlos en otro dispositivo o borrarlo todo."
     },
-    "footer": "Si borras los datos del navegador o desinstalas la app, tus datos de Ulysse se eliminan con ellos. Ulysse es una herramienta de bienestar y no sustituye el consejo médico."
+    "visits": {
+      "title": "Visitas contadas sin identificarte",
+      "text": "Nuestro proveedor de alojamiento, Lovable, cuenta las visitas y los clics (páginas vistas, país, tipo de dispositivo), sin cookies y sin identificarte. Lo que introduces en Ulysse no forma parte de ello."
+    },
+    "publisher": {
+      "title": "Editor y contacto",
+      "text": "Ulysse está editado por MINERVE, SAS (sociedad francesa) con un capital de 200 €, 59 rue de Ponthieu, oficina 326, 75008 Paris, France, RCS Paris 944 175 835. Contacto: contact@outspan.so."
+    },
+    "footer": "Si borras los datos del navegador o desinstalas la app, tus datos de Ulysse se eliminan con ellos."
   },
   "notFound": {
     "text": "¡Vaya! Esta página no existe",

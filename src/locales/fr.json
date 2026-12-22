@@ -27,7 +27,7 @@
     "codLiverOil": "Huile de foie de morue",
     "pumpkinOil": "Huile de courge",
     "garlicCapsule": "Gélule d'ail",
-    "antioxidantTea": "Tisane antioxydante"
+    "antioxidantTea": "Tisane"
   },
   "dashboard": {
     "setGoals": "Régler mes objectifs",
@@ -98,7 +98,7 @@
     "createTitle": "Créer une Cure",
     "namePlaceholder": "Ex : Spiruline",
     "description": "Description",
-    "descriptionPlaceholder": "Ex : Super aliment énergisant",
+    "descriptionPlaceholder": "Ex : En poudre, le matin",
     "duration": "Durée (jours)",
     "tasks": "Tâches quotidiennes",
     "taskPlaceholder": "Tâche {{n}}",
@@ -110,32 +110,32 @@
   "cures": {
     "gingembre": {
       "name": "Gingembre",
-      "description": "Anti-inflammatoire naturel",
+      "description": "Racine, à infuser ou à cuisiner",
       "task": "Prendre gingembre"
     },
     "curcuma": {
       "name": "Curcuma",
-      "description": "Antioxydant puissant",
+      "description": "Épice, en poudre ou en gélule",
       "task": "Prendre curcuma"
     },
     "propolis": {
       "name": "Propolis",
-      "description": "Renforce l'immunité",
+      "description": "Produit de la ruche",
       "task": "Prendre propolis"
     },
     "rhodiola": {
       "name": "Rhodiola",
-      "description": "Adaptogène anti-stress",
+      "description": "Plante de montagne",
       "task": "Prendre rhodiola"
     },
     "chana": {
       "name": "Chana",
-      "description": "Équilibre hormonal",
+      "description": "Pois chiche",
       "task": "Prendre chana"
     },
     "reishi": {
       "name": "Reishi",
-      "description": "Champignon adaptogène",
+      "description": "Champignon, en poudre ou en gélule",
       "task": "Prendre reishi"
     }
   },
@@ -277,7 +277,7 @@
     "goals": "Objectifs",
     "modify": "Modifier",
     "version": "Version {{version}}",
-    "disclaimer": "Ulysse est un outil de bien-être et ne remplace pas un avis médical.",
+    "disclaimer": "Ulysse est un outil de bien-être, pas un dispositif médical : il ne sert ni à diagnostiquer, ni à traiter, ni à guérir, ni à prévenir une maladie. Demande conseil à un professionnel de santé avant de commencer un complément ou une cure, surtout en cas de grossesse, de maladie ou de traitement.",
     "privacy": "Confidentialité"
   },
   "language": {
@@ -324,7 +324,7 @@
     "defaults": {
       "morning": "Suppléments du matin",
       "sport": "Session sport",
-      "tea": "Tisane antioxydante"
+      "tea": "Tisane"
     },
     "notifTitle": "Ulysse — Rappel",
     "toastAt": "Rappel de {{time}}"
@@ -371,7 +371,15 @@
       "title": "Tu gardes la main",
       "text": "Depuis Paramètres, tu peux à tout moment exporter toutes tes données dans un fichier, les importer sur un autre appareil ou tout effacer."
     },
-    "footer": "Si tu effaces les données de ton navigateur ou désinstalles l'appli, tes données Ulysse sont supprimées avec. Ulysse est un outil de bien-être et ne remplace pas un avis médical."
+    "visits": {
+      "title": "Des visites comptées sans t'identifier",
+      "text": "Notre hébergeur, Lovable, compte les visites et les clics (pages vues, pays, type d'appareil), sans cookie et sans t'identifier. Ce que tu saisis dans Ulysse n'en fait pas partie."
+    },
+    "publisher": {
+      "title": "Éditeur et contact",
+      "text": "Ulysse est édité par MINERVE, SAS au capital de 200 €, 59 rue de Ponthieu, bureau 326, 75008 Paris, France, RCS Paris 944 175 835. Contact : contact@outspan.so."
+    },
+    "footer": "Si tu effaces les données de ton navigateur ou désinstalles l'appli, tes données Ulysse sont supprimées avec."
   },
   "notFound": {
     "text": "Oups ! Cette page n'existe pas",
