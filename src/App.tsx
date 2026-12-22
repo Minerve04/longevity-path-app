@@ -12,6 +12,7 @@ import SplashScreen from "./components/SplashScreen";
 import PWAInstallPrompt from "./components/PWAInstallPrompt";
 import NotificationPermission from "./components/NotificationPermission";
 import ReminderRunner from "./components/ReminderRunner";
+import NativeAppBridge from "./components/NativeAppBridge";
 import Premium from "./pages/Premium";
 import { PremiumProvider } from "./components/PremiumProvider";
 import { isNativeApp } from "./lib/purchases";
@@ -26,6 +27,7 @@ const App = () => (
         <SplashScreen />
         <NotificationPermission />
         <ReminderRunner />
+        <NativeAppBridge />
         {/* Dans l'appli mobile, pas de proposition d'installation */}
         {!isNativeApp() && <PWAInstallPrompt />}
         <Toaster />

@@ -25,7 +25,7 @@ export const nativePermission = (): NotificationPermission => permission;
 const readPermission = (display: string): NotificationPermission =>
   display === "granted" ? "granted" : display === "denied" ? "denied" : "default";
 
-const refreshPermission = async () => {
+export const refreshPermission = async () => {
   permission = readPermission((await LocalNotifications.checkPermissions()).display);
 };
 
@@ -95,6 +95,13 @@ export const clearMirror = async (): Promise<void> => {
   if (isNative()) await Preferences.remove({ key: MIRROR_KEY });
 };
 
+/** Toucher une notification ouvre Aujourd'hui. Renvoie la fonction de nettoyage. */
+export const onReminderOpened = (openToday: () => void): (() => void) => {
+  if (!isNative()) return () => {};
+  const handle = LocalNotifications.addListener("localNotificationActionPerformed", openToday);
+  return () => void handle.then((h) => h.remove()).catch(() => undefined);
+};
+
 /** Prépare la version native avant le premier affichage. */
 export const initNative = async (): Promise<void> => {
   if (!isNative()) return;
@@ -105,7 +112,8 @@ export const initNative = async (): Promise<void> => {
   if (Capacitor.getPlatform() === "android") {
     await LocalNotifications.createChannel({
       id: CHANNEL_ID,
-      name: i18n.t("reminders.title"),
+      name: i18n.t("reminders.channelName"),
+      description: i18n.t("reminders.channelDescription"),
       importance: 4,
     }).catch(() => undefined);
   }

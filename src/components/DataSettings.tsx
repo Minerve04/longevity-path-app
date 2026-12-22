@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Backup, buildBackup, clearAppData, importBackup, parseBackup } from "@/lib/storage";
 import { deliverFile } from "@/lib/download";
-import { clearMirror } from "@/lib/native";
+import { clearMirror, isNative } from "@/lib/native";
 import { toDateKey } from "@/lib/history";
 import i18n, { getLanguage } from "@/i18n";
 import { useTranslation } from "react-i18next";
@@ -37,7 +37,12 @@ export const DataSettings = () => {
   const handleExport = () => {
     const backup = buildBackup();
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-    void deliverFile(blob, `ulysse-sauvegarde-${toDateKey()}.json`);
+    const delivery = deliverFile(blob, `ulysse-sauvegarde-${toDateKey()}.json`);
+    if (isNative()) {
+      // La feuille de partage du téléphone suffit : on ne signale que les échecs
+      delivery.catch(() => toast.error(t("data.errors.export")));
+      return;
+    }
     toast.success(t("data.exportedTitle"), {
       description: t("data.exported", { count: Object.keys(backup.data).length }),
     });

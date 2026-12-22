@@ -3,6 +3,7 @@ import { ArrowLeft, Smartphone, CloudOff, HardDrive, CreditCard, BarChart3, Buil
 import { BottomNav } from "@/components/BottomNav";
 import { useTranslation } from "react-i18next";
 import { isNative } from "@/lib/native";
+import { getStorePlatform } from "@/lib/purchases";
 
 const POINTS = [
   { icon: Smartphone, key: "device" },
@@ -16,6 +17,8 @@ const POINTS = [
 const Confidentialite = () => {
   const { t } = useTranslation();
   const native = isNative();
+  // Sur Android, l'appli est exclue de la sauvegarde du téléphone (AndroidManifest.xml)
+  const ios = getStorePlatform() === "ios";
   // La mesure des visites vient de l'hébergeur du site : elle n'existe pas dans l'appli installée
   const points = native ? POINTS.filter(({ key }) => key !== "visits") : POINTS;
   return (
@@ -41,7 +44,7 @@ const Confidentialite = () => {
           </div>
           <div>
             <h2 className="text-[22px] leading-tight text-foreground">{t(`privacy.${key}.title`)}</h2>
-            <p className="mt-1 text-sm text-muted-foreground">{t(native && key === "device" ? "privacy.device.nativeText" : `privacy.${key}.text`)}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{t(ios && key === "device" ? "privacy.device.nativeText" : `privacy.${key}.text`)}</p>
           </div>
         </section>
       ))}

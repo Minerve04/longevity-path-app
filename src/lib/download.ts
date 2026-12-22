@@ -24,7 +24,9 @@ export async function deliverFile(blob: Blob, filename: string) {
       encoding: Encoding.UTF8,
     });
     // Fermer la feuille de partage n'est pas une erreur
-    await Share.share({ files: [uri], title: filename }).catch(() => undefined);
+    await Share.share({ files: [uri], title: filename }).catch((e) => {
+      if (!String((e as Error)?.message ?? e).toLowerCase().includes("cancel")) throw e;
+    });
     return;
   }
   const file = new File([blob], filename, { type: blob.type });

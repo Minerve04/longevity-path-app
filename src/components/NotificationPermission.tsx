@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { Bell, BellOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
+import { isNative } from "@/lib/native";
 import {
   isNotificationSupported,
   getNotificationPermission,
@@ -40,6 +42,8 @@ const NotificationPermission = () => {
     const result = await requestNotificationPermission();
     setPermission(result);
 
+    // Appli mobile : en cas de refus, on dit où activer les notifications
+    if (isNative() && result === "denied") toast(t("reminders.deniedHelp"));
     if (result === "granted") {
       showNotification(t("notif.enabledTitle"), {
         body: t("notif.enabledText"),

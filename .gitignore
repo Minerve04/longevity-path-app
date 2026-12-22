@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Appli Android : jamais de clé de signature ni de secret dans le dépôt
+*.jks
+*.keystore
+*.p12
+*.pem
+keystore.properties
+key.properties
+android/local.properties
+android/app/release/
+android/app/google-services.json

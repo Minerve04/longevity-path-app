@@ -327,7 +327,10 @@
       "tea": "Tisane"
     },
     "notifTitle": "Ulysse — Rappel",
-    "toastAt": "Rappel de {{time}}"
+    "toastAt": "Rappel de {{time}}",
+    "channelName": "Rappels",
+    "channelDescription": "Tes rappels quotidiens Ulysse",
+    "deniedHelp": "Notifications bloquées. Pour les recevoir, ouvre les réglages de ton téléphone, puis Applications > Ulysse > Notifications, et autorise-les."
   },
   "data": {
     "backupTitle": "Sauvegarde",
@@ -355,13 +358,14 @@
       "notUlysse": "Ce fichier n'est pas une sauvegarde Ulysse. Choisis un fichier créé avec « Exporter mes données ».",
       "newer": "Cette sauvegarde vient d'une version plus récente d'Ulysse et ne peut pas être importée ici.",
       "empty": "Cette sauvegarde est vide : elle ne contient aucune donnée.",
-      "damaged": "Cette sauvegarde est abîmée : elle contient des données inattendues. Rien n'a été modifié."
+      "damaged": "Cette sauvegarde est abîmée : elle contient des données inattendues. Rien n'a été modifié.",
+      "export": "L'export n'a pas pu se faire. Réessaie."
     }
   },
   "privacy": {
     "device": {
       "title": "Tes données restent sur ton appareil",
-      "text": "Tout ce que tu saisis dans Ulysse (journées, objectifs, rappels, envies, réglages) est enregistré uniquement dans ce navigateur, sur cet appareil.",
+      "text": "Tout ce que tu saisis dans Ulysse (journées, objectifs, rappels, envies, réglages) est enregistré uniquement sur cet appareil.",
       "nativeText": "Tout ce que tu saisis dans Ulysse (journées, objectifs, rappels, envies, réglages) est enregistré dans l'appli, sur ton téléphone. Si tu sauvegardes ton téléphone, cette sauvegarde peut aussi contenir ces données."
     },
     "server": {
@@ -384,7 +388,7 @@
       "title": "Éditeur et contact",
       "text": "Ulysse est édité par MINERVE, SAS au capital de 200 €, 59 rue de Ponthieu, bureau 326, 75008 Paris, France, RCS Paris 944 175 835. Contact : contact@outspan.so."
     },
-    "footer": "Si tu effaces les données de ton navigateur ou désinstalles l'appli, tes données Ulysse sont supprimées avec.",
+    "footer": "Si tu désinstalles l'appli ou effaces ses données (sur le web : les données du site dans ton navigateur), tes données Ulysse sont supprimées avec.",
     "nativeFooter": "Si tu désinstalles l'appli, tes données Ulysse sont supprimées avec."
   },
   "notFound": {

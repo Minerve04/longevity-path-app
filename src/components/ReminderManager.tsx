@@ -28,6 +28,7 @@ import {
   getNotificationPermission,
   requestNotificationPermission,
 } from "@/lib/notifications";
+import { isNative, refreshPermission } from "@/lib/native";
 
 export const ReminderManager = () => {
   const { t } = useTranslation();
@@ -47,7 +48,23 @@ export const ReminderManager = () => {
     } catch {
       setPermission("denied");
     }
+    if (!isNative()) return;
+    // L'autorisation peut avoir changé dans les réglages du téléphone
+    const onVisible = () => {
+      if (document.visibilityState !== "visible") return;
+      void refreshPermission().then(() => setPermission(getNotificationPermission())).catch(() => undefined);
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
   }, []);
+
+  const askPermission = async () => {
+    try {
+      setPermission(await requestNotificationPermission());
+    } catch {
+      setPermission("denied");
+    }
+  };
 
   const saveReminders = (newReminders: Reminder[]) => {
     setReminders(newReminders);
@@ -57,13 +74,7 @@ export const ReminderManager = () => {
   const handleGlobalToggle = async (checked: boolean) => {
     setGlobalEnabled(checked);
     setRemindersEnabled(checked);
-    if (checked && permission === "default") {
-      try {
-        setPermission(await requestNotificationPermission());
-      } catch {
-        setPermission("denied");
-      }
-    }
+    if (checked && permission === "default") await askPermission();
   };
 
   const handleToggle = (id: string) => {
@@ -146,7 +157,19 @@ export const ReminderManager = () => {
         />
       </div>
 
-            <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border">
+      {isNative() && globalEnabled && permission === "denied" && (
+        <p role="status" className="text-sm text-muted-foreground px-1">
+          {t("reminders.deniedHelp")}
+        </p>
+      )}
+      {isNative() && globalEnabled && permission === "default" && (
+        <Button variant="outline" className="w-full" onClick={askPermission}>
+          <Bell className="h-4 w-4 mr-1.5" />
+          {t("notif.title")}
+        </Button>
+      )}
+
+      <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border">
         {sortedReminders.length === 0 ? (
           <div className="p-6 text-center text-muted-foreground text-sm">
             {t("reminders.empty")}
