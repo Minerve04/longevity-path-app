@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { Check, LucideIcon, CircleDot } from "lucide-react";
 import { haptic } from "@/lib/haptics";
 
@@ -10,6 +10,8 @@ interface CheckItemProps {
   onToggle: () => void;
   variant?: CheckVariant;
   icon?: LucideIcon;
+  /** Contenu facultatif sous la ligne, dans la même carte (ex. distance). */
+  footer?: ReactNode;
 }
 
 export const CheckItem = ({
@@ -17,6 +19,7 @@ export const CheckItem = ({
   checked,
   onToggle,
   icon: Icon = CircleDot,
+  footer,
 }: CheckItemProps) => {
   const [popping, setPopping] = useState(false);
   const prevChecked = useRef(checked);
@@ -36,14 +39,16 @@ export const CheckItem = ({
     onToggle();
   };
 
-  return (
+  const cardClass = `border bg-card transition-all duration-300 ease-out ${
+    popping ? "animate-pop" : "animate-slide-up"
+  } ${checked ? "border-gold" : "border-border"}`;
+
+  const row = (
     <button
       onClick={handleClick}
-      className={`w-full rounded-2xl p-4 flex items-center gap-4 border bg-card text-left
-        transition-all duration-300 ease-out active:scale-[0.98]
+      className={`w-full rounded-2xl p-4 flex items-center gap-4 text-left active:scale-[0.98]
         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
-        ${popping ? "animate-pop" : "animate-slide-up"}
-        ${checked ? "border-gold" : "border-border"}`}
+        ${footer ? "transition-transform" : cardClass}`}
     >
 
       <div className="h-11 w-11 rounded-full bg-secondary flex items-center justify-center flex-shrink-0">
@@ -62,5 +67,13 @@ export const CheckItem = ({
         {checked && <Check className="h-4 w-4 text-primary-foreground" strokeWidth={3} />}
       </div>
     </button>
+  );
+
+  if (!footer) return row;
+  return (
+    <div className={`rounded-2xl ${cardClass}`}>
+      {row}
+      <div className="pl-[76px] pr-4 pb-2 -mt-2">{footer}</div>
+    </div>
   );
 };

@@ -38,6 +38,9 @@ export interface DayState {
   squats: number;
   footing: boolean;
   bikeComplete: boolean;
+  /** Distances facultatives, en km (0 = non renseignée). */
+  footingKm: number;
+  bikeKm: number;
   supplements: SupplementsState;
   exerciseChecked: CheckedState;
   supplementChecked: CheckedState;
@@ -54,6 +57,8 @@ export const emptyDay = (): DayState => ({
   squats: 0,
   footing: false,
   bikeComplete: false,
+  footingKm: 0,
+  bikeKm: 0,
   supplements: {
     codLiverOil: false,
     pumpkinOil: false,
@@ -70,6 +75,23 @@ export const emptyDay = (): DayState => ({
 
 const num = (value: unknown): number =>
   typeof value === "number" && Number.isFinite(value) ? value : 0;
+
+export const MAX_KM = 999;
+
+/** Distance valide en km, au centième, sinon 0. */
+export const toKm = (value: unknown): number => {
+  const km = num(value);
+  return km > 0 && km <= MAX_KM ? Math.round(km * 100) / 100 : 0;
+};
+
+/** Saisie « 8,5 » ou « 8.5 » → 8.5 ; vide → 0 ; illisible → null. */
+export const parseKm = (text: string): number | null => {
+  const clean = text.trim().replace(",", ".");
+  if (!clean) return 0;
+  if (!/^\d*\.?\d*$/.test(clean) || clean === ".") return null;
+  const km = Number(clean);
+  return km <= MAX_KM ? toKm(km) : null;
+};
 
 const checkedFrom = (list: unknown, fallback: unknown): CheckedState => {
   if (Array.isArray(list)) {
@@ -107,6 +129,8 @@ const parseDay = (raw: string | null): DayState | null => {
       squats: num(data.squats),
       footing: !!data.footing,
       bikeComplete: !!data.bikeComplete,
+      footingKm: toKm(data.footingKm),
+      bikeKm: toKm(data.bikeKm),
       supplements: {
         ...base.supplements,
         ...(data.supplements && typeof data.supplements === "object" ? data.supplements : {}),
@@ -205,6 +229,8 @@ export const saveDayState = (
     squats: day.squats,
     footing: day.footing,
     bikeComplete: day.bikeComplete,
+    footingKm: day.footingKm,
+    bikeKm: day.bikeKm,
     supplements: day.supplements,
     // Libellés conservés avec la journée pour les statistiques
     customExercises: customExercises.map((e) => storedItem(e, day.exerciseChecked, day)),

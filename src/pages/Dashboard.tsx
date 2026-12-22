@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import {
@@ -35,6 +35,7 @@ import {
 import { Counter } from "@/components/Counter";
 import { TimerCard } from "@/components/TimerCard";
 import { CheckItem } from "@/components/CheckItem";
+import { DistanceField } from "@/components/DistanceField";
 import { AddItemModal } from "@/components/AddItemModal";
 import { EditItemModal } from "@/components/EditItemModal";
 import { SortableItem } from "@/components/SortableItem";
@@ -92,6 +93,9 @@ const Dashboard = () => {
   const [squats, setSquats] = useState(initial.day.squats);
   const [footing, setFooting] = useState(initial.day.footing);
   const [bikeComplete, setBikeComplete] = useState(initial.day.bikeComplete);
+  // Distances facultatives (km)
+  const [footingKm, setFootingKm] = useState(initial.day.footingKm);
+  const [bikeKm, setBikeKm] = useState(initial.day.bikeKm);
 
   // Persistent custom items (labels only)
   const [customExercises, setCustomExercises] = useState<CustomItem[]>(() =>
@@ -169,6 +173,8 @@ const Dashboard = () => {
     squats,
     footing,
     bikeComplete,
+    footingKm,
+    bikeKm,
     supplements,
     exerciseChecked,
     supplementChecked,
@@ -182,7 +188,7 @@ const Dashboard = () => {
   useEffect(() => {
     saveDayState(dayKey, day, customExercises, customSupplements);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayKey, pushups, abs, squats, footing, bikeComplete, supplements, exerciseChecked, supplementChecked, counterValues, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
+  }, [dayKey, pushups, abs, squats, footing, bikeComplete, footingKm, bikeKm, supplements, exerciseChecked, supplementChecked, counterValues, customExercises, customSupplements, activeCure, cureTasks, cureChecked]);
 
   // Save persistent custom items
   useEffect(() => {
@@ -312,6 +318,12 @@ const Dashboard = () => {
     setCureChecked((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  // Stable : le minuteur s'en sert dans un effet
+  const handleBikeComplete = useCallback((complete: boolean) => {
+    if (!complete) setBikeKm(0);
+    setBikeComplete(complete);
+  }, []);
+
   // Calculate progress (compteurs au prorata, éléments masqués exclus)
   const {
     sportPct,
@@ -430,6 +442,8 @@ const Dashboard = () => {
       setSquats(next.squats);
       setFooting(next.footing);
       setBikeComplete(next.bikeComplete);
+      setFootingKm(next.footingKm);
+      setBikeKm(next.bikeKm);
       setSupplements(next.supplements);
       setExerciseChecked(next.exerciseChecked);
       setSupplementChecked(next.supplementChecked);
@@ -625,9 +639,23 @@ const Dashboard = () => {
             <CheckItem
               label={labels.footing}
               checked={footing}
-              onToggle={() => setFooting(!footing)}
+              onToggle={() => {
+                if (footing) setFootingKm(0);
+                setFooting(!footing);
+              }}
               variant="sport"
               icon={Footprints}
+              footer={
+                <DistanceField
+                  label={labels.footing}
+                  value={footingKm}
+                  onChange={(km) => {
+                    setFootingKm(km);
+                    // Une distance saisie vaut activité faite
+                    if (km > 0) setFooting(true);
+                  }}
+                />
+              }
             />
           )}
 
@@ -637,7 +665,17 @@ const Dashboard = () => {
               label={labels.bike}
               duration={goals.bikeDuration * 60}
               isComplete={bikeComplete}
-              onComplete={setBikeComplete}
+              onComplete={handleBikeComplete}
+              footer={
+                <DistanceField
+                  label={labels.bike}
+                  value={bikeKm}
+                  onChange={(km) => {
+                    setBikeKm(km);
+                    if (km > 0) setBikeComplete(true);
+                  }}
+                />
+              }
             />
           )}
 

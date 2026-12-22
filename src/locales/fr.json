@@ -64,6 +64,13 @@
     "start": "Démarrer",
     "markDone": "Marquer {{label}} comme fait"
   },
+  "distance": {
+    "add": "Ajouter la distance",
+    "value": "{{value}} km",
+    "addFor": "Ajouter la distance : {{label}}",
+    "edit": "{{label}} : {{value}} km, modifier",
+    "input": "{{label}} : distance en km"
+  },
   "item": {
     "move": "Déplacer {{label}}",
     "edit": "Modifier {{label}}",

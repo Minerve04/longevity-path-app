@@ -8,6 +8,7 @@ import { WeeklyTrend } from "@/components/WeeklyTrend";
 import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
+import { toKm } from "@/lib/day";
 import { loadElementLabels } from "@/lib/elements";
 import { BouclierStats } from "@/components/BouclierStats";
 import { cureTaskLabel } from "@/lib/cures";
@@ -22,6 +23,8 @@ interface DayData {
   squats: number;
   footing?: boolean;
   bikeComplete?: boolean;
+  footingKm?: number;
+  bikeKm?: number;
   customExercises?: { id: string; label: string; checked: boolean }[];
   supplements?: {
     codLiverOil: boolean;
@@ -45,6 +48,8 @@ interface CureTaskStat {
 
 interface ExerciseStat {
   id: string;
+  /** Total du mois en km, si des distances ont été saisies. */
+  km?: number;
   name: string;
   emoji: string;
   daysDone: number;
@@ -119,6 +124,7 @@ const Stats = () => {
 
     // Exercise tracking
     const exerciseCounts: Record<string, number> = {};
+    const kmTotals: Record<string, number> = { footing: 0, bike: 0 };
     const customExerciseCounts: Record<string, { name: string; count: number }> = {};
 
     // Supplements tracking
@@ -155,6 +161,9 @@ const Stats = () => {
         if (dayData.bikeComplete) {
           exerciseCounts["bike"] = (exerciseCounts["bike"] || 0) + 1;
         }
+
+        kmTotals.footing += toKm(dayData.footingKm);
+        kmTotals.bike += toKm(dayData.bikeKm);
 
         // Count custom exercises
         if (dayData.customExercises) {
@@ -230,6 +239,7 @@ const Stats = () => {
       id: ex.id,
       name: labels[ex.id as keyof typeof labels] ?? ex.name,
       emoji: ex.emoji,
+      km: Math.round(kmTotals[ex.id] * 100) / 100,
       daysDone: exerciseCounts[ex.id] || 0,
       totalDays,
       percentage: Math.round(((exerciseCounts[ex.id] || 0) / totalDays) * 100),
@@ -481,6 +491,7 @@ const Stats = () => {
                       {ex.emoji} {ex.name}
                     </span>
                     <span className="shrink-0 text-muted-foreground">
+                      {ex.km ? `${t("distance.value", { value: formatNumber(ex.km) })} · ` : ""}
                       {ex.daysDone}/{ex.totalDays}
                       {ex.percentage === 100 && " ⭐"}
                     </span>

@@ -64,6 +64,13 @@
     "start": "Starten",
     "markDone": "{{label}} als erledigt markieren"
   },
+  "distance": {
+    "add": "Strecke hinzufügen",
+    "value": "{{value}} km",
+    "addFor": "Strecke hinzufügen: {{label}}",
+    "edit": "{{label}}: {{value}} km, bearbeiten",
+    "input": "{{label}}: Strecke in km"
+  },
   "item": {
     "move": "{{label}} verschieben",
     "edit": "{{label}} bearbeiten",

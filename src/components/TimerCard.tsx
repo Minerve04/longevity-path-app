@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { ReactNode, useState, useEffect, useRef } from "react";
 import { Play, Pause, RotateCcw, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
@@ -8,9 +8,11 @@ interface TimerCardProps {
   duration: number; // in seconds
   isComplete: boolean;
   onComplete: (complete: boolean) => void;
+  /** Contenu facultatif en bas de la carte (ex. distance). */
+  footer?: ReactNode;
 }
 
-export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCardProps) => {
+export const TimerCard = ({ label, duration, isComplete, onComplete, footer }: TimerCardProps) => {
   const { t } = useTranslation();
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
@@ -38,6 +40,13 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
       }
     };
   }, [isRunning, timeLeft, onComplete]);
+
+  // Terminé autrement que par le minuteur (distance saisie, appli rouverte) : il s'arrête à zéro
+  useEffect(() => {
+    if (!isComplete) return;
+    setIsRunning(false);
+    setTimeLeft(0);
+  }, [isComplete]);
 
   const toggleTimer = () => {
     setIsRunning(!isRunning);
@@ -129,6 +138,8 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
           <Check className="h-4 w-4" />
         </Button>
       </div>
+
+      {footer && <div className="mt-2 -mb-2">{footer}</div>}
     </div>
   );
 };

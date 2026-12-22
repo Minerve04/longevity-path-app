@@ -64,6 +64,13 @@
     "start": "Start",
     "markDone": "Mark {{label}} as done"
   },
+  "distance": {
+    "add": "Add distance",
+    "value": "{{value}} km",
+    "addFor": "Add distance: {{label}}",
+    "edit": "{{label}}: {{value}} km, edit",
+    "input": "{{label}}: distance in km"
+  },
   "item": {
     "move": "Move {{label}}",
     "edit": "Edit {{label}}",
