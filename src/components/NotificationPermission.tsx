@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Bell, BellOff, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 import {
   isNotificationSupported,
   getNotificationPermission,
@@ -9,6 +10,7 @@ import {
 } from "@/lib/notifications";
 
 const NotificationPermission = () => {
+  const { t } = useTranslation();
   const [permission, setPermission] = useState<string>("default");
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -39,8 +41,8 @@ const NotificationPermission = () => {
     setPermission(result);
 
     if (result === "granted") {
-      showNotification("Notifications activées", {
-        body: "Vous recevrez désormais vos rappels Ulysse",
+      showNotification(t("notif.enabledTitle"), {
+        body: t("notif.enabledText"),
       });
     }
 
@@ -64,16 +66,16 @@ const NotificationPermission = () => {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-foreground">
-              Activer les notifications
+              {t("notif.title")}
             </p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Recevez des rappels pour vos habitudes et exercices quotidiens
+              {t("notif.text")}
             </p>
           </div>
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Fermer"
+            aria-label={t("common.close")}
             onClick={handleDismiss}
             className="h-8 w-8 text-muted-foreground hover:text-foreground flex-shrink-0"
           >
@@ -86,7 +88,7 @@ const NotificationPermission = () => {
             size="sm"
             onClick={handleDismiss}
             >
-            Plus tard
+            {t("notif.later")}
           </Button>
           <Button
             size="sm"
@@ -94,7 +96,7 @@ const NotificationPermission = () => {
             className="gap-1.5"
           >
             <Bell className="h-3.5 w-3.5" />
-            Autoriser
+            {t("notif.allow")}
           </Button>
         </div>
       </div>

@@ -1,7 +1,10 @@
 import { CalendarDays } from "lucide-react";
 import { getMonthDays, HistoryEntry, toDateKey } from "@/lib/history";
+import { formatDate, weekdayInitial } from "@/lib/locale";
+import { useTranslation } from "react-i18next";
 
-const WEEKDAYS = ["L", "M", "M", "J", "V", "S", "D"];
+// Semaine du lundi au dimanche (0 = dimanche)
+const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 const levelClass = (entry: HistoryEntry) => {
   if (entry.progress >= 100) return "bg-primary text-primary-foreground";
@@ -18,6 +21,7 @@ interface MonthHeatmapProps {
 }
 
 export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
+  const { t } = useTranslation();
   const today = new Date();
   const currentYear = today.getFullYear();
   const currentMonth = today.getMonth();
@@ -30,10 +34,7 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
   const firstDay = new Date(year, month, 1).getDay();
   const offset = (firstDay + 6) % 7;
 
-  const monthLabel = new Date(year, month, 1).toLocaleDateString("fr-FR", {
-    month: "long",
-    year: "numeric",
-  });
+  const monthLabel = formatDate(new Date(year, month, 1), { month: "long", year: "numeric" });
 
   const hasData = days.some((entry) => entry.progress > 0 || entry.validated);
 
@@ -43,14 +44,14 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
         <span className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center">
           <CalendarDays className="h-4 w-4 text-primary" strokeWidth={1.8} />
         </span>
-        <h3 className="text-[22px] leading-tight text-foreground capitalize">{monthLabel}</h3>
+        <h3 className="text-[22px] leading-tight text-foreground">{monthLabel}</h3>
       </div>
 
 
       <div className="grid grid-cols-7 gap-1.5 mb-1.5">
-        {WEEKDAYS.map((d, i) => (
-          <div key={i} className="text-center text-[10px] font-medium text-muted-foreground">
-            {d}
+        {WEEK_ORDER.map((day) => (
+          <div key={day} className="text-center text-[10px] font-medium text-muted-foreground">
+            {weekdayInitial(day)}
           </div>
         ))}
       </div>
@@ -90,7 +91,7 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
       </div>
 
       {!hasData && (
-        <p className="mt-3 text-center text-xs text-muted-foreground">Aucune donnée ce mois-ci</p>
+        <p className="mt-3 text-center text-xs text-muted-foreground">{t("stats.heatmapNoData")}</p>
       )}
     </div>
   );

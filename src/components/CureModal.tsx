@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Cure, getDefaultCures, loadCustomCures, saveCustomCures } from "@/lib/cures";
 import { AddCureModal } from "./AddCureModal";
+import { useTranslation } from "react-i18next";
 
 const getIconComponent = (icon: Cure["icon"]) => {
   switch (icon) {
@@ -38,6 +39,7 @@ interface CureModalProps {
 }
 
 export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalProps) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [addModalOpen, setAddModalOpen] = useState(false);
   const [editingCure, setEditingCure] = useState<Cure | null>(null);
@@ -94,7 +96,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
             className="w-full h-12 text-[15px]"
           >
             <Sparkles className="h-4 w-4 mr-2" />
-            {activeCure ? `${activeCureData?.name} Active` : "Activer une Cure"}
+            {activeCure ? t("cure.active", { name: activeCureData?.name ?? "" }) : t("cure.activate")}
           </Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-md max-h-[80vh] overflow-y-auto">
@@ -102,7 +104,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
             <DialogTitle className="text-foreground flex items-center justify-between pr-6">
               <span className="flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-primary" strokeWidth={1.8} />
-                Programmes de Cure
+                {t("cure.programs")}
               </span>
               <Button
                 variant="outline"
@@ -110,7 +112,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                 onClick={() => setAddModalOpen(true)}
                 >
                 <Plus className="h-4 w-4 mr-1" />
-                Nouvelle
+                {t("cure.new")}
               </Button>
             </DialogTitle>
           </DialogHeader>
@@ -143,12 +145,12 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                         <h3 className="text-xl leading-tight text-foreground">{cure.name}</h3>
                         {cure.isCustom && (
                           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-secondary text-primary">
-                            Perso
+                            {t("cure.custom")}
                           </span>
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground mb-2">
-                        {cure.description} • {cure.duration} jours
+                        {t("cure.meta", { description: cure.description, count: cure.duration })}
                       </p>
                       <div className="space-y-1">
                         {cure.tasks.map((task, i) => (
@@ -169,7 +171,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                         onClick={onDeactivate}
                       >
                         <X className="h-4 w-4 mr-2" />
-                        Désactiver
+                        {t("cure.deactivate")}
                       </Button>
                     ) : (
                       <>
@@ -180,13 +182,14 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                           disabled={!!activeCure}
                         >
                           <Check className="h-4 w-4 mr-2" />
-                          Activer
+                          {t("cure.activateBtn")}
                         </Button>
                         {cure.isCustom && (
                           <>
                             <Button
                               variant="outline"
                               size="sm"
+                              aria-label={t("cure.editAria", { name: cure.name })}
                               onClick={() => handleOpenEdit(cure)}
                               >
                               <Pencil className="h-4 w-4" />
@@ -194,6 +197,7 @@ export const CureModal = ({ activeCure, onActivate, onDeactivate }: CureModalPro
                             <Button
                               variant="outline"
                               size="sm"
+                              aria-label={t("cure.deleteAria", { name: cure.name })}
                               onClick={() => handleDeleteCure(cure.id)}
                               className="border-destructive/50 text-destructive hover:bg-destructive/10"
                             >

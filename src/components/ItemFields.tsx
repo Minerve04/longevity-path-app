@@ -1,5 +1,6 @@
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslation } from "react-i18next";
 
 export const MAX_ITEM_GOAL = 100000;
 
@@ -31,17 +32,18 @@ export const ItemFields = ({
   goal,
   onGoalChange,
 }: ItemFieldsProps) => {
+  const { t } = useTranslation();
   const goalInvalid = counter && goal.trim() !== "" && parseItemGoal(goal) === null;
   const modes: { value: boolean; text: string }[] = [
-    { value: false, text: "Case à cocher" },
-    { value: true, text: "Compteur" },
+    { value: false, text: t("item.checkbox") },
+    { value: true, text: t("item.counter") },
   ];
 
   return (
     <div className="space-y-4">
       <div className="space-y-2">
         <Label htmlFor={`${idPrefix}-label`} className="text-sm text-muted-foreground">
-          Nom
+          {t("common.name")}
         </Label>
         <Input
           id={`${idPrefix}-label`}
@@ -49,7 +51,7 @@ export const ItemFields = ({
           maxLength={40}
           onChange={(e) => onLabelChange(e.target.value)}
           placeholder={
-            type === "exercise" ? "Ex : Tractions, Gainage…" : "Ex : Vitamine D, Verres d'eau…"
+            type === "exercise" ? t("item.placeholderExercise") : t("item.placeholderSupplement")
           }
           autoFocus
         />
@@ -57,7 +59,7 @@ export const ItemFields = ({
 
       <div className="space-y-2">
         <span id={`${idPrefix}-mode`} className="block text-sm text-muted-foreground">
-          Suivi
+          {t("item.tracking")}
         </span>
         <div
           role="radiogroup"
@@ -71,7 +73,7 @@ export const ItemFields = ({
               role="radio"
               aria-checked={counter === mode.value}
               onClick={() => onCounterChange(mode.value)}
-              className={`h-11 rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              className={`min-h-11 px-2 rounded-full text-sm font-medium leading-tight transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 counter === mode.value
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground"
@@ -86,7 +88,7 @@ export const ItemFields = ({
       {counter && (
         <div className="space-y-2">
           <Label htmlFor={`${idPrefix}-goal`} className="text-sm text-muted-foreground">
-            Objectif par jour
+            {t("item.goalPerDay")}
           </Label>
           <Input
             id={`${idPrefix}-goal`}
@@ -97,14 +99,14 @@ export const ItemFields = ({
             step={1}
             value={goal}
             onChange={(e) => onGoalChange(e.target.value)}
-            placeholder="Ex : 50"
+            placeholder={t("item.goalPlaceholder")}
             aria-invalid={goalInvalid}
             aria-describedby={`${idPrefix}-goal-help`}
           />
           <p id={`${idPrefix}-goal-help`} className="text-xs text-muted-foreground">
             {goalInvalid
-              ? "Indique un nombre entier entre 1 et 100 000."
-              : "Il compte dans ta journée au prorata de l'objectif."}
+              ? t("item.goalInvalid")
+              : t("item.goalHelp")}
           </p>
         </div>
       )}

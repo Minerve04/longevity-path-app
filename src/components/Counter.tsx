@@ -2,6 +2,8 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import { Plus, Minus, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { haptic } from "@/lib/haptics";
+import { formatNumber } from "@/lib/locale";
+import { useTranslation } from "react-i18next";
 
 interface CounterProps {
   label: string;
@@ -23,6 +25,7 @@ export const Counter = ({
   decrement = 10,
   actions,
 }: CounterProps) => {
+  const { t } = useTranslation();
   const [isAnimating, setIsAnimating] = useState(false);
   const [popping, setPopping] = useState(false);
   const progress = Math.min((value / goal) * 100, 100);
@@ -68,7 +71,7 @@ export const Counter = ({
           <Button
             variant="ghost"
             size="icon"
-            aria-label={`Remettre ${label} à zéro`}
+            aria-label={t("counter.reset", { label })}
             className="h-8 w-8 text-muted-foreground hover:text-foreground"
             onClick={handleReset}
           >
@@ -88,9 +91,9 @@ export const Counter = ({
         </div>
         <div className={`text-right min-w-[80px] transition-transform ${isAnimating ? "animate-counter" : ""}`}>
           <span className="font-display text-[34px] leading-none font-medium text-foreground">
-            {value}
+            {formatNumber(value)}
           </span>
-          <span className="text-sm text-muted-foreground">/{goal}</span>
+          <span className="text-sm text-muted-foreground">/{formatNumber(goal)}</span>
         </div>
       </div>
 

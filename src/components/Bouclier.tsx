@@ -44,27 +44,7 @@ const STEP_NUMBER: Record<BouclierStep, number> = {
   check: 4,
 };
 
-const STEP_TITLE: Record<BouclierStep, string> = {
-  stop: "Stop",
-  trigger: "Qu'est-ce qui se passe ?",
-  hunger: "Si tu as vraiment faim, mange",
-  mission: "Tiens 10 minutes",
-  timer: "Tiens 10 minutes",
-  check: "Alors ?",
-};
-
-const DONE_COPY: Record<CravingOutcome, { title: string; text: string }> = {
-  passed: { title: "C'est passé", text: "Bravo, tu as laissé passer la vague. C'est noté dans ton Bouclier." },
-  snack: { title: "Bonne idée", text: "Écouter ta faim, c'est prendre soin de toi. Bon appétit !" },
-  ate: { title: "Pas de souci", text: "Savoure-le, et on continue." },
-};
-
-const SNACK_IDEAS = [
-  "Un fruit",
-  "Un yaourt nature",
-  "Une poignée d'oléagineux",
-  "Une tartine de pain complet",
-];
+const SNACK_KEYS = ["fruit", "yogurt", "nuts", "bread"] as const;
 
 const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
@@ -86,8 +66,8 @@ const choiceClass =
   "transition-transform active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100 " +
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 
-const primaryBtn = "w-full h-[54px] text-base font-medium";
-const quietBtn = "w-full h-12 text-base font-medium";
+const primaryBtn = "w-full min-h-[54px] h-auto py-3 text-base font-medium whitespace-normal leading-tight";
+const quietBtn = "w-full min-h-12 h-auto py-2.5 text-base font-medium whitespace-normal leading-tight";
 
 export const Bouclier = () => {
   const { t } = useTranslation();
@@ -229,7 +209,11 @@ export const Bouclier = () => {
   const remaining = session ? remainingMs(session.endsAt, now) : 0;
   const mission = MISSIONS.find((m) => m.id === session?.mission);
   const onDark = step === "stop";
-  const title = done ? DONE_COPY[done].title : step ? STEP_TITLE[step] : "Bouclier";
+  const title = done
+    ? t(`bouclier.done.${done}.title`)
+    : step
+      ? t(`bouclier.steps.${step}`)
+      : t("bouclier.name");
 
   return (
     <>
@@ -246,10 +230,10 @@ export const Bouclier = () => {
         </span>
         <span className="flex-1 text-left">
           <span className="block font-display text-[27px] font-medium leading-tight">
-            J'ai une envie
+            {t("bouclier.cta")}
           </span>
           <span className="block mt-0.5 text-[13px] text-primary-foreground/75">
-            Résiste aux sirènes : ouvre ton Bouclier
+            {t("bouclier.ctaSub")}
           </span>
         </span>
         <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
@@ -281,15 +265,15 @@ export const Bouclier = () => {
                   className={`h-4 w-4 ${onDark ? "text-gold-light" : "text-primary"}`}
                   aria-hidden="true"
                 />
-                <span>Bouclier</span>
+                <span>{t("bouclier.name")}</span>
                 {step && (
-                  <span aria-label={`Étape ${STEP_NUMBER[step]} sur 4`}>
+                  <span aria-label={t("bouclier.stepAria", { n: STEP_NUMBER[step] })}>
                     · {STEP_NUMBER[step]}/4
                   </span>
                 )}
               </div>
               <DialogPrimitive.Close
-                aria-label="Quitter le Bouclier"
+                aria-label={t("bouclier.quit")}
                 className={`h-11 w-11 rounded-full flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                   onDark
                     ? "bg-primary-foreground/[0.12] text-primary-foreground focus-visible:ring-primary-foreground focus-visible:ring-offset-primary"
@@ -319,7 +303,7 @@ export const Bouclier = () => {
 
                 {step === "stop" && (
                   <>
-                    <p className="font-display text-[clamp(2.5rem,12vw,3.25rem)] leading-[1.05] font-normal text-primary-foreground text-center">
+                    <p className="font-display text-[clamp(2.5rem,12vw,3.25rem)] leading-[1.05] font-normal text-primary-foreground text-center break-words">
                       {phrase}
                     </p>
                     <div
@@ -332,7 +316,7 @@ export const Bouclier = () => {
                       className={`${primaryBtn} bg-primary-foreground text-primary hover:bg-primary-foreground/90 focus-visible:ring-primary-foreground focus-visible:ring-offset-primary`}
                       onClick={() => session && update({ ...session, step: "trigger" })}
                     >
-                      Continuer
+                      {t("bouclier.continue")}
                     </Button>
                   </>
                 )}
@@ -360,26 +344,26 @@ export const Bouclier = () => {
                 {step === "hunger" && (
                   <>
                     <p className="text-center text-base text-muted-foreground">
-                      La faim n'est pas une envie à combattre. Quelques idées simples :
+                      {t("bouclier.hungerIntro")}
                     </p>
                     <ul className="rounded-2xl bg-secondary p-5 space-y-2 text-base font-medium text-foreground">
-                      {SNACK_IDEAS.map((idea) => (
+                      {SNACK_KEYS.map((idea) => (
                         <li key={idea} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                          {idea}
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                          {t(`bouclier.snacks.${idea}`)}
                         </li>
                       ))}
                     </ul>
                     <div className="space-y-3">
                       <Button className={primaryBtn} onClick={() => finish("snack")}>
-                        Je prends un en-cas
+                        {t("bouclier.snackYes")}
                       </Button>
                       <Button
                         variant="outline"
                         className={quietBtn}
                         onClick={() => session && update({ ...session, step: "mission" })}
                       >
-                        C'est plutôt une envie
+                        {t("bouclier.snackNo")}
                       </Button>
                     </div>
                   </>
@@ -388,7 +372,7 @@ export const Bouclier = () => {
                 {step === "mission" && (
                   <>
                     <p className="text-center text-base text-muted-foreground">
-                      Choisis une mission pour occuper ces 10 minutes.
+                      {t("bouclier.missionIntro")}
                     </p>
                     {plan && <PlanCard plan={plan} />}
                     <div className="space-y-3">
@@ -407,11 +391,11 @@ export const Bouclier = () => {
                               <Icon className="h-5 w-5 text-primary" strokeWidth={1.8} aria-hidden="true" />
                             </span>
                             <span className="flex-1">
-                              <span className="flex items-center gap-2 text-base font-medium text-foreground">
+                              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-medium text-foreground">
                                 {t(`bouclier.missions.${item.id}.label`)}
                                 {item.recommended && (
                                   <span className="rounded-full bg-primary text-primary-foreground text-[11px] font-medium px-2.5 py-0.5">
-                                    Recommandé
+                                    {t("bouclier.recommended")}
                                   </span>
                                 )}
                               </span>
@@ -431,7 +415,7 @@ export const Bouclier = () => {
                     <div
                       className="relative mx-auto h-56 w-56"
                       role="timer"
-                      aria-label={`Temps restant : ${formatTime(remaining)}`}
+                      aria-label={t("bouclier.timeLeft", { time: formatTime(remaining) })}
                     >
                       <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90" aria-hidden="true">
                         <circle
@@ -473,7 +457,7 @@ export const Bouclier = () => {
                     )}
                     {plan && <PlanCard plan={plan} />}
                     <Button variant="outline" className={quietBtn} onClick={() => finish("passed")}>
-                      C'est déjà passé
+                      {t("bouclier.alreadyPassed")}
                     </Button>
                   </>
                 )}
@@ -481,11 +465,11 @@ export const Bouclier = () => {
                 {step === "check" && (
                   <>
                     <p className="text-center text-base text-muted-foreground">
-                      Les 10 minutes sont écoulées. Où en est ton envie ?
+                      {t("bouclier.checkIntro")}
                     </p>
                     <div className="space-y-3">
                       <Button className={primaryBtn} onClick={() => finish("passed")}>
-                        C'est passé
+                        {t("bouclier.passed")}
                       </Button>
                       <Button
                         variant="outline"
@@ -494,10 +478,10 @@ export const Bouclier = () => {
                           session && startTimer({ extensions: session.extensions + 1 })
                         }
                       >
-                        Encore 10 min
+                        {t("bouclier.more")}
                       </Button>
                       <Button variant="outline" className={quietBtn} onClick={() => finish("ate")}>
-                        J'en mange, et c'est OK
+                        {t("bouclier.ate")}
                       </Button>
                     </div>
                   </>
@@ -506,10 +490,10 @@ export const Bouclier = () => {
                 {done && (
                   <>
                     <p className="text-center font-display text-2xl leading-snug text-foreground">
-                      {DONE_COPY[done].text}
+                      {t(`bouclier.done.${done}.text`)}
                     </p>
                     <Button className={primaryBtn} onClick={close}>
-                      Terminer
+                      {t("bouclier.finish")}
                     </Button>
                   </>
                 )}
@@ -522,9 +506,14 @@ export const Bouclier = () => {
   );
 };
 
-const PlanCard = ({ plan }: { plan: string }) => (
-  <div className="rounded-2xl bg-gold-soft p-5">
-    <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold-text">Mon plan</p>
-    <p className="mt-1.5 font-display text-[22px] leading-snug text-foreground">{plan}</p>
-  </div>
-);
+const PlanCard = ({ plan }: { plan: string }) => {
+  const { t } = useTranslation();
+  return (
+    <div className="rounded-2xl bg-gold-soft p-5">
+      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-gold-text">
+        {t("bouclier.myPlan")}
+      </p>
+      <p className="mt-1.5 font-display text-[22px] leading-snug text-foreground break-words">{plan}</p>
+    </div>
+  );
+};

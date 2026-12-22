@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ListChecks, Pencil } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
@@ -24,9 +25,9 @@ import {
   setElementLabel,
 } from "@/lib/elements";
 
-const GROUPS: { id: "sport" | "supplement"; title: string }[] = [
-  { id: "sport", title: "Sport" },
-  { id: "supplement", title: "Compléments" },
+const GROUPS: { id: "sport" | "supplement"; titleKey: string }[] = [
+  { id: "sport", titleKey: "elementsSettings.sport" },
+  { id: "supplement", titleKey: "elementsSettings.supplements" },
 ];
 
 interface ElementsSettingsProps {
@@ -40,6 +41,12 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
   const [labels, setLabels] = useState<ElementLabels>(loadElementLabels);
   const [editing, setEditing] = useState<DefaultElement | null>(null);
   const [draft, setDraft] = useState("");
+  const { t, i18n } = useTranslation();
+
+  // Les noms d'origine suivent la langue active
+  useEffect(() => {
+    setLabels(loadElementLabels());
+  }, [i18n.language]);
 
   const openEditor = (element: DefaultElement) => {
     setDraft(labels[element.id]);
@@ -65,11 +72,10 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
         </div>
         <div>
           <h2 id="elements-settings-title" className="text-[22px] leading-tight text-foreground">
-            Mes éléments
+            {t("elementsSettings.title")}
           </h2>
           <p className="text-xs text-muted-foreground">
-            Renomme-les ou masque-les. Un élément masqué ne compte plus dans ta journée. Ton
-            historique est conservé.
+            {t("elementsSettings.help")}
           </p>
         </div>
       </div>
@@ -77,7 +83,7 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
       {GROUPS.map((group) => (
         <div key={group.id} className="space-y-1">
           <h3 className="font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            {group.title}
+            {t(group.titleKey)}
           </h3>
           <ul className="divide-y divide-border">
             {DEFAULT_ELEMENTS.filter((e) => e.group === group.id).map((element) => {
@@ -96,7 +102,7 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
                   <Button
                     variant="ghost"
                     size="icon"
-                    aria-label={`Renommer ${label}`}
+                    aria-label={t("elementsSettings.rename", { label })}
                     className="h-11 w-11 flex-shrink-0 text-muted-foreground hover:text-foreground"
                     onClick={() => openEditor(element)}
                   >
@@ -117,9 +123,9 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
       <Dialog open={!!editing} onOpenChange={(open) => !open && setEditing(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
-            <DialogTitle className="text-foreground">Renommer l'élément</DialogTitle>
+            <DialogTitle className="text-foreground">{t("elementsSettings.renameTitle")}</DialogTitle>
             <DialogDescription>
-              Seul le nom change : ton historique et tes statistiques restent les mêmes.
+              {t("elementsSettings.renameHelp")}
             </DialogDescription>
           </DialogHeader>
           {editing && (
@@ -132,7 +138,7 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
             >
               <div className="space-y-2">
                 <Label htmlFor="element-rename" className="text-sm text-muted-foreground">
-                  Nom
+                  {t("common.name")}
                 </Label>
                 <Input
                   id="element-rename"
@@ -145,9 +151,9 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
                   <button
                     type="button"
                     onClick={() => saveLabel("")}
-                    className="min-h-11 text-sm font-medium text-foreground underline underline-offset-4"
+                    className="min-h-11 text-left text-sm font-medium text-foreground underline underline-offset-4"
                   >
-                    Revenir à « {defaultElementLabel(editing.id)} »
+                    {t("elementsSettings.backTo", { label: defaultElementLabel(editing.id) })}
                   </button>
                 )}
               </div>
@@ -158,10 +164,10 @@ export const ElementsSettings = ({ onLabelsChange }: ElementsSettingsProps) => {
                   className="flex-1"
                   onClick={() => setEditing(null)}
                 >
-                  Annuler
+                  {t("common.cancel")}
                 </Button>
                 <Button type="submit" className="flex-1" disabled={!draft.trim()}>
-                  Enregistrer
+                  {t("common.save")}
                 </Button>
               </div>
             </form>

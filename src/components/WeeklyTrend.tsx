@@ -1,9 +1,10 @@
 import { TrendingUp } from "lucide-react";
 import { getLastDays } from "@/lib/history";
-
-const DAY_LABELS = ["D", "L", "M", "M", "J", "V", "S"];
+import { weekdayInitial } from "@/lib/locale";
+import { useTranslation } from "react-i18next";
 
 export const WeeklyTrend = () => {
+  const { t } = useTranslation();
   const days = getLastDays(7);
   const average = Math.round(days.reduce((acc, d) => acc + d.progress, 0) / (days.length || 1));
 
@@ -14,10 +15,10 @@ export const WeeklyTrend = () => {
           <span className="h-9 w-9 rounded-full bg-secondary flex items-center justify-center">
             <TrendingUp className="h-4 w-4 text-primary" strokeWidth={1.8} />
           </span>
-          <h3 className="text-[22px] leading-tight text-foreground">7 derniers jours</h3>
+          <h3 className="text-[22px] leading-tight text-foreground">{t("stats.weekTitle")}</h3>
         </div>
-        <span className="text-xs font-medium text-gold-text">
-          moy. {average}%
+        <span className="shrink-0 text-xs font-medium text-gold-text">
+          {t("stats.weekAvg", { value: average })}
         </span>
       </div>
 
@@ -36,7 +37,7 @@ export const WeeklyTrend = () => {
                 </div>
               </div>
               <span className="text-[10px] font-medium text-muted-foreground">
-                {DAY_LABELS[date.getDay()]}
+                {weekdayInitial(date.getDay())}
               </span>
             </div>
           );

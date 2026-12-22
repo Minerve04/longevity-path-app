@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { X, Download, Share } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -17,6 +18,7 @@ const isInStandaloneMode = () => {
 };
 
 const PWAInstallPrompt = () => {
+  const { t } = useTranslation();
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
@@ -84,19 +86,16 @@ const PWAInstallPrompt = () => {
           className="w-10 h-10 rounded-full flex-shrink-0"
         />
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground">Installer Ulysse</p>
+          <p className="text-sm font-medium text-foreground">{t("pwa.title")}</p>
           <p className="text-xs text-muted-foreground">
-            {showIOSInstructions 
-              ? "Appuyez sur Partager puis 'Sur l'écran d'accueil'"
-              : "Accédez à l'app depuis votre écran d'accueil"
-            }
+            {showIOSInstructions ? t("pwa.ios") : t("pwa.other")}
           </p>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           <Button
             variant="ghost"
             size="icon"
-            aria-label="Fermer la proposition d'installation"
+            aria-label={t("pwa.close")}
             onClick={handleDismiss}
             className="h-8 w-8 text-muted-foreground hover:text-foreground"
           >
@@ -113,7 +112,7 @@ const PWAInstallPrompt = () => {
               className="h-8 gap-1"
             >
               <Download className="h-3.5 w-3.5" />
-              Installer
+              {t("pwa.install")}
             </Button>
           )}
         </div>

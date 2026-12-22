@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslation } from "react-i18next";
 
 export interface Reminder {
   id: string;
@@ -30,6 +31,7 @@ export const ReminderModal = ({
   reminder,
   onSave,
 }: ReminderModalProps) => {
+  const { t } = useTranslation();
   const [title, setTitle] = useState("");
   const [time, setTime] = useState("08:00");
 
@@ -59,24 +61,24 @@ export const ReminderModal = ({
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-foreground">
-            {reminder ? "Modifier le rappel" : "Nouveau rappel"}
+            {reminder ? t("reminders.editTitle") : t("reminders.newTitle")}
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="title" className="text-sm text-muted-foreground">
-              Titre du rappel
+              {t("reminders.fieldTitle")}
             </Label>
             <Input
               id="title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="Ex: Prendre vitamines"
+              placeholder={t("reminders.placeholder")}
               />
           </div>
           <div className="space-y-2">
             <Label htmlFor="time" className="text-sm text-muted-foreground">
-              Heure
+              {t("reminders.time")}
             </Label>
             <Input
               id="time"
@@ -91,13 +93,13 @@ export const ReminderModal = ({
             variant="outline"
             onClick={() => onOpenChange(false)}
             >
-            Annuler
+            {t("common.cancel")}
           </Button>
           <Button
             onClick={handleSave}
             disabled={!title.trim()}
           >
-            Enregistrer
+            {t("common.save")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import { Goals, loadGoals, saveGoals, DEFAULT_GOALS } from "@/lib/goals";
 import { loadElementLabels } from "@/lib/elements";
+import { useTranslation } from "react-i18next";
 
 interface GoalsEditorProps {
   open: boolean;
@@ -18,6 +19,7 @@ interface GoalsEditorProps {
 }
 
 export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) => {
+  const { t } = useTranslation();
   const [goals, setGoals] = useState<Goals>(DEFAULT_GOALS);
 
   const [labels, setLabels] = useState(loadElementLabels);
@@ -52,19 +54,19 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
         <DialogHeader>
           <DialogTitle className="text-foreground flex items-center gap-2">
             <Target className="h-5 w-5 text-primary" strokeWidth={1.8} />
-            Personnaliser les objectifs
+            {t("goals.title")}
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-6 py-4">
           {/* Pushups Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif {labels.pushups}</label>
+            <label className="text-sm text-muted-foreground">{t("goals.goalFor", { label: labels.pushups })}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Diminuer les pompes"
+                aria-label={t("goals.decrease", { label: labels.pushups })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("pushups", -10)}
               >
@@ -77,12 +79,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   onChange={(e) => setGoal("pushups", parseInt(e.target.value) || 10)}
                   className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
-                <span className="text-xs text-muted-foreground">répétitions</span>
+                <span className="text-xs text-muted-foreground">{t("goals.reps")}</span>
               </div>
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Augmenter les pompes"
+                aria-label={t("goals.increase", { label: labels.pushups })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("pushups", 10)}
               >
@@ -93,12 +95,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Abs Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif {labels.abs}</label>
+            <label className="text-sm text-muted-foreground">{t("goals.goalFor", { label: labels.abs })}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Diminuer les abdos"
+                aria-label={t("goals.decrease", { label: labels.abs })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("abs", -10)}
               >
@@ -111,12 +113,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   onChange={(e) => setGoal("abs", parseInt(e.target.value) || 10)}
                   className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
-                <span className="text-xs text-muted-foreground">répétitions</span>
+                <span className="text-xs text-muted-foreground">{t("goals.reps")}</span>
               </div>
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Augmenter les abdos"
+                aria-label={t("goals.increase", { label: labels.abs })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("abs", 10)}
               >
@@ -127,12 +129,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Squats Goal */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Objectif {labels.squats}</label>
+            <label className="text-sm text-muted-foreground">{t("goals.goalFor", { label: labels.squats })}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Diminuer les squats"
+                aria-label={t("goals.decrease", { label: labels.squats })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("squats", -10)}
               >
@@ -145,12 +147,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   onChange={(e) => setGoal("squats", parseInt(e.target.value) || 10)}
                   className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
-                <span className="text-xs text-muted-foreground">répétitions</span>
+                <span className="text-xs text-muted-foreground">{t("goals.reps")}</span>
               </div>
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Augmenter les squats"
+                aria-label={t("goals.increase", { label: labels.squats })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("squats", 10)}
               >
@@ -161,12 +163,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
 
           {/* Bike Duration */}
           <div className="space-y-2">
-            <label className="text-sm text-muted-foreground">Durée {labels.bike}</label>
+            <label className="text-sm text-muted-foreground">{t("goals.durationFor", { label: labels.bike })}</label>
             <div className="flex items-center gap-3">
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Diminuer la durée du vélo"
+                aria-label={t("goals.decrease", { label: labels.bike })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("bikeDuration", -5)}
               >
@@ -179,12 +181,12 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
                   onChange={(e) => setGoal("bikeDuration", parseInt(e.target.value) || 5)}
                   className="w-full text-center font-display text-4xl leading-none font-medium bg-transparent border-none outline-none text-foreground"
                 />
-                <span className="text-xs text-muted-foreground">minutes</span>
+                <span className="text-xs text-muted-foreground">{t("goals.minutes")}</span>
               </div>
               <Button
                 variant="outline"
                 size="icon"
-                aria-label="Augmenter la durée du vélo"
+                aria-label={t("goals.increase", { label: labels.bike })}
                 className="h-10 w-10"
                 onClick={() => updateGoal("bikeDuration", 5)}
               >
@@ -199,10 +201,10 @@ export const GoalsEditor = ({ open, onOpenChange, onSave }: GoalsEditorProps) =>
             variant="outline"
             onClick={() => onOpenChange(false)}
             >
-            Annuler
+            {t("common.cancel")}
           </Button>
           <Button onClick={handleSave}>
-            Enregistrer
+            {t("common.save")}
           </Button>
         </DialogFooter>
       </DialogContent>

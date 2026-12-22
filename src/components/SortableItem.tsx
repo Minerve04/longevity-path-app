@@ -4,6 +4,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Pencil, Trash2, LucideIcon } from "lucide-react";
 import { CheckItem, CheckVariant } from "@/components/CheckItem";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface SortableItemProps {
   id: string;
@@ -29,6 +30,7 @@ export const SortableItem = ({
   icon,
   children,
 }: SortableItemProps) => {
+  const { t } = useTranslation();
   const {
     attributes,
     listeners,
@@ -53,7 +55,7 @@ export const SortableItem = ({
       <button
         {...attributes}
         {...listeners}
-        aria-label={`Déplacer ${label}`}
+        aria-label={t("item.move", { label })}
         className="h-8 w-8 flex items-center justify-center text-muted-foreground hover:text-foreground cursor-grab active:cursor-grabbing touch-none"
       >
         <GripVertical className="h-4 w-4" />
@@ -74,7 +76,7 @@ export const SortableItem = ({
       <Button
         variant="ghost"
         size="icon"
-        aria-label={`Modifier ${label}`}
+        aria-label={t("item.edit", { label })}
         className="h-8 w-8 text-muted-foreground hover:text-foreground flex-shrink-0"
         onClick={onEdit}
       >
@@ -83,7 +85,7 @@ export const SortableItem = ({
       <Button
         variant="ghost"
         size="icon"
-        aria-label={`Supprimer ${label}`}
+        aria-label={t("item.remove", { label })}
         className="h-8 w-8 text-muted-foreground hover:text-destructive flex-shrink-0"
         onClick={onRemove}
       >

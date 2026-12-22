@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 import {
   Dumbbell,
   Sparkles,
@@ -49,6 +50,8 @@ import { StreakBadge } from "@/components/StreakBadge";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { haptic } from "@/lib/haptics";
 import { Bouclier } from "@/components/Bouclier";
+import { formatDate } from "@/lib/locale";
+import { cureTaskLabel } from "@/lib/cures";
 
 interface CustomItem {
   id: string;
@@ -75,6 +78,7 @@ const readCustomItems = (key: string): CustomItem[] => {
 };
 
 const Dashboard = () => {
+  const { t } = useTranslation();
   // Journée affichée (date locale) et son état enregistré
   const [initial] = useState(() => {
     const now = new Date();
@@ -347,11 +351,11 @@ const Dashboard = () => {
     const newStreak = getCurrentStreak();
     setStreak(newStreak);
     celebrate("big");
-    toast.success("Bravo ! Journée validée", {
+    toast.success(t("dashboard.toast.validatedTitle"), {
       description:
         newStreak > 1
-          ? `Série de ${newStreak} jours consécutifs. Continue comme ça !`
-          : "Ton énergie grimpe, reviens demain pour lancer ta série.",
+          ? t("dashboard.toast.streak", { count: newStreak })
+          : t("dashboard.toast.firstDay"),
     });
   };
 
@@ -373,15 +377,27 @@ const Dashboard = () => {
 
   useEffect(() => {
     const sections: { key: string; pct: number; label: string; message: string }[] = [
-      { key: "sport", pct: sportPct, label: "Sport à 100 % !", message: "Ton corps te dit merci 💪" },
+      {
+        key: "sport",
+        pct: sportPct,
+        label: t("dashboard.toast.sportTitle"),
+        message: t("dashboard.toast.sportText"),
+      },
       {
         key: "nutrition",
         pct: nutritionPct,
-        label: "Nutrition à 100 % !",
-        message: "Tous tes compléments sont pris 🥗",
+        label: t("dashboard.toast.nutritionTitle"),
+        message: t("dashboard.toast.nutritionText"),
       },
       ...(cureTasks.length
-        ? [{ key: "cure", pct: curePct, label: "Cure à 100 % !", message: "Constance parfaite ✨" }]
+        ? [
+            {
+              key: "cure",
+              pct: curePct,
+              label: t("dashboard.toast.cureTitle"),
+              message: t("dashboard.toast.cureText"),
+            },
+          ]
         : []),
     ];
     sections.forEach((section) => {
@@ -393,6 +409,7 @@ const Dashboard = () => {
         celebratedRef.current[section.key] = false;
       }
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sportPct, nutritionPct, curePct, cureTasks.length]);
 
   // Changement de jour (appli restée ouverte après minuit ou revenue au premier
@@ -456,7 +473,7 @@ const Dashboard = () => {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Modifier ${item.label}`}
+              aria-label={t("item.edit", { label: item.label })}
               className="h-8 w-8 text-muted-foreground hover:text-foreground"
               onClick={() => openEditModal(item, type)}
             >
@@ -465,7 +482,7 @@ const Dashboard = () => {
             <Button
               variant="ghost"
               size="icon"
-              aria-label={`Supprimer ${item.label}`}
+              aria-label={t("item.remove", { label: item.label })}
               className="h-8 w-8 text-muted-foreground hover:text-destructive"
               onClick={() => onRemove(item.id)}
             >
@@ -490,8 +507,8 @@ const Dashboard = () => {
                   Ulysse
                 </h1>
               </div>
-              <p className="mt-1.5 text-[13px] text-muted-foreground capitalize">
-                {new Date().toLocaleDateString("fr-FR", {
+              <p className="mt-1.5 text-[13px] text-muted-foreground">
+                {formatDate(new Date(), {
                   weekday: "long",
                   day: "numeric",
                   month: "long",
@@ -501,7 +518,7 @@ const Dashboard = () => {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setGoalsEditorOpen(true)}
-                aria-label="Régler mes objectifs"
+                aria-label={t("dashboard.setGoals")}
                 className="h-10 w-10 rounded-full bg-secondary flex items-center justify-center text-primary transition-transform active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Target className="h-[18px] w-[18px]" strokeWidth={1.8} />
@@ -526,7 +543,7 @@ const Dashboard = () => {
           </div>
 
           <p className="mt-2 text-xs text-muted-foreground">
-            {Math.round(doneTasks)}/{totalTasks} actions accomplies aujourd'hui
+            {t("dashboard.actionsDone", { done: Math.round(doneTasks), total: totalTasks })}
           </p>
         </div>
       </header>
@@ -546,13 +563,13 @@ const Dashboard = () => {
         {cureTasks.length > 0 && (
           <section className="space-y-3 animate-slide-up">
             <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
-              Tâches Cure
+              {t("dashboard.sections.cure")}
             </h2>
             <div className="space-y-3">
               {cureTasks.map((task) => (
                 <CheckItem
                   key={task.id}
-                  label={task.label}
+                  label={cureTaskLabel(activeCure, task)}
                   checked={cureChecked[task.id] || false}
                   onToggle={() => toggleCureTask(task.id)}
                   variant="cure"
@@ -567,7 +584,7 @@ const Dashboard = () => {
         <section className="space-y-3">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
-              Sport
+              {t("dashboard.sections.sport")}
             </h2>
             {sportTotal > 0 && (
               <span className="text-xs font-medium text-gold-text">{sportPct}%</span>
@@ -664,7 +681,7 @@ const Dashboard = () => {
         <section className="space-y-3">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="font-display text-[28px] leading-tight font-medium text-foreground">
-              Nutrition & Suppléments
+              {t("dashboard.sections.nutrition")}
             </h2>
             {nutritionTotal > 0 && (
               <span className="text-xs font-medium text-gold-text">{nutritionPct}%</span>
@@ -760,12 +777,12 @@ const Dashboard = () => {
             {dayValidated ? (
               <>
                 <PartyPopper className="h-5 w-5" />
-                Journée validée !
+                {t("dashboard.validated")}
               </>
             ) : (
               <>
                 <Check className="h-5 w-5" strokeWidth={2.2} />
-                Valider ma journée
+                {t("dashboard.validate")}
               </>
             )}
           </button>

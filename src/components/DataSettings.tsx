@@ -15,16 +15,19 @@ import {
 import { Backup, buildBackup, clearAppData, importBackup, parseBackup } from "@/lib/storage";
 import { deliverFile } from "@/lib/download";
 import { toDateKey } from "@/lib/history";
+import i18n, { getLanguage } from "@/i18n";
+import { useTranslation } from "react-i18next";
 
 const formatDate = (iso: string): string => {
   const date = new Date(iso);
   return Number.isNaN(date.getTime())
-    ? "date inconnue"
-    : date.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    ? i18n.t("data.unknownDate")
+    : date.toLocaleDateString(getLanguage(), { day: "numeric", month: "long", year: "numeric" });
 };
 
 /** Sauvegarde (export / import) et effacement des données de l'appli. */
 export const DataSettings = () => {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [pendingBackup, setPendingBackup] = useState<Backup | null>(null);
   const [importError, setImportError] = useState<string | null>(null);
@@ -34,8 +37,8 @@ export const DataSettings = () => {
     const backup = buildBackup();
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
     void deliverFile(blob, `ulysse-sauvegarde-${toDateKey()}.json`);
-    toast.success("Sauvegarde prête", {
-      description: `${Object.keys(backup.data).length} éléments exportés.`,
+    toast.success(t("data.exportedTitle"), {
+      description: t("data.exported", { count: Object.keys(backup.data).length }),
     });
   };
 
@@ -49,7 +52,7 @@ export const DataSettings = () => {
     try {
       text = await file.text();
     } catch {
-      setImportError("Impossible de lire ce fichier. Réessaie avec un autre fichier.");
+      setImportError(t("data.errors.read"));
       return;
     }
     const result = parseBackup(text);
@@ -66,7 +69,7 @@ export const DataSettings = () => {
       importBackup(pendingBackup);
     } catch {
       setPendingBackup(null);
-      setImportError("L'import n'a pas pu se terminer : l'espace de stockage de l'appareil est plein.");
+      setImportError(t("data.errors.full"));
       return;
     }
     window.location.reload();
@@ -89,10 +92,10 @@ export const DataSettings = () => {
           </div>
           <div>
             <h2 id="backup-settings-title" className="text-[22px] leading-tight text-foreground">
-              Sauvegarde
+              {t("data.backupTitle")}
             </h2>
             <p className="text-xs text-muted-foreground">
-              Garde une copie de tes données ou retrouve-les sur un autre appareil.
+              {t("data.backupHelp")}
             </p>
           </div>
         </div>
@@ -100,7 +103,7 @@ export const DataSettings = () => {
         <div className="flex flex-col gap-2">
           <Button variant="outline" className="h-11 justify-start font-medium" onClick={handleExport}>
             <Download className="h-4 w-4 mr-2" />
-            Exporter mes données
+            {t("data.export")}
           </Button>
           <Button
             variant="outline"
@@ -108,7 +111,7 @@ export const DataSettings = () => {
             onClick={() => fileInputRef.current?.click()}
           >
             <Upload className="h-4 w-4 mr-2" />
-            Importer une sauvegarde
+            {t("data.import")}
           </Button>
           <input
             ref={fileInputRef}
@@ -116,7 +119,7 @@ export const DataSettings = () => {
             accept="application/json,.json"
             className="sr-only"
             tabIndex={-1}
-            aria-label="Fichier de sauvegarde à importer"
+            aria-label={t("data.fileAria")}
             onChange={handleFile}
           />
         </div>
@@ -130,22 +133,22 @@ export const DataSettings = () => {
 
       <section className="bg-card border border-border rounded-2xl p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-destructive/10 flex items-center justify-center">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 shrink-0 rounded-full bg-destructive/10 flex items-center justify-center">
               <Trash2 className="h-5 w-5 text-destructive" />
             </div>
             <div>
-              <h2 className="text-[22px] leading-tight text-foreground">Effacer les données</h2>
-              <p className="text-xs text-muted-foreground">Réinitialiser l'application</p>
+              <h2 className="text-[22px] leading-tight text-foreground">{t("data.clearTitle")}</h2>
+              <p className="text-xs text-muted-foreground">{t("data.clearSub")}</p>
             </div>
           </div>
           <Button
             variant="outline"
             size="sm"
-            className="border-destructive/50 text-destructive hover:bg-destructive/10 font-medium"
+            className="shrink-0 border-destructive/50 text-destructive hover:bg-destructive/10 font-medium"
             onClick={() => setClearOpen(true)}
           >
-            Effacer
+            {t("data.clear")}
           </Button>
         </div>
       </section>
@@ -153,15 +156,14 @@ export const DataSettings = () => {
       <AlertDialog open={!!pendingBackup} onOpenChange={(open) => !open && setPendingBackup(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Importer cette sauvegarde ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("data.importConfirmTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Sauvegarde du {formatDate(pendingBackup?.exportedAt ?? "")}. Elle remplacera toutes
-              les données actuelles d'Ulysse sur cet appareil.
+              {t("data.importConfirmText", { date: formatDate(pendingBackup?.exportedAt ?? "") })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmImport}>Importer</AlertDialogAction>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmImport}>{t("data.importBtn")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -169,19 +171,18 @@ export const DataSettings = () => {
       <AlertDialog open={clearOpen} onOpenChange={setClearOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Effacer toutes tes données ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("data.clearConfirmTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              Ton historique, tes objectifs, tes rappels et tes réglages seront supprimés de cet
-              appareil. Cette action est définitive : pense à exporter une sauvegarde avant.
+              {t("data.clearConfirmText")}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={confirmClear}
             >
-              Tout effacer
+              {t("data.clearAll")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

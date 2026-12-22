@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { Info, Target, ChevronRight } from "lucide-react";
 import { BottomNav } from "@/components/BottomNav";
@@ -11,23 +12,36 @@ import { BouclierSettings } from "@/components/BouclierSettings";
 import { ElementsSettings } from "@/components/ElementsSettings";
 import { loadElementLabels } from "@/lib/elements";
 import { DataSettings } from "@/components/DataSettings";
+import { LanguageSettings } from "@/components/LanguageSettings";
 
 const SettingsPage = () => {
   const [goalsEditorOpen, setGoalsEditorOpen] = useState(false);
   const [goals, setGoals] = useState(loadGoals);
   const [labels, setLabels] = useState(loadElementLabels);
+  const { t, i18n } = useTranslation();
+
+  // Les noms d'origine des éléments suivent la langue active
+  useEffect(() => {
+    setLabels(loadElementLabels());
+  }, [i18n.language]);
+
+  // En allemand, les noms communs gardent leur majuscule
+  const inline = (label: string) =>
+    i18n.language.startsWith("de") ? label : label.toLowerCase();
 
   return (
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
       <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl border-b border-border px-4 pt-4 pb-4">
         <div className="max-w-md mx-auto">
-          <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">Paramètres</h1>
-          <p className="text-xs text-muted-foreground">Personnalise ton expérience</p>
+          <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">{t("nav.settings")}</h1>
+          <p className="text-xs text-muted-foreground">{t("settings.subtitle")}</p>
         </div>
       </header>
 
       <main className="max-w-md mx-auto px-4 py-6 space-y-4">
+        <LanguageSettings />
+
         {/* Objectifs */}
         <section className="bg-card border border-border rounded-2xl p-5">
           <div className="flex items-center justify-between gap-3">
@@ -36,11 +50,11 @@ const SettingsPage = () => {
                 <Target className="h-5 w-5 text-primary" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-[22px] leading-tight text-foreground">Objectifs</h2>
+                <h2 className="text-[22px] leading-tight text-foreground">{t("settings.goals")}</h2>
                 <p className="text-xs text-muted-foreground">
-                  {goals.pushups} {labels.pushups.toLowerCase()} • {goals.abs}{" "}
-                  {labels.abs.toLowerCase()} • {goals.squats} {labels.squats.toLowerCase()} •{" "}
-                  {goals.bikeDuration} min {labels.bike.toLowerCase()}
+                  {goals.pushups} {inline(labels.pushups)} • {goals.abs} {inline(labels.abs)} •{" "}
+                  {goals.squats} {inline(labels.squats)} • {goals.bikeDuration}{" "}
+                  {t("goals.minShort")} {inline(labels.bike)}
                 </p>
               </div>
             </div>
@@ -50,7 +64,7 @@ const SettingsPage = () => {
               className="font-medium flex-shrink-0"
               onClick={() => setGoalsEditorOpen(true)}
             >
-              Modifier
+              {t("settings.modify")}
             </Button>
           </div>
         </section>
@@ -73,17 +87,17 @@ const SettingsPage = () => {
             </div>
             <div>
               <h2 className="text-[22px] leading-tight text-foreground">Ulysse</h2>
-              <p className="text-xs text-muted-foreground">Version 1.1.0</p>
+              <p className="text-xs text-muted-foreground">{t("settings.version", { version: "1.1.0" })}</p>
             </div>
           </div>
           <p className="text-xs text-muted-foreground">
-            Ulysse est un outil de bien-être et ne remplace pas un avis médical.
+            {t("settings.disclaimer")}
           </p>
           <Link
             to="/confidentialite"
             className="flex items-center justify-between min-h-11 -mx-1 px-1 rounded-lg text-sm font-medium text-primary hover:underline"
           >
-            Confidentialité
+            {t("settings.privacy")}
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </section>

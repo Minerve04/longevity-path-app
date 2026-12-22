@@ -22,10 +22,6 @@ export type Language = (typeof LANGUAGES)[number]["code"];
 const CODES = LANGUAGES.map((l) => l.code);
 const FALLBACK: Language = "en";
 
-// À passer à true quand tous les écrans seront traduits : d'ici là, l'appli reste
-// en français pour ne pas mélanger les langues à l'écran.
-const ALL_SCREENS_TRANSLATED = false;
-
 /**
  * Nouvelle instance configurée. Langue retenue : 1) le choix enregistré,
  * 2) la langue du téléphone ou du navigateur (fr-CA → fr, de-CH → de…),
@@ -43,7 +39,6 @@ export const createI18n = (): I18n => {
     supportedLngs: CODES,
     nonExplicitSupportedLngs: true,
     load: "languageOnly",
-    lng: ALL_SCREENS_TRANSLATED ? undefined : "fr",
     fallbackLng: FALLBACK,
     detection: {
       order: ["localStorage", "navigator"],

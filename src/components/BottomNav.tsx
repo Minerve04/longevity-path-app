@@ -1,14 +1,16 @@
 import { useLocation, Link } from "react-router-dom";
 import { Calendar, BarChart3, Settings } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 const navItems = [
-  { path: "/", label: "Aujourd'hui", icon: Calendar },
-  { path: "/stats", label: "Statistiques", icon: BarChart3 },
-  { path: "/settings", label: "Paramètres", icon: Settings },
+  { path: "/", labelKey: "nav.today", icon: Calendar },
+  { path: "/stats", labelKey: "nav.stats", icon: BarChart3 },
+  { path: "/settings", labelKey: "nav.settings", icon: Settings },
 ];
 
 export const BottomNav = () => {
   const location = useLocation();
+  const { t } = useTranslation();
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-40 bg-background border-t border-border">
@@ -32,7 +34,7 @@ export const BottomNav = () => {
               >
                 <Icon className="h-5 w-5" />
               </div>
-              <span className="text-[10px] font-medium">{item.label}</span>
+              <span className="text-[10px] font-medium">{t(item.labelKey)}</span>
             </Link>
           );
         })}

@@ -6,7 +6,10 @@ import {
   getDueReminders,
   isReminderTaskDone,
   markFiredToday,
+  reminderTitle,
 } from "@/lib/reminders";
+import i18n from "@/i18n";
+import { formatClock } from "@/lib/locale";
 import { getNotificationPermission, showNotification } from "@/lib/notifications";
 import { haptic } from "@/lib/haptics";
 
@@ -28,12 +31,13 @@ export const ReminderRunner = () => {
         // Déjà fait aujourd'hui : pas de rappel
         if (isReminderTaskDone(reminder)) return;
         haptic("medium");
+        const title = reminderTitle(reminder);
 
         let shown = false;
         try {
           if (getNotificationPermission() === "granted") {
-            showNotification("Ulysse — Rappel", {
-              body: reminder.title,
+            showNotification(i18n.t("reminders.notifTitle"), {
+              body: title,
               tag: `reminder-${reminder.id}`,
             });
             shown = true;
@@ -43,8 +47,8 @@ export const ReminderRunner = () => {
         }
 
         if (!shown || document.visibilityState === "visible") {
-          toast(reminder.title, {
-            description: `Rappel de ${reminder.time}`,
+          toast(title, {
+            description: i18n.t("reminders.toastAt", { time: formatClock(reminder.time) }),
             icon: <Bell className="h-4 w-4 text-primary" />,
           });
         }

@@ -3,6 +3,7 @@ import { Shield } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import { useTranslation } from "react-i18next";
 import {
   BouclierSettings as Settings,
   getDefaultPhrase,
@@ -11,6 +12,7 @@ import {
 } from "@/lib/cravings";
 
 export const BouclierSettings = () => {
+  const { t } = useTranslation();
   const [settings, setSettings] = useState<Settings>(loadBouclierSettings);
 
   const update = (patch: Partial<Settings>) => {
@@ -30,15 +32,15 @@ export const BouclierSettings = () => {
         </div>
         <div>
           <h2 id="bouclier-settings-title" className="text-[22px] leading-tight text-foreground">
-            Bouclier
+            {t("bouclier.name")}
           </h2>
-          <p className="text-xs text-muted-foreground">Tes mots, pour les moments d'envie</p>
+          <p className="text-xs text-muted-foreground">{t("bouclier.settings.subtitle")}</p>
         </div>
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="bouclier-phrase" className="text-xs font-medium">
-          Ma phrase
+          {t("bouclier.settings.phrase")}
         </Label>
         <Input
           id="bouclier-phrase"
@@ -48,23 +50,23 @@ export const BouclierSettings = () => {
           placeholder={getDefaultPhrase()}
           onChange={(e) => update({ phrase: e.target.value })}
         />
-        <p className="text-[11px] text-muted-foreground">Affichée en grand quand tu ouvres le Bouclier.</p>
+        <p className="text-[11px] text-muted-foreground">{t("bouclier.settings.phraseHelp")}</p>
       </div>
 
       <div className="space-y-1.5">
         <Label htmlFor="bouclier-plan" className="text-xs font-medium">
-          Mon plan
+          {t("bouclier.myPlan")}
         </Label>
         <Textarea
           id="bouclier-plan"
           rows={3}
           value={settings.plan}
           maxLength={200}
-          placeholder="Si j'ai envie de sucre après le déjeuner, alors je sors marcher"
+          placeholder={t("bouclier.settings.planPlaceholder")}
           onChange={(e) => update({ plan: e.target.value })}
         />
         <p className="text-[11px] text-muted-foreground">
-          Au format « Si… alors… ». Il te sera rappelé pendant les 10 minutes.
+          {t("bouclier.settings.planHelp")}
         </p>
       </div>
     </section>

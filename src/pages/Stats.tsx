@@ -10,6 +10,9 @@ import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
 import { loadElementLabels } from "@/lib/elements";
 import { BouclierStats } from "@/components/BouclierStats";
+import { cureTaskLabel } from "@/lib/cures";
+import { formatNumber } from "@/lib/locale";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -71,6 +74,7 @@ const defaultSupplements = [
 ];
 
 const Stats = () => {
+  const { t } = useTranslation();
   // Noms choisis pour les éléments par défaut
   const [labels] = useState(loadElementLabels);
   const today = new Date();
@@ -197,9 +201,11 @@ const Stats = () => {
           let allTasksDone = true;
           
           dayData.cureTasks.forEach(task => {
-            const taskKey = `${dayData.activeCure}-${task.label}`;
+            // Tâche d'une cure prédéfinie : nom dans la langue active
+            const taskName = cureTaskLabel(dayData.activeCure, task);
+            const taskKey = `${dayData.activeCure}-${taskName}`;
             if (!cureTaskCounts[taskKey]) {
-              cureTaskCounts[taskKey] = { name: task.label, count: 0, totalDays: 0 };
+              cureTaskCounts[taskKey] = { name: taskName, count: 0, totalDays: 0 };
             }
             cureTaskCounts[taskKey].totalDays++;
             
@@ -324,7 +330,7 @@ const Stats = () => {
   }, [viewYear, viewMonth]);
 
 
-  const periodLabel = "ce mois";
+  const periodLabel = t("stats.thisMonth");
   const goalMultiplier = daysInMonth;
 
   const getProgressColor = (percentage: number) => {
@@ -337,8 +343,8 @@ const Stats = () => {
     <div className="min-h-screen bg-background p-4 pb-24">
       <div className="max-w-md mx-auto space-y-6">
         <div className="text-center pt-4">
-          <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">Statistiques</h1>
-          <p className="text-[13px] text-muted-foreground">Votre progression</p>
+          <h1 className="font-display text-[32px] leading-tight font-medium text-foreground">{t("stats.title")}</h1>
+          <p className="text-[13px] text-muted-foreground">{t("stats.subtitle")}</p>
         </div>
 
         <MonthNavigator
@@ -352,7 +358,7 @@ const Stats = () => {
 
         {!stats.hasAnyData && (
           <p className="text-center text-xs text-muted-foreground">
-            Aucune donnée pour ce mois
+            {t("stats.noDataMonth")}
           </p>
         )}
 
@@ -366,12 +372,12 @@ const Stats = () => {
           <div className="card-float p-5 text-center">
             <Flame className="w-5 h-5 text-primary mx-auto mb-2" strokeWidth={1.8} />
             <p className="font-display text-4xl leading-none font-medium text-foreground">{stats.streak}</p>
-            <p className="text-xs text-muted-foreground">Série actuelle (globale)</p>
+            <p className="text-xs text-muted-foreground">{t("stats.streakGlobal")}</p>
           </div>
           <div className="card-float p-5 text-center">
             <Target className="w-5 h-5 text-primary mx-auto mb-2" strokeWidth={1.8} />
             <p className="font-display text-4xl leading-none font-medium text-foreground">{stats.avgCompletion}%</p>
-            <p className="text-xs text-muted-foreground">Complétion</p>
+            <p className="text-xs text-muted-foreground">{t("stats.completion")}</p>
           </div>
         </div>
 
@@ -395,8 +401,8 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground mt-2">
-            <span>Objectif: {goals.pushups * goalMultiplier}</span>
-            <span>Total: {stats.totalPushups}</span>
+            <span>{t("stats.goal", { value: formatNumber(goals.pushups * goalMultiplier) })}</span>
+            <span>{t("stats.total", { value: formatNumber(stats.totalPushups) })}</span>
           </div>
 
         </div>
@@ -421,8 +427,8 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground mt-2">
-            <span>Objectif: {goals.abs * goalMultiplier}</span>
-            <span>Total: {stats.totalAbs}</span>
+            <span>{t("stats.goal", { value: formatNumber(goals.abs * goalMultiplier) })}</span>
+            <span>{t("stats.total", { value: formatNumber(stats.totalAbs) })}</span>
           </div>
 
         </div>
@@ -447,8 +453,8 @@ const Stats = () => {
             </ResponsiveContainer>
           </div>
           <div className="flex justify-between text-xs text-muted-foreground mt-2">
-            <span>Objectif: {goals.squats * goalMultiplier}</span>
-            <span>Total: {stats.totalSquats}</span>
+            <span>{t("stats.goal", { value: formatNumber(goals.squats * goalMultiplier) })}</span>
+            <span>{t("stats.total", { value: formatNumber(stats.totalSquats) })}</span>
           </div>
 
         </div>
@@ -458,7 +464,7 @@ const Stats = () => {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Dumbbell className="w-5 h-5 text-primary" strokeWidth={1.8} />
-              <h3 className="text-[22px] leading-tight text-foreground">Exercices</h3>
+              <h3 className="text-[22px] leading-tight text-foreground">{t("stats.exercises")}</h3>
             </div>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-gold-text" />
@@ -470,11 +476,11 @@ const Stats = () => {
             <div className="space-y-3">
               {stats.exercisesStats.map((ex) => (
                 <div key={ex.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-start justify-between gap-3 text-sm">
                     <span className="text-foreground">
                       {ex.emoji} {ex.name}
                     </span>
-                    <span className="text-muted-foreground">
+                    <span className="shrink-0 text-muted-foreground">
                       {ex.daysDone}/{ex.totalDays}
                       {ex.percentage === 100 && " ⭐"}
                     </span>
@@ -490,7 +496,7 @@ const Stats = () => {
             </div>
           ) : (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Aucune donnée d'exercices pour {periodLabel}
+              {t("stats.noExercises")}
             </p>
           )}
         </div>
@@ -500,7 +506,7 @@ const Stats = () => {
           <div className="flex items-center justify-between mb-4">
             <div className="flex items-center gap-2">
               <Pill className="w-5 h-5 text-primary" strokeWidth={1.8} />
-              <h3 className="text-[22px] leading-tight text-foreground">Suppléments</h3>
+              <h3 className="text-[22px] leading-tight text-foreground">{t("stats.supplements")}</h3>
             </div>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-gold-text" />
@@ -512,11 +518,11 @@ const Stats = () => {
             <div className="space-y-3">
               {stats.supplementsStats.map((supp) => (
                 <div key={supp.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-start justify-between gap-3 text-sm">
                     <span className="text-foreground">
                       {supp.emoji} {supp.name}
                     </span>
-                    <span className="text-muted-foreground">
+                    <span className="shrink-0 text-muted-foreground">
                       {supp.daysTaken}/{supp.totalDays}
                       {supp.percentage === 100 && " ⭐"}
                     </span>
@@ -532,7 +538,7 @@ const Stats = () => {
             </div>
           ) : (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Aucune donnée de suppléments pour {periodLabel}
+              {t("stats.noSupplements")}
             </p>
           )}
         </div>
@@ -543,7 +549,7 @@ const Stats = () => {
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-primary" strokeWidth={1.8} />
-                <h3 className="text-[22px] leading-tight text-foreground">Cures</h3>
+                <h3 className="text-[22px] leading-tight text-foreground">{t("stats.cures")}</h3>
               </div>
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-gold-text" />
@@ -553,11 +559,11 @@ const Stats = () => {
 
             <div className="flex gap-4 mb-4 text-xs">
               <div className="flex items-center gap-1">
-                <span className="text-muted-foreground">Jours actifs:</span>
+                <span className="text-muted-foreground">{t("stats.activeDays")}</span>
                 <span className="font-normal text-foreground">{stats.cureDaysActive}</span>
               </div>
               <div className="flex items-center gap-1">
-                <span className="text-muted-foreground">Jours 100%:</span>
+                <span className="text-muted-foreground">{t("stats.fullDays")}</span>
                 <span className="font-normal text-gold-text">{stats.cureDaysCompleted}</span>
               </div>
             </div>
@@ -565,11 +571,11 @@ const Stats = () => {
             <div className="space-y-3">
               {stats.cureTasksStats.map((task) => (
                 <div key={task.id} className="space-y-1">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-start justify-between gap-3 text-sm">
                     <span className="text-foreground">
                       ✨ {task.name}
                     </span>
-                    <span className="text-muted-foreground">
+                    <span className="shrink-0 text-muted-foreground">
                       {task.daysDone}/{task.totalDays}
                       {task.percentage === 100 && " ⭐"}
                     </span>

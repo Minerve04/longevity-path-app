@@ -6,6 +6,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 import { ItemFields, parseItemGoal } from "@/components/ItemFields";
 
 interface EditItemModalProps {
@@ -26,6 +27,7 @@ export const EditItemModal = ({
   type,
   onSave,
 }: EditItemModalProps) => {
+  const { t } = useTranslation();
   const [label, setLabel] = useState(currentLabel);
   const [counter, setCounter] = useState(!!currentGoal);
   const [goal, setGoal] = useState(currentGoal ? String(currentGoal) : "");
@@ -51,7 +53,7 @@ export const EditItemModal = ({
       <DialogContent className="max-w-sm">
         <DialogHeader>
           <DialogTitle className="text-foreground">
-            Modifier {type === "exercise" ? "l'exercice" : "le supplément"}
+            {type === "exercise" ? t("item.editExercise") : t("item.editSupplement")}
           </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-5 mt-2">
@@ -72,10 +74,10 @@ export const EditItemModal = ({
               className="flex-1"
               onClick={() => onOpenChange(false)}
             >
-              Annuler
+              {t("common.cancel")}
             </Button>
             <Button type="submit" className="flex-1" disabled={!valid}>
-              Enregistrer
+              {t("common.save")}
             </Button>
           </div>
         </form>

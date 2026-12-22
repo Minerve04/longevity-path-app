@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Play, Pause, RotateCcw, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useTranslation } from "react-i18next";
 
 interface TimerCardProps {
   label: string;
@@ -10,6 +11,7 @@ interface TimerCardProps {
 }
 
 export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCardProps) => {
+  const { t } = useTranslation();
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -72,7 +74,7 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
         <Button
           variant="ghost"
           size="icon"
-          aria-label={`Réinitialiser le minuteur ${label}`}
+          aria-label={t("timer.reset", { label })}
           className="h-8 w-8 text-muted-foreground hover:text-foreground"
           onClick={resetTimer}
         >
@@ -107,12 +109,12 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
           {isRunning ? (
             <>
               <Pause className="h-4 w-4 mr-2" />
-              Pause
+              {t("timer.pause")}
             </>
           ) : (
             <>
               <Play className="h-4 w-4 mr-2" />
-              Démarrer
+              {t("timer.start")}
             </>
           )}
         </Button>
@@ -120,7 +122,7 @@ export const TimerCard = ({ label, duration, isComplete, onComplete }: TimerCard
           variant="secondary"
           size="sm"
           className="h-10 px-4"
-          aria-label={`Marquer ${label} comme fait`}
+          aria-label={t("timer.markDone", { label })}
           onClick={markComplete}
           disabled={isComplete}
         >

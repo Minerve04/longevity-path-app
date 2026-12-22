@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 
 const SPLASH_KEY = "ulysse-splash-shown";
 
@@ -14,6 +15,7 @@ const shouldShowSplash = (): boolean => {
 };
 
 const SplashScreen = () => {
+  const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(shouldShowSplash);
   const [isFading, setIsFading] = useState(false);
 
@@ -37,10 +39,10 @@ const SplashScreen = () => {
       }`}
     >
       <div className="flex flex-col items-center gap-4 animate-scale-in motion-reduce:animate-none">
-        <img src="/ulysse-helmet.png" alt="Logo Ulysse" className="w-20 h-20" />
+        <img src="/ulysse-helmet.png" alt={t("app.logoAlt")} className="w-20 h-20" />
         <h1 className="font-display text-5xl font-medium text-foreground">Ulysse</h1>
-        <p className="text-sm text-muted-foreground">
-          Résiste aux envies, vis plus longtemps
+        <p className="px-6 text-center text-sm text-muted-foreground">
+          {t("app.tagline")}
         </p>
       </div>
     </div>

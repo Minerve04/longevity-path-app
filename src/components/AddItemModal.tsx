@@ -8,6 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTranslation } from "react-i18next";
 import { ItemFields, parseItemGoal } from "@/components/ItemFields";
 
 interface AddItemModalProps {
@@ -17,6 +18,7 @@ interface AddItemModalProps {
 }
 
 export const AddItemModal = ({ onAdd, type }: AddItemModalProps) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [label, setLabel] = useState("");
   const [counter, setCounter] = useState(false);
@@ -41,7 +43,7 @@ export const AddItemModal = ({ onAdd, type }: AddItemModalProps) => {
     handleOpenChange(false);
   };
 
-  const title = `Ajouter ${type === "exercise" ? "un exercice" : "un supplément"}`;
+  const title = type === "exercise" ? t("item.addExercise") : t("item.addSupplement");
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -77,10 +79,10 @@ export const AddItemModal = ({ onAdd, type }: AddItemModalProps) => {
               className="flex-1"
               onClick={() => handleOpenChange(false)}
             >
-              Annuler
+              {t("common.cancel")}
             </Button>
             <Button type="submit" className="flex-1" disabled={!valid}>
-              Ajouter
+              {t("common.add")}
             </Button>
           </div>
         </form>

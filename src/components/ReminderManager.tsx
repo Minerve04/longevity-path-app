@@ -19,13 +19,18 @@ import {
   saveReminders as persistReminders,
   areRemindersEnabled,
   setRemindersEnabled,
+  reminderTitle,
+  storedReminderTitle,
 } from "@/lib/reminders";
+import { formatClock } from "@/lib/locale";
+import { useTranslation } from "react-i18next";
 import {
   getNotificationPermission,
   requestNotificationPermission,
 } from "@/lib/notifications";
 
 export const ReminderManager = () => {
+  const { t } = useTranslation();
   const [reminders, setReminders] = useState<Reminder[]>([]);
   const [globalEnabled, setGlobalEnabled] = useState(true);
   const [permission, setPermission] = useState<string>("default");
@@ -68,7 +73,8 @@ export const ReminderManager = () => {
   };
 
   const handleEdit = (reminder: Reminder) => {
-    setEditingReminder(reminder);
+    // Un rappel par défaut non modifié s'ouvre avec son titre dans la langue active
+    setEditingReminder({ ...reminder, title: reminderTitle(reminder) });
     setModalOpen(true);
   };
 
@@ -94,7 +100,9 @@ export const ReminderManager = () => {
     if (data.id) {
       saveReminders(
         reminders.map((r) =>
-          r.id === data.id ? { ...r, title: data.title, time: data.time } : r
+          r.id === data.id
+            ? { ...r, title: storedReminderTitle(data.id, data.title), time: data.time }
+            : r
         )
       );
     } else {
@@ -110,9 +118,9 @@ export const ReminderManager = () => {
   return (
     <section className="space-y-3">
       <div className="bg-card border border-border rounded-2xl p-5 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center ${
+            className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${
               globalEnabled ? "bg-secondary" : "bg-muted"
             }`}
           >
@@ -123,32 +131,32 @@ export const ReminderManager = () => {
             )}
           </div>
           <div>
-            <h2 className="text-[22px] leading-tight text-foreground">Rappels</h2>
+            <h2 className="text-[22px] leading-tight text-foreground">{t("reminders.title")}</h2>
             <p className="text-xs text-muted-foreground">
               {permission === "granted"
-                ? "Notifications système activées"
-                : "Rappels affichés dans l'app"}
+                ? t("reminders.system")
+                : t("reminders.inApp")}
             </p>
           </div>
         </div>
         <Switch
           checked={globalEnabled}
           onCheckedChange={handleGlobalToggle}
-          aria-label="Activer les rappels"
+          aria-label={t("reminders.enable")}
         />
       </div>
 
             <div className="bg-card border border-border rounded-2xl overflow-hidden divide-y divide-border">
         {sortedReminders.length === 0 ? (
           <div className="p-6 text-center text-muted-foreground text-sm">
-            Aucun rappel configuré
+            {t("reminders.empty")}
           </div>
         ) : (
           sortedReminders.map((reminder) => (
             <div key={reminder.id} className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3 flex-1 min-w-0">
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                  className={`w-10 h-10 shrink-0 rounded-full flex items-center justify-center ${
                     reminder.enabled && globalEnabled ? "bg-secondary" : "bg-secondary"
                   }`}
                 >
@@ -166,9 +174,9 @@ export const ReminderManager = () => {
                       reminder.enabled ? "text-foreground" : "text-muted-foreground"
                     }`}
                   >
-                    {reminder.time}
+                    {formatClock(reminder.time)}
                   </p>
-                  <p className="text-xs text-muted-foreground truncate">{reminder.title}</p>
+                  <p className="text-xs text-muted-foreground truncate">{reminderTitle(reminder)}</p>
                 </div>
               </div>
 
@@ -176,13 +184,13 @@ export const ReminderManager = () => {
                 <Switch
                   checked={reminder.enabled}
                   disabled={!globalEnabled}
-                  aria-label={`Activer le rappel ${reminder.title}`}
+                  aria-label={t("reminders.enableOne", { title: reminderTitle(reminder) })}
                   onCheckedChange={() => handleToggle(reminder.id)}
                 />
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label={`Modifier le rappel ${reminder.title}`}
+                  aria-label={t("reminders.editOne", { title: reminderTitle(reminder) })}
                   className="h-8 w-8 text-muted-foreground hover:text-foreground"
                   onClick={() => handleEdit(reminder)}
                 >
@@ -191,7 +199,7 @@ export const ReminderManager = () => {
                 <Button
                   variant="ghost"
                   size="icon"
-                  aria-label={`Supprimer le rappel ${reminder.title}`}
+                  aria-label={t("reminders.deleteOne", { title: reminderTitle(reminder) })}
                   className="h-8 w-8 text-muted-foreground hover:text-destructive"
                   onClick={() => handleDelete(reminder)}
                 >
@@ -205,7 +213,7 @@ export const ReminderManager = () => {
 
       <Button variant="outline" className="w-full" onClick={handleAdd}>
         <Plus className="h-4 w-4 mr-1.5" />
-        Ajouter un rappel
+        {t("reminders.add")}
       </Button>
 
       <ReminderModal
@@ -218,14 +226,16 @@ export const ReminderManager = () => {
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer ce rappel ?</AlertDialogTitle>
+            <AlertDialogTitle>{t("reminders.deleteTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              « {reminderToDelete?.title} » ne te sera plus rappelé.
+              {t("reminders.deleteText", {
+                title: reminderToDelete ? reminderTitle(reminderToDelete) : "",
+              })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
-            <AlertDialogAction onClick={confirmDelete}>Supprimer</AlertDialogAction>
+            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmDelete}>{t("common.delete")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
