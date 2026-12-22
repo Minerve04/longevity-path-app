@@ -6,12 +6,12 @@ import i18n, { LANGUAGE_KEY, setLanguage, type Language } from "@/i18n";
 import { listAppKeys } from "@/lib/storage";
 import {
   areRemindersEnabled,
-  ensureDefaultReminders,
   isReminderTaskDone,
   loadReminders,
   reminderTitle,
 } from "@/lib/reminders";
 import { planReminders } from "@/lib/reminder-plan";
+import { ensureStarterSetup } from "@/lib/starter";
 import { isNudgeEnabled, planNudges } from "@/lib/nudge";
 import type { NotificationPermission } from "@/lib/notifications";
 
@@ -119,7 +119,7 @@ export const initNative = async (): Promise<void> => {
   if (!isNative()) return;
   document.documentElement.classList.add("native");
   await restoreMirror().catch((error) => console.error("Copie de sécurité illisible", error));
-  ensureDefaultReminders();
+  ensureStarterSetup();
   await refreshPermission().catch(() => undefined);
   if (Capacitor.getPlatform() === "android") {
     await LocalNotifications.createChannel({

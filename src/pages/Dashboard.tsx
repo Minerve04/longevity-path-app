@@ -46,6 +46,7 @@ import { saveDayEntry, getCurrentStreak, getEntry, toDateKey } from "@/lib/histo
 import { DayState, isCounterItem, loadDayState, saveDayState } from "@/lib/day";
 import { isExerciseDay } from "@/lib/nudge";
 import { NudgeBanner } from "@/components/NudgeBanner";
+import { displayItemLabel } from "@/lib/catalog";
 import { loadElementLabels, loadHiddenElements } from "@/lib/elements";
 import { computeProgress, counterSteps } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
@@ -70,6 +71,9 @@ interface DailyCheckedState {
 // Storage keys (préfixes historiques conservés pour ne pas perdre les données)
 const CUSTOM_EXERCISES_KEY = "hero-custom-exercises";
 const CUSTOM_SUPPLEMENTS_KEY = "hero-custom-supplements";
+
+/** Nom traduit pour un élément du catalogue jamais renommé. */
+const withShownLabel = (item: CustomItem): CustomItem => ({ ...item, label: displayItemLabel(item.label) });
 
 const readCustomItems = (key: string): CustomItem[] => {
   try {
@@ -696,7 +700,7 @@ const Dashboard = () => {
               strategy={verticalListSortingStrategy}
             >
               <div className="space-y-3">
-                {customExercises.map((exercise) =>
+                {customExercises.map(withShownLabel).map((exercise) =>
                   isCounterItem(exercise) ? (
                     <SortableItem key={exercise.id} id={exercise.id} label={exercise.label}>
                       {renderCustomCounter(exercise, "exercise", removeCustomExercise)}
@@ -719,7 +723,7 @@ const Dashboard = () => {
             </SortableContext>
           </DndContext>
 
-          <AddItemModal onAdd={addCustomExercise} type="exercise" />
+          <AddItemModal onAdd={addCustomExercise} type="exercise" existing={customExercises.map((item) => item.label)} />
         </section>
 
         {/* Nutrition Section */}
@@ -780,7 +784,7 @@ const Dashboard = () => {
               strategy={verticalListSortingStrategy}
             >
               <div className="space-y-3">
-                {customSupplements.map((supplement) =>
+                {customSupplements.map(withShownLabel).map((supplement) =>
                   isCounterItem(supplement) ? (
                     <SortableItem key={supplement.id} id={supplement.id} label={supplement.label}>
                       {renderCustomCounter(supplement, "supplement", removeCustomSupplement)}
@@ -803,7 +807,7 @@ const Dashboard = () => {
             </SortableContext>
           </DndContext>
 
-          <AddItemModal onAdd={addCustomSupplement} type="supplement" />
+          <AddItemModal onAdd={addCustomSupplement} type="supplement" existing={customSupplements.map((item) => item.label)} />
         </section>
       </main>
 

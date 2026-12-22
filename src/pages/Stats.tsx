@@ -10,6 +10,8 @@ import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
 import { toKm } from "@/lib/day";
 import { barClass } from "@/lib/scale";
+import { displayItemLabel } from "@/lib/catalog";
+import { loadHiddenElements } from "@/lib/elements";
 import { loadElementLabels } from "@/lib/elements";
 import { BouclierStats } from "@/components/BouclierStats";
 import { cureTaskLabel } from "@/lib/cures";
@@ -236,7 +238,7 @@ const Stats = () => {
     const totalDays = dates.length;
 
     // Build exercise stats
-    const exercisesStats: ExerciseStat[] = defaultExercises.map(ex => ({
+    const exercisesStats: ExerciseStat[] = defaultExercises.filter((ex) => !loadHiddenElements().includes(ex.id as never) || (exerciseCounts[ex.id] || 0) > 0).map(ex => ({
       id: ex.id,
       name: labels[ex.id as keyof typeof labels] ?? ex.name,
       emoji: ex.emoji,
@@ -250,7 +252,7 @@ const Stats = () => {
     Object.entries(customExerciseCounts).forEach(([id, data]) => {
       exercisesStats.push({
         id,
-        name: data.name,
+        name: displayItemLabel(data.name),
         emoji: "🏋️",
         daysDone: data.count,
         totalDays,
@@ -262,8 +264,9 @@ const Stats = () => {
       ? Math.round(exercisesStats.reduce((acc, e) => acc + e.percentage, 0) / exercisesStats.length)
       : 0;
 
-    // Build supplements stats
-    const supplementsStats: SupplementStat[] = defaultSupplements.map(supp => ({
+    // Build supplements stats (un élément masqué n'apparaît que s'il a servi ce mois-ci)
+    const hiddenElements: string[] = loadHiddenElements();
+    const supplementsStats: SupplementStat[] = defaultSupplements.filter((supp) => !hiddenElements.includes(supp.id) || (supplementCounts[supp.id] || 0) > 0).map(supp => ({
       id: supp.id,
       name: labels[supp.id as keyof typeof labels] ?? supp.name,
       emoji: supp.emoji,
@@ -276,7 +279,7 @@ const Stats = () => {
     Object.entries(customSupplementCounts).forEach(([id, data]) => {
       supplementsStats.push({
         id,
-        name: data.name,
+        name: displayItemLabel(data.name),
         emoji: "💊",
         daysTaken: data.count,
         totalDays,
