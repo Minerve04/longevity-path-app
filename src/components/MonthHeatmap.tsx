@@ -1,19 +1,11 @@
 import { CalendarDays } from "lucide-react";
-import { getMonthDays, HistoryEntry, toDateKey } from "@/lib/history";
+import { getMonthDays, toDateKey } from "@/lib/history";
+import { DAY_SCALE, dayClass } from "@/lib/scale";
 import { formatDate, weekdayInitial } from "@/lib/locale";
 import { useTranslation } from "react-i18next";
 
 // Semaine du lundi au dimanche (0 = dimanche)
 const WEEK_ORDER = [1, 2, 3, 4, 5, 6, 0];
-
-const levelClass = (entry: HistoryEntry) => {
-  if (entry.progress >= 100) return "bg-primary text-primary-foreground";
-  if (entry.progress >= 75) return "bg-gold text-foreground";
-  if (entry.progress >= 50) return "bg-gold/60 text-foreground";
-  if (entry.progress >= 25) return "bg-gold/30 text-foreground";
-  if (entry.progress > 0) return "bg-gold-soft text-foreground";
-  return "bg-secondary/60 text-muted-foreground";
-};
 
 interface MonthHeatmapProps {
   year: number;
@@ -67,9 +59,7 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
             <div
               key={entry.date}
               title={`${entry.date} — ${entry.progress}%${entry.validated ? " ✓" : ""}`}
-              className={`aspect-square rounded-full flex items-center justify-center text-[11px] font-medium transition-all ${levelClass(
-                entry
-              )} ${isToday ? "ring-2 ring-primary ring-offset-1 ring-offset-card" : ""} ${
+              className={`aspect-square rounded-full flex items-center justify-center text-[11px] font-medium transition-all ${dayClass(entry.progress)} ${isToday ? "ring-2 ring-primary ring-offset-1 ring-offset-card" : ""} ${
                 entry.validated ? "border border-primary" : ""
               }`}
             >
@@ -81,12 +71,9 @@ export const MonthHeatmap = ({ year, month }: MonthHeatmapProps) => {
 
       <div className="mt-3 flex items-center justify-end gap-1.5 text-[10px] text-muted-foreground">
         <span>0%</span>
-        <span className="h-3 w-3 rounded-full bg-secondary/60" />
-        <span className="h-3 w-3 rounded-full bg-gold-soft" />
-        <span className="h-3 w-3 rounded-full bg-gold/30" />
-        <span className="h-3 w-3 rounded-full bg-gold/60" />
-        <span className="h-3 w-3 rounded-full bg-gold" />
-        <span className="h-3 w-3 rounded-full bg-primary" />
+        {DAY_SCALE.map((color) => (
+          <span key={color} className={`h-3 w-3 rounded-full ${color}`} />
+        ))}
         <span>100%</span>
       </div>
 

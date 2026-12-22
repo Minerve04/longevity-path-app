@@ -1,5 +1,6 @@
 import { TrendingUp } from "lucide-react";
 import { getLastDays } from "@/lib/history";
+import { barClass } from "@/lib/scale";
 import { weekdayInitial } from "@/lib/locale";
 import { useTranslation } from "react-i18next";
 
@@ -17,7 +18,7 @@ export const WeeklyTrend = () => {
           </span>
           <h3 className="text-[22px] leading-tight text-foreground">{t("stats.weekTitle")}</h3>
         </div>
-        <span className="shrink-0 text-xs font-medium text-gold-text">
+        <span className="shrink-0 text-xs font-medium text-success-5">
           {t("stats.weekAvg", { value: average })}
         </span>
       </div>
@@ -31,7 +32,7 @@ export const WeeklyTrend = () => {
               <div className="w-full h-20 flex items-end">
                 <div className="w-full h-full rounded-full bg-secondary overflow-hidden flex items-end">
                   <div
-                    className="w-full rounded-full bg-gold transition-all duration-700 ease-out"
+                    className={`w-full rounded-full transition-all duration-700 ease-out ${barClass(day.progress)}`}
                     style={{ height: `${Math.max(day.progress, 4)}%` }}
                   />
                 </div>

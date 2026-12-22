@@ -57,6 +57,13 @@ export default {
           text: "hsl(var(--gold-text))",
           soft: "hsl(var(--gold-soft))",
         },
+        success: {
+          1: "hsl(var(--success-1))",
+          2: "hsl(var(--success-2))",
+          3: "hsl(var(--success-3))",
+          4: "hsl(var(--success-4))",
+          5: "hsl(var(--success-5))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",

@@ -9,6 +9,7 @@ import { PersonalRecords } from "@/components/PersonalRecords";
 import { getCurrentStreak, getMonthDays } from "@/lib/history";
 import { loadGoals } from "@/lib/goals";
 import { toKm } from "@/lib/day";
+import { barClass } from "@/lib/scale";
 import { loadElementLabels } from "@/lib/elements";
 import { BouclierStats } from "@/components/BouclierStats";
 import { cureTaskLabel } from "@/lib/cures";
@@ -343,12 +344,6 @@ const Stats = () => {
   const periodLabel = t("stats.thisMonth");
   const goalMultiplier = daysInMonth;
 
-  const getProgressColor = (percentage: number) => {
-    if (percentage >= 80) return "bg-gold";
-    if (percentage >= 50) return "bg-gold/70";
-    return "bg-gold/40";
-  };
-
   return (
     <div className="min-h-screen bg-background p-4 pt-safe-4 pb-24">
       <div className="max-w-md mx-auto space-y-6">
@@ -430,7 +425,7 @@ const Stats = () => {
                 <YAxis hide />
                 <Bar dataKey="abs" radius={[4, 4, 0, 0]}>
                   {chartData.map((_, index) => (
-                    <Cell key={index} fill="hsl(var(--gold))" />
+                    <Cell key={index} fill="hsl(var(--success-4))" />
                   ))}
                 </Bar>
               </BarChart>
@@ -477,8 +472,8 @@ const Stats = () => {
               <h3 className="text-[22px] leading-tight text-foreground">{t("stats.exercises")}</h3>
             </div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-gold-text" />
-              <span className="text-xs font-medium text-gold-text">{stats.avgExerciseRegularity}%</span>
+              <TrendingUp className="w-4 h-4 text-success-5" />
+              <span className="text-xs font-medium text-success-5">{stats.avgExerciseRegularity}%</span>
             </div>
           </div>
 
@@ -498,7 +493,7 @@ const Stats = () => {
                   </div>
                   <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${getProgressColor(ex.percentage)}`}
+                      className={`h-full rounded-full transition-all ${barClass(ex.percentage)}`}
                       style={{ width: `${ex.percentage}%` }}
                     />
                   </div>
@@ -520,8 +515,8 @@ const Stats = () => {
               <h3 className="text-[22px] leading-tight text-foreground">{t("stats.supplements")}</h3>
             </div>
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-gold-text" />
-              <span className="text-xs font-medium text-gold-text">{stats.avgSupplementRegularity}%</span>
+              <TrendingUp className="w-4 h-4 text-success-5" />
+              <span className="text-xs font-medium text-success-5">{stats.avgSupplementRegularity}%</span>
             </div>
           </div>
 
@@ -540,7 +535,7 @@ const Stats = () => {
                   </div>
                   <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${getProgressColor(supp.percentage)}`}
+                      className={`h-full rounded-full transition-all ${barClass(supp.percentage)}`}
                       style={{ width: `${supp.percentage}%` }}
                     />
                   </div>
@@ -563,8 +558,8 @@ const Stats = () => {
                 <h3 className="text-[22px] leading-tight text-foreground">{t("stats.cures")}</h3>
               </div>
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-gold-text" />
-                <span className="text-xs font-medium text-gold-text">{stats.avgCureRegularity}%</span>
+                <TrendingUp className="w-4 h-4 text-success-5" />
+                <span className="text-xs font-medium text-success-5">{stats.avgCureRegularity}%</span>
               </div>
             </div>
 
@@ -575,7 +570,7 @@ const Stats = () => {
               </div>
               <div className="flex items-center gap-1">
                 <span className="text-muted-foreground">{t("stats.fullDays")}</span>
-                <span className="font-normal text-gold-text">{stats.cureDaysCompleted}</span>
+                <span className="font-normal text-success-5">{stats.cureDaysCompleted}</span>
               </div>
             </div>
 
@@ -593,7 +588,7 @@ const Stats = () => {
                   </div>
                   <div className="h-1 bg-secondary rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${getProgressColor(task.percentage)}`}
+                      className={`h-full rounded-full transition-all ${barClass(task.percentage)}`}
                       style={{ width: `${task.percentage}%` }}
                     />
                   </div>
