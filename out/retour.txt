@@ -1,0 +1,4 @@
+apres notification: ouverte
+apres retour depuis Parametres: ouverte
+apres retour depuis le Bouclier: ouverte
+apres retour depuis Aujourd'hui: fermee
