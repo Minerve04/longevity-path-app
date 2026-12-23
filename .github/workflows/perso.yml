@@ -23,10 +23,11 @@ jobs:
       - run: |
           keytool -genkeypair -keystore /tmp/perso.jks -alias perso -storepass perso123 -keypass perso123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Ulysse Perso"
           cd android && ./gradlew assembleRelease --no-daemon -Pandroid.injected.signing.store.file=/tmp/perso.jks -Pandroid.injected.signing.store.password=perso123 -Pandroid.injected.signing.key.alias=perso -Pandroid.injected.signing.key.password=perso123
-      - run: |
-          cp android/app/build/outputs/apk/release/app-release.apk /tmp/Ulysse-perso.apk
-          git config user.name "github-actions" && git config user.email "actions@github.com"
-          git switch --orphan perso-apk
-          git rm -rfq . 2>/dev/null || true
-          cp /tmp/Ulysse-perso.apk . && echo "commit=${{ github.sha }}" > STATUS.txt
-          git add Ulysse-perso.apk STATUS.txt && git commit -qm "APK perso" && git push -f origin perso-apk
+      - env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/out && cp android/app/build/outputs/apk/release/app-release.apk /tmp/out/Ulysse-perso.apk
+          cd /tmp/out && echo "commit=${{ github.sha }}" > STATUS.txt
+          git init -q -b perso-apk && git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add . && git commit -qm "APK perso"
+          git push -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" perso-apk
