@@ -38,18 +38,19 @@ export const catalogLabel = (key: string, lng?: string): string =>
   i18n.t(`catalog.items.${key}`, lng ? { lng } : undefined);
 
 /** Minuscules, sans accents ni espaces superflus : « Étirements » ≈ « etirements ». */
-export const normalize = (text: string): string =>
-  text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+export const normalize = (text: string | null | undefined): string =>
+  String(text ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 
 /** Élément du catalogue dont le nom, dans l'une des quatre langues, est exactement celui-ci. */
-export const findCatalogItem = (label: string): CatalogItem | undefined => {
+export const findCatalogItem = (label: string | null | undefined): CatalogItem | undefined => {
   const wanted = normalize(label);
   if (!wanted) return undefined;
   return CATALOG.find((item) => LANGUAGES.some((l) => normalize(catalogLabel(item.key, l.code)) === wanted));
 };
 
 /** Nom à afficher : traduit pour un élément du catalogue jamais renommé, sinon tel quel. */
-export const displayItemLabel = (label: string): string => {
+export const displayItemLabel = (label: string | null | undefined): string => {
+  if (typeof label !== "string") return "";
   const item = findCatalogItem(label);
   return item ? catalogLabel(item.key) : label;
 };

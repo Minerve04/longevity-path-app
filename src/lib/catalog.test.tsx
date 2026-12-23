@@ -34,6 +34,8 @@ describe("catalogue de suggestions", () => {
     await i18n.changeLanguage("de");
     expect(displayItemLabel("Verres d'eau")).toBe("Gläser Wasser");
     expect(displayItemLabel("Mon gainage du soir")).toBe("Mon gainage du soir");
+    // anciennes journées sans nom enregistré : pas de plantage des statistiques
+    expect(displayItemLabel(undefined)).toBe("");
   });
 });
 
