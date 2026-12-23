@@ -15,7 +15,7 @@ describe("donner mon avis", () => {
     for (const lng of ["fr", "en", "de", "es"]) {
       await i18n.changeLanguage(lng);
       const body = i18n.t("settings.feedbackBody", feedbackContext());
-      expect(body).toContain("1.1.0");
+      expect(body).toContain("1.1.1");
       expect(body).toContain("Web");
       expect(i18n.t("settings.feedback")).not.toBe("settings.feedback");
     }

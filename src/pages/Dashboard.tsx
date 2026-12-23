@@ -51,6 +51,7 @@ import { loadElementLabels, loadHiddenElements } from "@/lib/elements";
 import { computeProgress, counterSteps } from "@/lib/progress";
 import { celebrate } from "@/lib/celebrate";
 import { StreakBadge } from "@/components/StreakBadge";
+import { DAY_VALIDATED_EVENT } from "@/components/NotificationPermission";
 import { maybeAskForReview } from "@/lib/review";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { haptic } from "@/lib/haptics";
@@ -367,6 +368,7 @@ const Dashboard = () => {
       validated: true,
     });
     setDayValidated(true);
+    window.dispatchEvent(new Event(DAY_VALIDATED_EVENT));
     const newStreak = getCurrentStreak();
     setStreak(newStreak);
     celebrate("big");

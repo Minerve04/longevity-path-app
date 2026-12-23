@@ -14,7 +14,14 @@
 
 # Uncomment this to preserve the line number information for
 # debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepattributes SourceFile,LineNumberTable
+
+# Ulysse : le pont JavaScript de la WebView et les plugins Capacitor restent intacts
+-keep class com.getcapacitor.** { *; }
+-keep class so.outspan.ulysse.** { *; }
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
 
 # If you keep the line number information, uncomment this to
 # hide the original source file name.

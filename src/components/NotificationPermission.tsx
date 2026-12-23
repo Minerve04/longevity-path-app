@@ -10,6 +10,13 @@ import {
   requestNotificationPermission,
   showNotification,
 } from "@/lib/notifications";
+import { countsForStreak, loadHistory } from "@/lib/history";
+
+/** Événement envoyé quand une journée est validée. */
+export const DAY_VALIDATED_EVENT = "ulysse:day-validated";
+
+/** On ne demande les notifications qu'après une première journée réussie. */
+const hasSucceededOnce = (): boolean => Object.values(loadHistory()).some((entry) => countsForStreak(entry));
 
 const NotificationPermission = () => {
   const { t } = useTranslation();
@@ -30,12 +37,21 @@ const NotificationPermission = () => {
     const currentPermission = getNotificationPermission();
     setPermission(currentPermission);
 
-    // Only show banner if permission is default (not yet asked)
-    if (currentPermission === "default") {
-      // Delay showing to not overwhelm user on first visit
-      const timer = setTimeout(() => setIsVisible(true), 3000);
-      return () => clearTimeout(timer);
-    }
+    // Seulement si la permission n'a jamais été demandée, et après une première journée réussie
+    if (currentPermission !== "default") return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const check = () => {
+      if (!hasSucceededOnce()) return;
+      clearTimeout(timer);
+      // Laisse d'abord passer la célébration
+      timer = setTimeout(() => setIsVisible(true), 3000);
+    };
+    check();
+    window.addEventListener(DAY_VALIDATED_EVENT, check);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener(DAY_VALIDATED_EVENT, check);
+    };
   }, []);
 
   const handleEnable = async () => {

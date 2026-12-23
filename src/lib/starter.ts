@@ -8,6 +8,10 @@ import { DEFAULT_REMINDERS, REMINDERS_KEY, ensureDefaultReminders } from "@/lib/
 export const STARTER_KEY = "hero-starter";
 const HIDDEN_KEY = "hero-hidden-elements";
 const CUSTOM_SUPPLEMENTS_KEY = "hero-custom-supplements";
+const GOALS_KEY = "hero-goals";
+
+/** Objectifs de départ des nouveaux venus : atteignables dès le premier jour. */
+export const STARTER_GOALS = { pushups: 30, abs: 30, squats: 30, bikeDuration: 20 };
 
 /** Éléments de nutrition proposés d'emblée aux nouveaux venus. */
 export const STARTER_NUTRITION = ["water", "fruitsVeg", "noAddedSugar"];
@@ -26,6 +30,7 @@ export const ensureStarterSetup = (now: number = Date.now()): void => {
           return { id: `${now + index}`, label: catalogLabel(key), ...(item.goal ? { goal: item.goal } : {}) };
         });
         localStorage.setItem(CUSTOM_SUPPLEMENTS_KEY, JSON.stringify(nutrition));
+        localStorage.setItem(GOALS_KEY, JSON.stringify(STARTER_GOALS));
         // Pas de rappel « Suppléments du matin » sans compléments
         localStorage.setItem(REMINDERS_KEY, JSON.stringify(DEFAULT_REMINDERS.filter((r) => r.id !== "1")));
         localStorage.setItem(STARTER_KEY, "v2");

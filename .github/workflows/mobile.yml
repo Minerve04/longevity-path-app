@@ -2,7 +2,7 @@
 name: mobile
 on:
   push:
-    branches: [stores-ios-android]
+    branches: [stores-ios-android, release-1.1.1]
   workflow_dispatch:
     inputs:
       ios:
