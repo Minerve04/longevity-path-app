@@ -12,7 +12,7 @@ sleep 40; adb wait-for-device
 until [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; do sleep 2; done
 sleep 20
 adb shell date 122212002026.00
-adb install -r android/app/build/outputs/apk/debug/app-debug.apk || exit 1
+adb install -r "${APK:-android/app/build/outputs/apk/debug/app-debug.apk}" || exit 1
 adb shell pm grant $APP android.permission.POST_NOTIFICATIONS
 adb logcat -c
 adb shell am start -W -n $APP/.MainActivity
