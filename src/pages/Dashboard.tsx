@@ -55,7 +55,8 @@ import { maybeAskForReview } from "@/lib/review";
 import { GoalsEditor } from "@/components/GoalsEditor";
 import { haptic } from "@/lib/haptics";
 import { Bouclier } from "@/components/Bouclier";
-import { formatDate } from "@/lib/locale";
+import { formatDate, formatNumber } from "@/lib/locale";
+import { isHealthEnabled, mergeActivity, readDayActivity, takeNewActivity } from "@/lib/health";
 import { cureTaskLabel } from "@/lib/cures";
 
 interface CustomItem {
@@ -480,6 +481,43 @@ const Dashboard = () => {
     };
   }, []);
 
+  // Health Connect : séances de course et de vélo du jour cochées automatiquement,
+  // sans jamais décocher ni écraser une distance saisie à la main.
+  const [healthSteps, setHealthSteps] = useState(0);
+  const sportRef = useRef({ footing, footingKm, bikeComplete, bikeKm });
+  sportRef.current = { footing, footingKm, bikeComplete, bikeKm };
+  useEffect(() => {
+    setHealthSteps(0);
+    if (!isHealthEnabled()) return;
+    let active = true;
+    const sync = async () => {
+      const activity = await readDayActivity(new Date());
+      if (!active || !activity || toDateKey(new Date()) !== dayKeyRef.current) return;
+      setHealthSteps(activity.steps);
+      const current = sportRef.current;
+      const next = mergeActivity(current, takeNewActivity(dayKeyRef.current, activity));
+      if (next.footing !== current.footing) setFooting(next.footing);
+      if (next.footingKm !== current.footingKm) setFootingKm(next.footingKm);
+      if (next.bikeComplete !== current.bikeComplete) setBikeComplete(next.bikeComplete);
+      if (next.bikeKm !== current.bikeKm) setBikeKm(next.bikeKm);
+      if ((next.footing && !current.footing) || (next.bikeComplete && !current.bikeComplete)) {
+        toast.success(t("health.synced"));
+      }
+    };
+    sync();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") sync();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    const interval = setInterval(sync, 5 * 60000);
+    return () => {
+      active = false;
+      document.removeEventListener("visibilitychange", onVisible);
+      clearInterval(interval);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dayKey]);
+
   // Compteur personnalisé : mêmes boutons que les compteurs d'origine, pas adaptés à l'objectif
   const renderCustomCounter = (
     item: CustomItem,
@@ -651,6 +689,12 @@ const Dashboard = () => {
               onChange={setSquats}
               increments={[20, 50]}
             />
+          )}
+
+          {healthSteps > 0 && (
+            <p className="text-xs text-muted-foreground px-1">
+              {t("health.steps", { steps: formatNumber(healthSteps) })} · {t("health.stepsSource")}
+            </p>
           )}
 
           {shown("footing") && (

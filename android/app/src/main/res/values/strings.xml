@@ -4,4 +4,5 @@
     <string name="title_activity_main">Ulysse</string>
     <string name="package_name">so.outspan.ulysse</string>
     <string name="custom_url_scheme">so.outspan.ulysse</string>
+    <string name="health_connect_privacy_policy_url">https://outspan.so/privacy</string>
 </resources>

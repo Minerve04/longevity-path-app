@@ -572,5 +572,20 @@
     "footer": "Stay fit. Stay on course. · outspan.so",
     "message": "My month with Ulysse. Stay fit, stay on course: https://outspan.so/en",
     "error": "Sharing didn't work. Please try again."
+  },
+  "health": {
+    "title": "Health Connect",
+    "subtitle": "Checks off your run and bike ride for you, with the distance",
+    "desc": "Ulysse only reads your running and cycling sessions, their distance and today's steps. It writes nothing, and this data stays on your phone.",
+    "connect": "Connect Health Connect",
+    "connected": "Connected: today's sessions are picked up automatically.",
+    "disconnect": "Stop syncing",
+    "manage": "Manage permissions",
+    "missing": "Health Connect isn't installed on this phone. Install \"Health Connect by Android\" from the Play Store, then come back here.",
+    "install": "Install Health Connect",
+    "denied": "Ulysse didn't get access to your sessions. You can allow it in Health Connect.",
+    "steps": "{{steps}} steps today",
+    "stepsSource": "from Health Connect",
+    "synced": "Session picked up from Health Connect"
   }
 }

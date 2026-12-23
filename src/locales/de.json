@@ -572,5 +572,20 @@
     "footer": "Bleib fit. Bleib auf Kurs. · outspan.so",
     "message": "Mein Monat mit Ulysse. Bleib fit, bleib auf Kurs: https://outspan.so/de",
     "error": "Teilen hat nicht geklappt. Versuch es noch einmal."
+  },
+  "health": {
+    "title": "Health Connect",
+    "subtitle": "Hakt Laufen und Radfahren automatisch ab, mit Strecke",
+    "desc": "Ulysse liest nur deine Lauf- und Radeinheiten, ihre Strecke und deine heutigen Schritte. Es schreibt nichts, und die Daten bleiben auf deinem Handy.",
+    "connect": "Health Connect verbinden",
+    "connected": "Verbunden: Deine heutigen Einheiten werden automatisch übernommen.",
+    "disconnect": "Synchronisierung beenden",
+    "manage": "Berechtigungen verwalten",
+    "missing": "Health Connect ist auf diesem Handy nicht installiert. Installiere „Health Connect by Android“ aus dem Play Store und komm dann hierher zurück.",
+    "install": "Health Connect installieren",
+    "denied": "Ulysse hat keinen Zugriff auf deine Einheiten erhalten. Du kannst ihn in Health Connect erlauben.",
+    "steps": "{{steps}} Schritte heute",
+    "stepsSource": "laut Health Connect",
+    "synced": "Einheit aus Health Connect übernommen"
   }
 }

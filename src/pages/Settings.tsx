@@ -12,6 +12,7 @@ import { BouclierSettings } from "@/components/BouclierSettings";
 import { ElementsSettings } from "@/components/ElementsSettings";
 import { loadElementLabels } from "@/lib/elements";
 import { DataSettings } from "@/components/DataSettings";
+import { HealthSettings } from "@/components/HealthSettings";
 import { LanguageSettings } from "@/components/LanguageSettings";
 import { PremiumLink } from "@/components/PremiumLink";
 import { APP_VERSION } from "@/lib/version";
@@ -75,6 +76,8 @@ const SettingsPage = () => {
         <ElementsSettings onLabelsChange={setLabels} />
 
         <RoutineCard />
+
+        <HealthSettings />
 
         <BouclierSettings />
 

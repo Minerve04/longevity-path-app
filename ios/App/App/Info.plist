@@ -68,5 +68,9 @@
 	<false/>
 	<key>UIUserInterfaceStyle</key>
 	<string>Light</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Ulysse lit vos séances de course et de vélo, leur distance et vos pas pour cocher votre journée. Ces données restent sur votre iPhone.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Ulysse n'écrit aucune donnée dans Santé.</string>
 </dict>
 </plist>

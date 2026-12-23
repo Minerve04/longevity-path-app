@@ -572,5 +572,20 @@
     "footer": "Mantente en forma. Mantén el rumbo. · outspan.so",
     "message": "Mi mes con Ulysse. Mantente en forma, mantén el rumbo: https://outspan.so/es",
     "error": "No se ha podido compartir. Inténtalo de nuevo."
+  },
+  "health": {
+    "title": "Health Connect",
+    "subtitle": "Marca solo la carrera y la bici, con los kilómetros",
+    "desc": "Ulysse solo lee tus sesiones de carrera y de bici, su distancia y tus pasos del día. No escribe nada y estos datos se quedan en tu teléfono.",
+    "connect": "Conectar Health Connect",
+    "connected": "Conectado: tus sesiones del día se recogen automáticamente.",
+    "disconnect": "Dejar de sincronizar",
+    "manage": "Gestionar permisos",
+    "missing": "Health Connect no está instalado en este teléfono. Instala «Health Connect by Android» desde Play Store y vuelve aquí.",
+    "install": "Instalar Health Connect",
+    "denied": "Ulysse no ha recibido acceso a tus sesiones. Puedes permitirlo en Health Connect.",
+    "steps": "{{steps}} pasos hoy",
+    "stepsSource": "según Health Connect",
+    "synced": "Sesión recogida de Health Connect"
   }
 }
