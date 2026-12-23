@@ -7,11 +7,13 @@
 //   d'usage n'est envoyée à RevenueCat (pas d'attributs) ;
 // - prix, devise et durée viennent toujours du store.
 import { Capacitor } from "@capacitor/core";
-import type {
-  CustomerInfo,
-  PurchasesPackage,
-  PurchasesPlugin,
-} from "@revenuecat/purchases-capacitor";
+// Version perso : RevenueCat retiré, tout est ouvert.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type CustomerInfo = any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type PurchasesPackage = any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type PurchasesPlugin = any;
 
 /** Identifiant du droit d'accès créé dans RevenueCat. */
 export const ENTITLEMENT_ID = "premium";
@@ -75,9 +77,12 @@ export const getStorePlatform = (): StorePlatform | null => {
 export const isNativeApp = (): boolean => Capacitor.isNativePlatform();
 
 let warnedSecretKey = false;
+const PERSO: boolean = true;
 
 /** Les achats sont-ils possibles ici ? Ne charge pas le SDK et n'appelle aucun réseau. */
 export const getAvailability = (): Availability => {
+  // Version perso : jamais d'achats, l'onglet Statistiques est toujours ouvert.
+  if (PERSO) return { available: false, reason: "missing-key" };
   const platform = getStorePlatform();
   if (!platform) return { available: false, reason: "web" };
   const raw =
@@ -115,7 +120,8 @@ const getSdk = (): Promise<SdkBox | null> => {
     sdkPromise = (async () => {
       const availability = getAvailability();
       if (availability.available === false) return null;
-      const { Purchases } = await import("@revenuecat/purchases-capacitor");
+      const Purchases = null as unknown as PurchasesPlugin;
+      if (!Purchases) return null;
       // Utilisateur anonyme : pas d'appUserID. Aucun attribut n'est envoyé.
       await Purchases.configure({
         apiKey: availability.apiKey,

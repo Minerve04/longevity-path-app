@@ -4,7 +4,7 @@ android {
     namespace = "so.outspan.ulysse"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "so.outspan.ulysse"
+        applicationId "so.outspan.ulysse.perso"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2

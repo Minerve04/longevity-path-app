@@ -1,0 +1,32 @@
+# Version personnelle de Thomas : sans RevenueCat, tout est ouvert. Ne touche pas aux versions des stores.
+name: perso
+on:
+  push:
+    branches: [perso]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci --legacy-peer-deps && npm i --no-save --legacy-peer-deps @testing-library/dom
+      - run: npx tsc -b --noEmit && npx vitest run
+      - run: npm run build:native
+      - run: "! grep -rq revenuecat android/app/capacitor.build.gradle android/capacitor.settings.gradle"
+      - run: |
+          keytool -genkeypair -keystore /tmp/perso.jks -alias perso -storepass perso123 -keypass perso123 -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Ulysse Perso"
+          cd android && ./gradlew assembleRelease --no-daemon -Pandroid.injected.signing.store.file=/tmp/perso.jks -Pandroid.injected.signing.store.password=perso123 -Pandroid.injected.signing.key.alias=perso -Pandroid.injected.signing.key.password=perso123
+      - run: |
+          cp android/app/build/outputs/apk/release/app-release.apk /tmp/Ulysse-perso.apk
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git switch --orphan perso-apk
+          git rm -rfq . 2>/dev/null || true
+          cp /tmp/Ulysse-perso.apk . && echo "commit=${{ github.sha }}" > STATUS.txt
+          git add Ulysse-perso.apk STATUS.txt && git commit -qm "APK perso" && git push -f origin perso-apk

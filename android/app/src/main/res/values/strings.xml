@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ulysse</string>
+    <string name="app_name">Ulysse Perso</string>
     <string name="title_activity_main">Ulysse</string>
     <string name="package_name">so.outspan.ulysse</string>
     <string name="custom_url_scheme">so.outspan.ulysse</string>
