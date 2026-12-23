@@ -475,6 +475,13 @@
       "calendar": "Le calendrier du mois et la tendance des 7 derniers jours",
       "details": "Le détail par exercice, complément et cure",
       "shield": "Le bilan de tes envies avec le Bouclier"
+    },
+    "code": {
+      "link": "J'ai un code d'accès",
+      "label": "Code d'accès",
+      "submit": "Valider",
+      "invalid": "Ce code n'est pas valable.",
+      "ok": "Code accepté : les statistiques sont ouvertes sur cet appareil."
     }
   },
   "nudge": {

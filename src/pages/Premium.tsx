@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ReviewCode } from "@/components/ReviewCode";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Check, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -12,7 +13,14 @@ const cardClass = "bg-card border border-border rounded-2xl p-5";
 const wideBtn = "w-full min-h-12 h-auto py-2.5 whitespace-normal leading-tight";
 
 /** Écran de l'abonnement. inStatsTab : affiché à la place des statistiques, sans lien de retour. */
-const Premium = ({ inStatsTab = false }: { inStatsTab?: boolean }) => {
+const Premium = ({
+  inStatsTab = false,
+  onReviewAccess,
+}: {
+  inStatsTab?: boolean;
+  /** Appelé quand un code d'examen valable est saisi. */
+  onReviewAccess?: () => void;
+}) => {
   const { t } = useTranslation();
   const { status, isPremium, offering, errorKind, platform, purchase, restore, manage, reload } =
     usePremium();
@@ -223,6 +231,8 @@ const Premium = ({ inStatsTab = false }: { inStatsTab?: boolean }) => {
         )}
 
         {status === "ready" && restoreButton}
+
+        {status !== "unavailable" && <ReviewCode onAccess={() => onReviewAccess?.()} />}
 
         {status !== "unavailable" && (
           <p className="flex flex-wrap gap-x-4 gap-y-1 px-1 text-sm">

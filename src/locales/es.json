@@ -475,6 +475,13 @@
       "calendar": "El calendario del mes y la tendencia de los últimos 7 días",
       "details": "El detalle de cada ejercicio, suplemento y programa",
       "shield": "El resumen de tus antojos con el Escudo"
+    },
+    "code": {
+      "link": "Tengo un código de acceso",
+      "label": "Código de acceso",
+      "submit": "Confirmar",
+      "invalid": "Este código no es válido.",
+      "ok": "Código aceptado: las estadísticas están desbloqueadas en este dispositivo."
     }
   },
   "nudge": {

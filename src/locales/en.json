@@ -475,6 +475,13 @@
       "calendar": "The monthly calendar and your 7-day trend",
       "details": "Details for each exercise, supplement and program",
       "shield": "A summary of your cravings with the Shield"
+    },
+    "code": {
+      "link": "I have an access code",
+      "label": "Access code",
+      "submit": "Confirm",
+      "invalid": "This code isn't valid.",
+      "ok": "Code accepted: statistics are unlocked on this device."
     }
   },
   "nudge": {

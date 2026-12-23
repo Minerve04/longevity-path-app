@@ -475,6 +475,13 @@
       "calendar": "Der Monatskalender und der Trend der letzten 7 Tage",
       "details": "Details zu jeder Übung, Nahrungsergänzung und Kur",
       "shield": "Die Übersicht deiner Heißhungermomente mit dem Schild"
+    },
+    "code": {
+      "link": "Ich habe einen Zugangscode",
+      "label": "Zugangscode",
+      "submit": "Bestätigen",
+      "invalid": "Dieser Code ist ungültig.",
+      "ok": "Code akzeptiert: Die Statistik ist auf diesem Gerät freigeschaltet."
     }
   },
   "nudge": {
